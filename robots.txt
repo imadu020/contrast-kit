@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://contrast-kit.pages.dev/sitemap.xml

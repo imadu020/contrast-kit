@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ContrastKit — WCAG Colour Contrast Checker, Palette Matrix & Colour Fixer</title>
+<meta name="description" content="Free WCAG contrast checker suite: check any colour pair, fix a failing colour to the nearest passing shade, test a whole palette in one matrix and export a report. Exact WCAG 2.x math, in your browser, no sign-up.">
+<link rel="canonical" href="https://contrast-kit.pages.dev/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ContrastKit">
+<meta property="og:title" content="ContrastKit — WCAG Colour Contrast Checker, Palette Matrix & Colour Fixer">
+<meta property="og:description" content="Free WCAG contrast checker suite: check any colour pair, fix a failing colour to the nearest passing shade, test a whole palette in one matrix and export a report. Exact WCAG 2.x math, in your browser, no sign-up.">
+<meta property="og:url" content="https://contrast-kit.pages.dev/">
+<meta property="og:image" content="https://contrast-kit.pages.dev/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ContrastKit — WCAG Colour Contrast Checker, Palette Matrix & Colour Fixer">
+<meta name="twitter:description" content="Free WCAG contrast checker suite: check any colour pair, fix a failing colour to the nearest passing shade, test a whole palette in one matrix and export a report. Exact WCAG 2.x math, in your browser, no sign-up.">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"ContrastKit","url":"https://contrast-kit.pages.dev/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What contrast ratio do I actually need?", "acceptedAnswer": {"@type": "Answer", "text": "For WCAG 2.x AA \u2014 the level most laws and procurement rules point at \u2014 normal text needs 4.5:1 against its background, and large text needs 3:1. AAA is stricter: 7:1 for normal text and 4.5:1 for large text. Icons, input borders, chart lines and other UI components and meaningful graphics need 3:1 against adjacent colours."}}, {"@type": "Question", "name": "What counts as large text in WCAG?", "acceptedAnswer": {"@type": "Answer", "text": "Text at 18 point (about 24 CSS pixels) or larger, or 14 point (about 18.66 CSS pixels) or larger if it is bold. Anything smaller is normal text and is judged at the stricter ratio."}}, {"@type": "Question", "name": "How is the ratio calculated?", "acceptedAnswer": {"@type": "Answer", "text": "Each colour's relative luminance is computed from its sRGB channels: every channel is linearised (c/12.92 at or below 0.03928, otherwise ((c+0.055)/1.055)^2.4), then weighted L = 0.2126R + 0.7152G + 0.0722B. The ratio is (L1 + 0.05) / (L2 + 0.05), lighter over darker, so it always falls between 1:1 (identical colours) and 21:1 (black on white). ContrastKit runs exactly this formula \u2014 the same one the WCAG specification defines."}}, {"@type": "Question", "name": "Why does mid-grey text on white fail so often?", "acceptedAnswer": {"@type": "Answer", "text": "#777777 on white is 4.48:1 \u2014 a hair under the 4.5:1 AA line for normal text, so it fails AA for body copy while passing for large text. One step darker, #767676, is 4.54:1 and passes. Grey body text is the single most common contrast failure on the web, and it is usually this close."}}, {"@type": "Question", "name": "Does passing contrast mean my site is accessible?", "acceptedAnswer": {"@type": "Answer", "text": "No. Contrast is one criterion among many \u2014 keyboard access, visible focus, form labels, alt text, heading structure, motion and more all matter. Automated contrast checks cover colour only \u2014 accessibility is more than contrast. Use this tool for the colour part, and test the rest too."}}, {"@type": "Question", "name": "Is ContrastKit free? Where do my colours go?", "acceptedAnswer": {"@type": "Answer", "text": "Completely free, no account, no sign-up. Every calculation runs in your browser and your colours never leave your device \u2014 there is no server receiving them. Saved palettes are stored in your browser's local storage only."}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "ContrastKit", "url": "https://contrast-kit.pages.dev/", "applicationCategory": "DesignApplication", "operatingSystem": "Any (browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+</head>
+<body>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="/"><span class="logo-mark">C</span>Contrast<span>Kit</span></a>
+    <nav><a href="/#pair-checker">Pair Checker</a><a href="/#palette-matrix">Palette Matrix</a><a href="/#saved-palettes">Saved Palettes</a><a href="/wcag-guide/">WCAG Guide</a><a href="/about/">About</a></nav>
+  </div>
+</header>
+<main>
+<div class="ad-slot leader-slot" data-slot="page-top"></div>
+
+<section class="hero">
+  <p class="kicker">Free · No sign-up · Colours never leave your device</p>
+  <h1>Every colour pair, checked — <span>and fixed</span></h1>
+  <p class="lede">Low contrast is the most common accessibility failure on the web. ContrastKit
+  checks a pair against every WCAG level, finds the nearest shade that passes when one fails,
+  tests a whole palette in a single matrix, and exports the report — instantly, in your browser.</p>
+</section>
+<section id="pair-checker">
+  <h2>Pair checker</h2>
+  
+<div class="pair-grid">
+  <div class="colour-panel" data-panel="fg">
+  <h3>Text colour</h3>
+  <div class="swatch" data-swatch></div>
+  <div class="picker-row">
+    <input type="color" data-picker value="#777777" aria-label="Text colour colour picker">
+    <input type="text" data-hex value="#777777" maxlength="7" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Text colour hex value">
+  </div>
+  <div class="hsl-row"><label for="hsl-fg-h">Hue</label><input id="hsl-fg-h" type="range" min="0" max="360" step="1" data-hsl="h"><span class="hsl-val" data-hsl-val="h">0°</span></div>
+  <div class="hsl-row"><label for="hsl-fg-s">Saturation</label><input id="hsl-fg-s" type="range" min="0" max="100" step="1" data-hsl="s"><span class="hsl-val" data-hsl-val="s">0%</span></div>
+  <div class="hsl-row"><label for="hsl-fg-l">Lightness</label><input id="hsl-fg-l" type="range" min="0" max="100" step="1" data-hsl="l"><span class="hsl-val" data-hsl-val="l">0%</span></div>
+</div>
+  <div class="swap-wrap"><button type="button" class="btn swap-btn" data-swap title="Swap text and background colours" aria-label="Swap colours">⇄</button></div>
+  <div class="colour-panel" data-panel="bg">
+  <h3>Background colour</h3>
+  <div class="swatch" data-swatch></div>
+  <div class="picker-row">
+    <input type="color" data-picker value="#777777" aria-label="Background colour colour picker">
+    <input type="text" data-hex value="#777777" maxlength="7" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Background colour hex value">
+  </div>
+  <div class="hsl-row"><label for="hsl-bg-h">Hue</label><input id="hsl-bg-h" type="range" min="0" max="360" step="1" data-hsl="h"><span class="hsl-val" data-hsl-val="h">0°</span></div>
+  <div class="hsl-row"><label for="hsl-bg-s">Saturation</label><input id="hsl-bg-s" type="range" min="0" max="100" step="1" data-hsl="s"><span class="hsl-val" data-hsl-val="s">0%</span></div>
+  <div class="hsl-row"><label for="hsl-bg-l">Lightness</label><input id="hsl-bg-l" type="range" min="0" max="100" step="1" data-hsl="l"><span class="hsl-val" data-hsl-val="l">0%</span></div>
+</div>
+</div>
+<div class="preview" data-preview>
+  <p class="pv-large">Large text — headings and big UI type (18pt+, or 14pt+ bold)</p>
+  <p class="pv-normal">Normal text — body copy like this sentence is judged at the strictest ratio, because small letterforms are the hardest to read at low contrast.</p>
+  <p class="pv-meta">Text <span data-preview-fg>#777777</span> on background <span data-preview-bg>#FFFFFF</span></p>
+</div>
+<p class="ratio-line">Contrast ratio<br><span class="ratio-big" data-ratio>4.48:1</span></p>
+<div class="badges">
+  <span class="badge" data-badge="aaNormal">AA · normal text (4.5:1)<b data-badge-state>—</b></span>
+  <span class="badge" data-badge="aaLarge">AA · large text (3:1)<b data-badge-state>—</b></span>
+  <span class="badge" data-badge="aaaNormal">AAA · normal text (7:1)<b data-badge-state>—</b></span>
+  <span class="badge" data-badge="aaaLarge">AAA · large text (4.5:1)<b data-badge-state>—</b></span>
+  <span class="badge" data-badge="ui">UI components &amp; graphics (3:1)<b data-badge-state>—</b></span>
+</div>
+<section>
+  <h2>Fix my colour</h2>
+  <p>Failing a level? Pick the level you need and ContrastKit searches lightness in fine steps —
+  hue and saturation untouched — for the <strong>nearest</strong> shade of the text colour, and
+  separately of the background colour, that genuinely passes. No lookup tables: every candidate
+  shade is run through the real WCAG formula.</p>
+  <label class="fld fld-inline">Target level
+    <select data-fix-level>
+      <option value="4.5" selected>AA normal text — 4.5:1</option>
+      <option value="3">AA large text / UI — 3:1</option>
+      <option value="7">AAA normal text — 7:1</option>
+      <option value="4.5">AAA large text — 4.5:1</option>
+    </select>
+  </label>
+  <div data-fix-result></div>
+</section>
+
+</section>
+<div class="ad-slot" data-slot="in-content"></div>
+<section id="palette-matrix">
+  <h2>Palette matrix — every pair at once</h2>
+  <p>Most checkers test one pair at a time. Paste up to 8 colours and see all of them against all
+  of them: every ratio, colour-coded by the highest level it passes, with the worst pairs called
+  out first — those are the ones your visitors will struggle with.</p>
+  
+<form class="tool-form" data-palette-form autocomplete="off">
+  <label class="fld">Add colours — paste hex values in any text (brand guidelines, CSS, a spec…)
+    <textarea class="paste-box" data-palette-input placeholder="e.g. #2962FF, #111111, #F5F5F5 — up to 8 colours in the palette"></textarea>
+  </label>
+  <p><button class="btn" type="submit">Add colours</button>
+  <button class="btn ghost" type="button" data-add-pair>Add the pair-checker colours</button></p>
+  <p class="small" data-palette-note role="status"></p>
+</form>
+<div class="chips" data-palette-chips></div>
+<div data-matrix></div>
+<div class="legend">
+  <span><i class="cell-aaa"></i> AAA (7:1+)</span>
+  <span><i class="cell-aa"></i> AA normal (4.5:1+)</span>
+  <span><i class="cell-large"></i> Large text / UI only (3:1+)</span>
+  <span><i class="cell-fail"></i> Fails everything</span>
+</div>
+<div data-worst></div>
+<p><button class="btn" type="button" data-export>Download the report (.txt)</button></p>
+
+</section>
+<section id="saved-palettes">
+  <h2>Saved palettes</h2>
+  <p>Keep the palettes you check often. They are stored in this browser only (localStorage) —
+  no account, nothing uploaded — and load back into the matrix in one click.</p>
+  
+<form class="list-create-form" data-save-form autocomplete="off">
+  <input type="text" data-save-name maxlength="60" placeholder="Palette name — e.g. Brand blues" aria-label="Palette name">
+  <button class="btn" type="submit">Save current palette</button>
+</form>
+<p class="small" data-save-note role="status"></p>
+<div data-saved-list></div>
+
+</section>
+<section>
+  <h2>The WCAG contrast requirements, plainly</h2>
+  <div class="steps">
+    <div class="step"><strong>AA normal text — 4.5:1</strong>Body copy, links, labels, table text. This is the line most sites fail and the one that matters most.</div>
+    <div class="step"><strong>AA large text — 3:1</strong>Headings and large type: 18pt (24px) or larger, or 14pt (18.66px) or larger in bold.</div>
+    <div class="step"><strong>AAA — 7:1 / 4.5:1</strong>The enhanced level: 7:1 for normal text, 4.5:1 for large. Aimed at maximising readability, including for many low-vision readers.</div>
+    <div class="step"><strong>UI components — 3:1</strong>Button and input borders, icon outlines, chart lines and focus indicators must reach 3:1 against the colours next to them (WCAG 1.4.11).</div>
+  </div>
+  <p>The full walkthrough — formula, worked examples and the pairs that fail most — is in the
+  <a href="/wcag-guide/">WCAG contrast guide</a>.</p>
+</section>
+<section>
+  <h2>Why this is suddenly a legal question, not just good design</h2>
+  <p>In Europe, the European Accessibility Act (EAA) has applied since <strong>28 June 2025</strong>:
+  covered products and services sold in the EU — including e-commerce and other consumer-facing
+  digital services — must meet accessibility requirements, and WCAG-based standards are the usual
+  technical reference. In the United States, the ADA has long been applied to websites by courts
+  and regulators, with WCAG as the benchmark they cite. Which rules reach your specific site
+  depends on what you sell, where, and how big you are — this page states the general picture only
+  and is not legal advice. What is not in doubt: contrast is the most frequently failed requirement
+  of all, and the cheapest one to check before it becomes someone else's complaint.</p>
+  <p class="small">Honest limitation: automated contrast checks cover colour only — accessibility is more than contrast.</p>
+</section>
+<section>
+  <h2>Questions, answered honestly</h2>
+  <h3>What contrast ratio do I actually need?</h3><p>For WCAG 2.x AA — the level most laws and procurement rules point at — normal text needs 4.5:1 against its background, and large text needs 3:1. AAA is stricter: 7:1 for normal text and 4.5:1 for large text. Icons, input borders, chart lines and other UI components and meaningful graphics need 3:1 against adjacent colours.</p><h3>What counts as large text in WCAG?</h3><p>Text at 18 point (about 24 CSS pixels) or larger, or 14 point (about 18.66 CSS pixels) or larger if it is bold. Anything smaller is normal text and is judged at the stricter ratio.</p><h3>How is the ratio calculated?</h3><p>Each colour's relative luminance is computed from its sRGB channels: every channel is linearised (c/12.92 at or below 0.03928, otherwise ((c+0.055)/1.055)^2.4), then weighted L = 0.2126R + 0.7152G + 0.0722B. The ratio is (L1 + 0.05) / (L2 + 0.05), lighter over darker, so it always falls between 1:1 (identical colours) and 21:1 (black on white). ContrastKit runs exactly this formula — the same one the WCAG specification defines.</p><h3>Why does mid-grey text on white fail so often?</h3><p>#777777 on white is 4.48:1 — a hair under the 4.5:1 AA line for normal text, so it fails AA for body copy while passing for large text. One step darker, #767676, is 4.54:1 and passes. Grey body text is the single most common contrast failure on the web, and it is usually this close.</p><h3>Does passing contrast mean my site is accessible?</h3><p>No. Contrast is one criterion among many — keyboard access, visible focus, form labels, alt text, heading structure, motion and more all matter. Automated contrast checks cover colour only — accessibility is more than contrast. Use this tool for the colour part, and test the rest too.</p><h3>Is ContrastKit free? Where do my colours go?</h3><p>Completely free, no account, no sign-up. Every calculation runs in your browser and your colours never leave your device — there is no server receiving them. Saved palettes are stored in your browser's local storage only.</p>
+</section><section class="fleet-dir" id="all-our-websites">
+  <h2>All our websites</h2>
+  <p class="small">Every free tool and guide in the WebMint fleet — one family, no sign-ups.</p>
+  <div class="fleet-grid"><div class="fleet-group"><h3>Study &amp; Scholarships</h3><ul><li><a href="https://web.scholarpath.workers.dev"><strong>ScholarPath</strong> — Scholarships for Pakistani students</a></li><li><a href="https://scholarship-deadline-wire.pages.dev"><strong>Scholarship Deadline Wire</strong> — Verified scholarship deadlines, dated</a></li><li><a href="https://test-arena.pages.dev"><strong>Test Arena</strong> — Every type of test, every level — timed mocks</a></li><li><a href="https://result-hub.pages.dev"><strong>Result Hub</strong> — Board notifications, past papers &amp; study PDFs</a></li><li><a href="https://meritwala.pages.dev"><strong>Meritwala</strong> — MDCAT merit calculator</a></li><li><a href="https://gradehisab.pages.dev"><strong>GradeHisab</strong> — GPA &amp; CGPA calculator</a></li><li><a href="https://typingtesthub.pages.dev"><strong>Typing Test Hub</strong> — Typing speed test &amp; courses</a></li><li><a href="https://fundsproof.pages.dev"><strong>FundsProof</strong> — Proof-of-funds calculator for visas</a></li></ul></div><div class="fleet-group"><h3>Travel &amp; Visas</h3><ul><li><a href="https://eta-atlas.pages.dev"><strong>ETA Atlas</strong> — ETA, ESTA &amp; ETIAS checker</a></li><li><a href="https://arrival-atlas.pages.dev"><strong>Arrival Atlas</strong> — Digital arrival forms guide</a></li><li><a href="https://travel-rules-wire.pages.dev"><strong>Travel Rules Wire</strong> — Travel rules, dated changes</a></li><li><a href="https://citizenship-atlas.pages.dev"><strong>Descent Atlas</strong> — Citizenship by descent checker</a></li><li><a href="https://work-abroad-finder.pages.dev"><strong>Work-Abroad Finder</strong> — Work abroad by passport &amp; age</a></li><li><a href="https://uae-fines-hub.pages.dev"><strong>UAE Fines Hub</strong> — UAE fines &amp; overstay costs</a></li><li><a href="https://gulf-settlement-wire.pages.dev"><strong>Gulf Settlement Wire</strong> — Gulf gratuity &amp; settlement rights</a></li><li><a href="https://paperchain.pages.dev"><strong>PaperChain</strong> — Apostille &amp; attestation chain builder</a></li><li><a href="https://canipackit.pages.dev"><strong>CanIPackIt</strong> — Food &amp; customs packing checker</a></li><li><a href="https://family-rights-atlas.pages.dev"><strong>Family Rights Atlas</strong> — Spouse &amp; dependant rights abroad</a></li></ul></div><div class="fleet-group"><h3>Creator Tools</h3><ul><li><a href="https://creatorsflow-ai.pages.dev"><strong>CreatorFlow</strong> — Free tools for YouTubers</a></li><li><a href="https://subtitleflow-ai.pages.dev"><strong>SubtitleFlow</strong> — Subtitle tools &amp; converters</a></li><li><a href="https://creator-money-wire.pages.dev"><strong>Creator Money Wire</strong> — YouTube pay &amp; policy news</a></li><li><a href="https://yt-earnings.pages.dev"><strong>YT Earnings</strong> — YouTube money calculator</a></li><li><a href="https://pricemydeal.pages.dev"><strong>PriceMyDeal</strong> — Brand-deal price calculator</a></li><li><a href="https://cutmint.pages.dev"><strong>CutMint</strong> — Auto video editor in your browser</a></li><li><a href="https://soundmint-b7t.pages.dev"><strong>SoundMint</strong> — Beat maker &amp; voice studio</a></li><li><a href="https://toonmint.pages.dev"><strong>ToonMint</strong> — Cartoon &amp; animation maker</a></li><li><a href="https://photomint.pages.dev"><strong>PhotoMint</strong> — Photo editor &amp; ID photos</a></li><li><a href="https://guestmint.pages.dev"><strong>GuestMint</strong> — Record podcast guests remotely</a></li><li><a href="https://clipmint-580.pages.dev"><strong>ClipMint</strong> — Shorts clipping &amp; captions service</a></li></ul></div><div class="fleet-group"><h3>Money &amp; Pakistan Tools</h3><ul><li><a href="https://pakcalc.pages.dev"><strong>PakCalc</strong> — Pakistan income tax calculator</a></li><li><a href="https://bijlihisab.pages.dev"><strong>BijliHisab</strong> — Electricity bill calculator</a></li><li><a href="https://phonehisab.pages.dev"><strong>PhoneHisab</strong> — Mobile PTA tax calculator</a></li></ul></div><div class="fleet-group"><h3>Everyday Tools</h3><ul><li><a href="https://datafileworkbench.pages.dev"><strong>Data File Workbench</strong> — Convert &amp; clean data files</a></li><li><a href="https://pdftoolshub.pages.dev"><strong>PDF Tools Hub</strong> — PDF tools in your browser</a></li><li><a href="https://imagetoolshub-38j.pages.dev"><strong>Image Tools Hub</strong> — Image tools in your browser</a></li><li><a href="https://texttoolshub.pages.dev"><strong>Text Tools Hub</strong> — Word counter &amp; text tools</a></li><li><a href="https://draftmint.pages.dev"><strong>DraftMint</strong> — Writing tools &amp; word finder</a></li><li><a href="https://datemint.pages.dev"><strong>Datemint</strong> — Age &amp; date calculators</a></li><li><a href="https://qraftly.pages.dev"><strong>Qraftly</strong> — QR code maker</a></li><li><a href="https://pehchanphoto.pages.dev"><strong>PehchanPhoto</strong> — ID photo maker</a></li><li><a href="https://word-solver-94j.pages.dev"><strong>Word Solver</strong> — Unscrambler, anagram solver &amp; Wordle helper</a></li><li><a href="https://contrast-kit.pages.dev"><strong>ContrastKit</strong> — WCAG colour-contrast checker suite</a></li></ul></div><div class="fleet-group"><h3>Fun &amp; Entertainment</h3><ul><li><a href="https://playpocket.pages.dev"><strong>Playpocket</strong> — 200 free browser games</a></li><li><a href="https://dreamlandhd.pages.dev"><strong>Dreamland</strong> — Free legal movies &amp; anime</a></li><li><a href="https://dreamland-audio.pages.dev"><strong>Dreamland Audio</strong> — Free audiobooks read aloud</a></li><li><a href="https://animint.pages.dev"><strong>AniMint</strong> — Anime charts, seasons &amp; manga</a></li><li><a href="https://anime-watch-order-wire.pages.dev"><strong>Anime Watch-Order Wire</strong> — Anime watch orders &amp; filler skips</a></li><li><a href="https://mehndi-studio-bh9.pages.dev"><strong>Mehndi Studio</strong> — Mehndi designs for every occasion</a></li><li><a href="https://whirlpop.pages.dev"><strong>Whirlpop</strong> — Spin wheel &amp; name picker</a></li><li><a href="https://partymint.pages.dev"><strong>PartyMint</strong> — Multiplayer party games on phones</a></li></ul></div><div class="fleet-group"><h3>Hub</h3><ul><li><a href="https://webmintpk.pages.dev"><strong>WebMint</strong> — All our sites in one hub</a></li></ul></div></div>
+</section>
+<div class="ad-slot" data-slot="page-bottom"></div>
+</main>
+<section class="sisters">
+  <h2>Related sites</h2>
+  <div class="sister-grid"><a class="sister-card" style="--sc:#5D4037" href="https://datafileworkbench.pages.dev"><span class="sister-mark">D</span><span class="sister-body"><strong>Data File Workbench</strong><span>Convert & clean data files in your browser</span></span><span class="sister-go">Open →</span></a><a class="sister-card" style="--sc:#6A1B9A" href="https://imagetoolshub-38j.pages.dev"><span class="sister-mark">I</span><span class="sister-body"><strong>Image Tools Hub</strong><span>Image tools in your browser</span></span><span class="sister-go">Open →</span></a><a class="sister-card" style="--sc:#B3261E" href="https://pdftoolshub.pages.dev"><span class="sister-mark">P</span><span class="sister-body"><strong>PDF Tools Hub</strong><span>PDF tools in your browser</span></span><span class="sister-go">Open →</span></a></div>
+</section>
+
+<footer class="site-foot">
+  <div class="site-foot-in">
+  <p><strong>ContrastKit</strong> — every colour pair in your palette, checked against WCAG in your browser. Facts checked 7 December 2026.</p>
+  <p class="foot-note">ContrastKit checks colour contrast only, using the WCAG 2.x formula. Automated contrast checks cover colour only — accessibility is more than contrast: keyboard access, focus order, labels, alt text and more all matter, and no automated checker can certify that a site is accessible or legally compliant.</p>
+  <p class="small"><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/wcag-guide/">WCAG Guide</a> · <a href="/#all-our-websites">All our websites</a></p>
+  </div>
+</footer>
+<script src="/assets/js/ads.js" defer></script>
+<script src="/assets/js/contrast.js" defer></script>
+<script src="/assets/js/app.js" defer></script>
+</body>
+</html>

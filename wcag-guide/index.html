@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WCAG Contrast Guide — Ratios, Thresholds & the Pairs That Fail | ContrastKit</title>
+<meta name="description" content="The WCAG 2.x contrast rules explained: AA and AAA thresholds, what large text means, how the ratio formula works, and the common brand-style colour pairs that fail — with the numbers.">
+<link rel="canonical" href="https://contrast-kit.pages.dev/wcag-guide/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ContrastKit">
+<meta property="og:title" content="WCAG Contrast Guide — Ratios, Thresholds & the Pairs That Fail | ContrastKit">
+<meta property="og:description" content="The WCAG 2.x contrast rules explained: AA and AAA thresholds, what large text means, how the ratio formula works, and the common brand-style colour pairs that fail — with the numbers.">
+<meta property="og:url" content="https://contrast-kit.pages.dev/wcag-guide/">
+<meta property="og:image" content="https://contrast-kit.pages.dev/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="WCAG Contrast Guide — Ratios, Thresholds & the Pairs That Fail | ContrastKit">
+<meta name="twitter:description" content="The WCAG 2.x contrast rules explained: AA and AAA thresholds, what large text means, how the ratio formula works, and the common brand-style colour pairs that fail — with the numbers.">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"ContrastKit","url":"https://contrast-kit.pages.dev/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is #767676 really the lightest grey that passes AA on white?", "acceptedAnswer": {"@type": "Answer", "text": "For a pure neutral grey used as normal text on pure white, yes: #767676 gives 4.54:1 and #777777 gives 4.48:1, just under the 4.5:1 line. Coloured greys differ, because luminance weights green far more than blue \u2014 always check the actual pair, which is what the checker is for."}}, {"@type": "Question", "name": "Do links need 4.5:1 if they are underlined?", "acceptedAnswer": {"@type": "Answer", "text": "The link text itself still needs 4.5:1 against its background as normal text. If a link is identified by colour alone (no underline or other cue), WCAG's use-of-colour guidance also looks at its contrast against the surrounding body text \u2014 one more reason underlines are the safer default."}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ContrastKit", "item": "https://contrast-kit.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "WCAG Contrast Guide", "item": "https://contrast-kit.pages.dev/wcag-guide/"}]}</script>
+</head>
+<body>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="/"><span class="logo-mark">C</span>Contrast<span>Kit</span></a>
+    <nav><a href="/#pair-checker">Pair Checker</a><a href="/#palette-matrix">Palette Matrix</a><a href="/#saved-palettes">Saved Palettes</a><a href="/wcag-guide/">WCAG Guide</a><a href="/about/">About</a></nav>
+  </div>
+</header>
+<main>
+<div class="ad-slot leader-slot" data-slot="page-top"></div>
+
+<section class="hero">
+  <p class="kicker">WCAG Contrast Guide</p>
+  <h1>Contrast, <span>explained with the numbers</span></h1>
+  <p class="lede">Everything on this page can be verified in the <a href="/#pair-checker">pair checker</a> —
+  type the colours in and the same ratios come out, because both use the one formula WCAG defines.</p>
+</section>
+<section>
+  <h2>The thresholds</h2>
+  <table class="data"><thead><tr><th>Level</th><th>Normal text</th><th>Large text</th><th>UI components &amp; graphics</th></tr></thead>
+  <tbody>
+    <tr><th>AA (WCAG 1.4.3)</th><td>4.5:1</td><td>3:1</td><td>3:1 (WCAG 1.4.11)</td></tr>
+    <tr><th>AAA (WCAG 1.4.6)</th><td>7:1</td><td>4.5:1</td><td>—</td></tr>
+  </tbody></table>
+  <p><strong>Large text</strong> means at least 18 point (≈24px), or at least 14 point (≈18.66px)
+  and bold. Logos and purely decorative text are exempt from the criteria, and so is text that is
+  part of an inactive (disabled) component — but body copy, links, buttons and form labels are not.</p>
+  <h2>How the formula works</h2>
+  <p>WCAG measures <em>relative luminance</em> — how bright a colour is to human vision, not how
+  bright it looks in a hex code. Green dominates the weighting (0.7152), red contributes 0.2126 and
+  blue just 0.0722, which is why a vivid blue and a vivid green with the same hex brightness can
+  have wildly different ratios. The ratio is (L1 + 0.05) / (L2 + 0.05): 1:1 for identical colours,
+  21:1 for black on white, and nothing outside that range.</p>
+  <h2>The pairs that fail, over and over</h2>
+  <ul class="notes">
+    <li><strong>Mid-grey text on white</strong> — the classic. #777777 on white is 4.48:1: fine for a headline, a fail for the body text it is usually used for. #767676 (4.54:1) is the lightest neutral grey that passes AA on white.</li>
+    <li><strong>White text on a bright brand colour</strong> — saturated mid-tone blues, oranges and greens look bold, but white on them often lands between 2:1 and 3.5:1. It may pass for a large button label and fail for the small print right beside it.</li>
+    <li><strong>Light grey on light grey</strong> — placeholder text, disabled-looking labels and footer small print layered on tinted backgrounds routinely sit near 2:1, below even the large-text line.</li>
+    <li><strong>Coloured text on a tint of itself</strong> — a mid-blue link on a pale-blue panel shares hue, so the eye sees harmony while the luminance gap is tiny. Contrast is about luminance, not hue difference.</li>
+  </ul>
+  <p>None of these need a redesign: the <a href="/#pair-checker">fix-my-colour search</a> moves
+  lightness the smallest possible amount until the pair passes, keeping the hue your brand chose.</p>
+  <h2>The legal backdrop, stated carefully</h2>
+  <p>The European Accessibility Act has been in force since 28 June 2025 for covered products and
+  services in the EU, and the ADA is applied to websites in the US with WCAG as the usual technical
+  benchmark. Whether a specific duty reaches a specific site is a legal question this guide does not
+  answer — it is not legal advice. The practical point stands on its own: readers with low vision,
+  ageing eyes or a phone in bright sunlight meet your contrast choices first.</p>
+  <p class="small">Honest limitation: automated contrast checks cover colour only — accessibility is more than contrast.</p>
+</section>
+<section><h2>Common questions</h2><h3>Is #767676 really the lightest grey that passes AA on white?</h3><p>For a pure neutral grey used as normal text on pure white, yes: #767676 gives 4.54:1 and #777777 gives 4.48:1, just under the 4.5:1 line. Coloured greys differ, because luminance weights green far more than blue — always check the actual pair, which is what the checker is for.</p><h3>Do links need 4.5:1 if they are underlined?</h3><p>The link text itself still needs 4.5:1 against its background as normal text. If a link is identified by colour alone (no underline or other cue), WCAG's use-of-colour guidance also looks at its contrast against the surrounding body text — one more reason underlines are the safer default.</p></section><div class="ad-slot" data-slot="page-bottom"></div>
+</main>
+<section class="sisters">
+  <h2>Related sites</h2>
+  <div class="sister-grid"><a class="sister-card" style="--sc:#5D4037" href="https://datafileworkbench.pages.dev"><span class="sister-mark">D</span><span class="sister-body"><strong>Data File Workbench</strong><span>Convert & clean data files in your browser</span></span><span class="sister-go">Open →</span></a><a class="sister-card" style="--sc:#6A1B9A" href="https://imagetoolshub-38j.pages.dev"><span class="sister-mark">I</span><span class="sister-body"><strong>Image Tools Hub</strong><span>Image tools in your browser</span></span><span class="sister-go">Open →</span></a><a class="sister-card" style="--sc:#B3261E" href="https://pdftoolshub.pages.dev"><span class="sister-mark">P</span><span class="sister-body"><strong>PDF Tools Hub</strong><span>PDF tools in your browser</span></span><span class="sister-go">Open →</span></a></div>
+</section>
+
+<footer class="site-foot">
+  <div class="site-foot-in">
+  <p><strong>ContrastKit</strong> — every colour pair in your palette, checked against WCAG in your browser. Facts checked 7 December 2026.</p>
+  <p class="foot-note">ContrastKit checks colour contrast only, using the WCAG 2.x formula. Automated contrast checks cover colour only — accessibility is more than contrast: keyboard access, focus order, labels, alt text and more all matter, and no automated checker can certify that a site is accessible or legally compliant.</p>
+  <p class="small"><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/wcag-guide/">WCAG Guide</a> · <a href="/#all-our-websites">All our websites</a></p>
+  </div>
+</footer>
+<script src="/assets/js/ads.js" defer></script>
+<script src="/assets/js/contrast.js" defer></script>
+<script src="/assets/js/app.js" defer></script>
+</body>
+</html>
