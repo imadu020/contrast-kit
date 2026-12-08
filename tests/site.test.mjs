@@ -48,6 +48,80 @@ check("IndexNow key file at root matches CHAIN_OWED key", () => {
   assert.equal(read(key + ".txt").trim(), key);
   assert.ok(read("CHAIN_OWED.md").includes(key), "key recorded in CHAIN_OWED.md");
 });
+check("static HTML truth: bg panel ships #FFFFFF, fg panel ships #777777", () => {
+  const html = read("index.html");
+  const bgPanel = html.slice(html.indexOf('data-panel="bg"'), html.indexOf('data-panel="bg"') + 1200);
+  const fgPanel = html.slice(html.indexOf('data-panel="fg"'), html.indexOf('data-panel="fg"') + 1200);
+  assert.ok(bgPanel.includes('value="#FFFFFF"'), "bg picker + hex must ship #FFFFFF");
+  assert.ok(!bgPanel.includes('value="#777777"'), "bg panel must not ship the fg default");
+  assert.ok(fgPanel.includes('value="#777777"'), "fg panel keeps #777777");
+  assert.ok(html.includes("on background <span data-preview-bg>#FFFFFF</span>"), "preview story matches");
+});
+check("pair-checker carries the new static containers (app.js wires behaviour)", () => {
+  const html = read("index.html");
+  for (const frag of ['id="fg-error"', 'id="bg-error"', 'id="verdict-live"', 'aria-live="polite"',
+    'id="apca-box"', 'id="apca-value"', 'id="apca-note"', "apca-caveat",
+    "APCA is the candidate method for a future WCAG 3",
+    'id="cvd-strip"', "How this pair looks with colour-vision differences",
+    "calculated on the real colours",
+    'id="pv-size"', 'type="range" id="pv-size" min="12" max="32" value="16"',
+    'id="pv-bold"', 'id="pv-large-note"',
+    'id="copy-result"', "Copy result", 'id="copy-link"', "Copy link to this pair",
+    "Colour — hex, rgb(), hsl() or a name",
+    '<div class="matrix-scroll"><div data-matrix></div></div>']) {
+    assert.ok(html.includes(frag), `missing ${frag}`);
+  }
+});
+check("fixer select: three distinct targets, no duplicate 4.5", () => {
+  const html = read("index.html");
+  const sel = html.slice(html.indexOf("data-fix-level"), html.indexOf("</select>", html.indexOf("data-fix-level")));
+  const values = [...sel.matchAll(/<option value="([\d.]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(values, ["3", "4.5", "7"]);
+  assert.ok(sel.includes("AA large text &amp; UI components (3:1)"));
+  assert.ok(sel.includes("AA normal text (4.5:1) — also AAA large"));
+  assert.ok(sel.includes("AAA normal text (7:1)"));
+});
+check("SEO: description lengths, og:image dims, title lead, sitemap lastmod", () => {
+  const desc = (html) => html.match(/<meta name="description" content="([^"]*)">/)[1];
+  assert.ok(desc(read("index.html")).length <= 165, "homepage description ≤165");
+  assert.ok(desc(read("wcag-guide/index.html")).length <= 165, "guide description ≤165");
+  assert.notEqual(desc(read("index.html")), desc(read("wcag-guide/index.html")), "descriptions unique");
+  const html = read("index.html");
+  assert.ok(html.includes('<meta property="og:image:width" content="1200">'));
+  assert.ok(html.includes('<meta property="og:image:height" content="630">'));
+  assert.ok(html.includes('<meta property="og:image:type" content="image/png">'));
+  const title = html.match(/<title>([^<]*)<\/title>/)[1];
+  assert.ok(title.startsWith("ContrastKit — WCAG Colour Contrast Checker"), "title keeps the lead");
+  assert.ok(title.length <= 65, `homepage title ≤65 chars (got ${title.length})`);
+  const sm = read("sitemap.xml");
+  assert.ok((sm.match(/<lastmod>2026-12-08<\/lastmod>/g) || []).length >= 4, "lastmod on every sitemap entry");
+});
+check("CSS: no dead fleet-template selectors, motion/focus/44px systems present", () => {
+  const css = read("assets/css/style.css");
+  for (const dead of [".wordle-boxes", ".daily-", ".save-menu", ".chip-score", ".tabs", ".tab{",
+    ".letter-card", ".score-table", ".chip-wrap", ".chip-save", ".save-note", ".wordflow",
+    ".dict-status", ".tool-hint", ".no-results", ".result-count", ".show-all", ".flow-head",
+    ".fld-big", ".list-add-form", ".list-rename-form", "outline:none"]) {
+    assert.ok(!css.includes(dead), `dead CSS still present: ${dead}`);
+  }
+  assert.ok(css.includes("--ease:cubic-bezier(.2,.7,.2,1)"), "single easing variable");
+  assert.ok(css.includes("prefers-reduced-motion: reduce"), "reduced-motion block");
+  assert.ok(css.includes(":focus-visible"), "focus-visible rings");
+  assert.ok(css.includes(".matrix-scroll{overflow-x:auto"), "matrix scrolls inside its wrapper");
+  assert.ok(css.includes(".chip-remove") && css.includes("min-height:44px"), "44px targets");
+  assert.ok(css.includes('.ad-slot[data-size="728x90"]{min-height:90px}'), "ad reserve 728x90");
+  assert.ok(css.includes('.ad-slot[data-size="300x250"]{min-height:250px}'), "ad reserve 300x250");
+  assert.ok(css.includes('.ad-slot[data-size="native"]{min-height:120px}'), "ad reserve native");
+});
+check("privacy: honest ads wording, colours-never-leave line intact", () => {
+  const html = read("privacy/index.html");
+  assert.ok(html.includes("built to show"), "ads framed as built-to-show, not currently serving");
+  assert.ok(html.includes("ad slots are reserved"), "slots described as reserved");
+  assert.ok(html.includes("when ads are active"), "cookies conditional on ads being active");
+  assert.ok(!html.includes("This site shows ads served by"), "old serving claim gone");
+  assert.ok(html.includes("never sent to a server"), "colours never leave the device");
+  assert.ok(html.includes("local storage only"), "localStorage-only line kept");
+});
 check("guide + about + privacy + 404 exist", () => {
   for (const p of ["wcag-guide/index.html", "about/index.html", "privacy/index.html", "404.html"]) {
     assert.ok(existsSync(root + p), p);

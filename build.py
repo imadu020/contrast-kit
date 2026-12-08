@@ -39,6 +39,9 @@ def head(title, desc, path, ld_extra="", noindex=False):
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{BASE}/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{title}">
 <meta name="twitter:description" content="{desc}">
@@ -60,7 +63,7 @@ def head(title, desc, path, ld_extra="", noindex=False):
   </div>
 </header>
 <main>
-<div class="ad-slot leader-slot" data-slot="page-top"></div>
+<div class="ad-slot leader-slot" data-slot="page-top" data-size="728x90"></div>
 """
 
 
@@ -163,7 +166,7 @@ def directory():
 def foot():
     # Smartlink: when this site's Adsterra Smartlink key exists, add the labelled
     # "Sponsored" footer link here (fleet pattern — see assets/js/ads.js config).
-    return f"""<div class="ad-slot" data-slot="page-bottom"></div>
+    return f"""<div class="ad-slot" data-slot="page-bottom" data-size="native"></div>
 </main>
 {sisters()}
 <footer class="site-foot">
@@ -216,14 +219,16 @@ def app_ld(name, path):
 
 
 # ------------------------------------------------------------ tool markup
-def colour_panel(which, label):
+def colour_panel(which, label, default):
     return f"""<div class="colour-panel" data-panel="{which}">
   <h3>{label}</h3>
   <div class="swatch" data-swatch></div>
+  <label class="fld-label" for="hex-{which}">Colour — hex, rgb(), hsl() or a name</label>
   <div class="picker-row">
-    <input type="color" data-picker value="#777777" aria-label="{label} colour picker">
-    <input type="text" data-hex value="#777777" maxlength="7" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="{label} hex value">
+    <input type="color" data-picker value="{default}" aria-label="{label} colour picker">
+    <input type="text" id="hex-{which}" data-hex value="{default}" placeholder="#RRGGBB" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="{label} — hex, rgb(), hsl() or a name">
   </div>
+  <p class="field-error" id="{which}-error" hidden></p>
   <div class="hsl-row"><label for="hsl-{which}-h">Hue</label><input id="hsl-{which}-h" type="range" min="0" max="360" step="1" data-hsl="h"><span class="hsl-val" data-hsl-val="h">0°</span></div>
   <div class="hsl-row"><label for="hsl-{which}-s">Saturation</label><input id="hsl-{which}-s" type="range" min="0" max="100" step="1" data-hsl="s"><span class="hsl-val" data-hsl-val="s">0%</span></div>
   <div class="hsl-row"><label for="hsl-{which}-l">Lightness</label><input id="hsl-{which}-l" type="range" min="0" max="100" step="1" data-hsl="l"><span class="hsl-val" data-hsl-val="l">0%</span></div>
@@ -232,14 +237,19 @@ def colour_panel(which, label):
 
 PAIR_TOOL = f"""
 <div class="pair-grid">
-  {colour_panel("fg", "Text colour")}
+  {colour_panel("fg", "Text colour", "#777777")}
   <div class="swap-wrap"><button type="button" class="btn swap-btn" data-swap title="Swap text and background colours" aria-label="Swap colours">⇄</button></div>
-  {colour_panel("bg", "Background colour")}
+  {colour_panel("bg", "Background colour", "#FFFFFF")}
 </div>
 <div class="preview" data-preview>
   <p class="pv-large">Large text — headings and big UI type (18pt+, or 14pt+ bold)</p>
   <p class="pv-normal">Normal text — body copy like this sentence is judged at the strictest ratio, because small letterforms are the hardest to read at low contrast.</p>
   <p class="pv-meta">Text <span data-preview-fg>#777777</span> on background <span data-preview-bg>#FFFFFF</span></p>
+</div>
+<div class="pv-controls">
+  <label>Text size <input type="range" id="pv-size" min="12" max="32" value="16"></label>
+  <label><input type="checkbox" id="pv-bold"> Bold</label>
+  <p id="pv-large-note"></p>
 </div>
 <p class="ratio-line">Contrast ratio<br><span class="ratio-big" data-ratio>4.48:1</span></p>
 <div class="badges">
@@ -249,6 +259,15 @@ PAIR_TOOL = f"""
   <span class="badge" data-badge="aaaLarge">AAA · large text (4.5:1)<b data-badge-state>—</b></span>
   <span class="badge" data-badge="ui">UI components &amp; graphics (3:1)<b data-badge-state>—</b></span>
 </div>
+<p id="verdict-live" aria-live="polite" class="vh"></p>
+<div id="apca-box" class="apca-box"><span id="apca-value"></span><p id="apca-note"></p><p class="apca-caveat">APCA is the candidate method for a future WCAG 3 — it is not today's legal standard. The WCAG 2 verdicts above are the ones the law uses.</p></div>
+<div class="cvd-block">
+  <h3>How this pair looks with colour-vision differences</h3>
+  <div id="cvd-strip" class="cvd-strip"></div>
+  <p class="small">Simulations only change how the preview looks — every ratio and verdict on this page is calculated on the real colours you picked.</p>
+</div>
+<p class="copy-row"><button id="copy-result" class="btn">Copy result</button>
+<button id="copy-link" class="btn">Copy link to this pair</button></p>
 <section>
   <h2>Fix my colour</h2>
   <p>Failing a level? Pick the level you need and ContrastKit searches lightness in fine steps —
@@ -257,10 +276,9 @@ PAIR_TOOL = f"""
   shade is run through the real WCAG formula.</p>
   <label class="fld fld-inline">Target level
     <select data-fix-level>
-      <option value="4.5" selected>AA normal text — 4.5:1</option>
-      <option value="3">AA large text / UI — 3:1</option>
-      <option value="7">AAA normal text — 7:1</option>
-      <option value="4.5">AAA large text — 4.5:1</option>
+      <option value="3">AA large text &amp; UI components (3:1)</option>
+      <option value="4.5" selected>AA normal text (4.5:1) — also AAA large</option>
+      <option value="7">AAA normal text (7:1)</option>
     </select>
   </label>
   <div data-fix-result></div>
@@ -277,7 +295,7 @@ MATRIX_TOOL = """
   <p class="small" data-palette-note role="status"></p>
 </form>
 <div class="chips" data-palette-chips></div>
-<div data-matrix></div>
+<div class="matrix-scroll"><div data-matrix></div></div>
 <div class="legend">
   <span><i class="cell-aaa"></i> AAA (7:1+)</span>
   <span><i class="cell-aa"></i> AA normal (4.5:1+)</span>
@@ -330,8 +348,8 @@ PAGES = {}
 
 # ------------------------------------------------------------ homepage
 PAGES["index.html"] = page(
-    "ContrastKit — WCAG Colour Contrast Checker, Palette Matrix & Colour Fixer",
-    "Free WCAG contrast checker suite: check any colour pair, fix a failing colour to the nearest passing shade, test a whole palette in one matrix and export a report. Exact WCAG 2.x math, in your browser, no sign-up.",
+    "ContrastKit — WCAG Colour Contrast Checker & Fixer",
+    "Free WCAG contrast checker: test any colour pair, fix a failing colour to the nearest passing shade, and check a whole palette in one matrix. No sign-up.",
     "/", f"""
 <section class="hero">
   <p class="kicker">Free · No sign-up · Colours never leave your device</p>
@@ -344,7 +362,7 @@ PAGES["index.html"] = page(
   <h2>Pair checker</h2>
   {PAIR_TOOL}
 </section>
-<div class="ad-slot" data-slot="in-content"></div>
+<div class="ad-slot" data-slot="in-content" data-size="300x250"></div>
 <section id="palette-matrix">
   <h2>Palette matrix — every pair at once</h2>
   <p>Most checkers test one pair at a time. Paste up to 8 colours and see all of them against all
@@ -399,7 +417,7 @@ _guide_faqs = [
 ]
 PAGES["wcag-guide/index.html"] = page(
     "WCAG Contrast Guide — Ratios, Thresholds & the Pairs That Fail | ContrastKit",
-    "The WCAG 2.x contrast rules explained: AA and AAA thresholds, what large text means, how the ratio formula works, and the common brand-style colour pairs that fail — with the numbers.",
+    "The WCAG 2.x contrast rules explained: AA and AAA thresholds, large-text rules, the ratio formula, and the colour pairs that fail most — with the numbers.",
     "/wcag-guide/", f"""
 <section class="hero">
   <p class="kicker">WCAG Contrast Guide</p>
@@ -476,8 +494,9 @@ PAGES["privacy/index.html"] = page(
 are matched on your own device — they are never sent to a server, logged, or shared. Saved
 palettes are stored in your browser's local storage only, never sent anywhere, and are deleted
 if you clear this site's data. The report export is generated on your device and downloaded
-directly. There is no account and we ask for no personal details. This site shows ads served by
-Adsterra; ad partners may use cookies to show and measure ads.</p>
+directly. There is no account and we ask for no personal details. This site is built to show
+ads served by Adsterra: ad slots are reserved on its pages, and when ads are active, Adsterra
+and its partners may use cookies to show and measure those ads.</p>
 </section>""")
 
 PAGES["404.html"] = head("Page not found — ContrastKit", "That page is not here.", "/404.html", noindex=True) + """
@@ -494,7 +513,7 @@ def build():
             f.write(html)
     urls = [BASE + ("/" if rel == "index.html" else "/" + rel.replace("index.html", "")) for rel in PAGES if rel != "404.html"]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    sm += [f"<url><loc>{u}</loc></url>" for u in sorted(urls)]
+    sm += [f"<url><loc>{u}</loc><lastmod>2026-12-08</lastmod></url>" for u in sorted(urls)]
     sm.append("</urlset>")
     with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write("\n".join(sm) + "\n")
