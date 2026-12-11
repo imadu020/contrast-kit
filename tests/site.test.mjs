@@ -7,12 +7,15 @@ function check(name, fn) { fn(); passed++; console.log("ok -", name); }
 const root = new URL("../", import.meta.url).pathname;
 const read = (p) => readFileSync(root + p, "utf8");
 
-check("ads.js: slots empty placeholders, smartlink empty, download hook present and inert-safe", () => {
+check("ads.js: Adsterra 6270529 keys wired per slot, smartlink on download hook only", () => {
   const ads = read("assets/js/ads.js");
   assert.ok(ads.includes("window.noteGenuineDownload"), "noteGenuineDownload defined");
-  assert.ok(/smartlink:\s*""/.test(ads), "smartlink must be empty");
-  assert.ok(!/PASTE_728x90_KEY[\s\S]{0,40}invoke\.js/.test(ads.replace(/\/\*[\s\S]*?\*\//g, "")),
-    "no live (uncommented) placeholder invoke code");
+  assert.ok(ads.includes('"page-top"') && ads.includes("75f863381d8c08c4d722d3c3b6ec4287"), "728x90 key wired");
+  assert.ok(ads.includes('"in-content"') && ads.includes("692e8ad0501b9b61c92c01872bfb616d"), "300x250 key wired");
+  assert.ok(ads.includes('"page-bottom"') && ads.includes("container-2c7fbcf60b2715e7f36e56df564c39a1"), "Native key wired");
+  assert.ok(ads.includes('smartlink: "https://araplhn.org/4/dab16543ca39ba84c0e7cb79417b93eb"'), "smartlink wired");
+  assert.ok(!ads.includes("PASTE_"), "no placeholders left");
+  assert.ok(!/popunder|social.?bar/i.test(ads.replace(/No popunder, no social bar/g, "")), "no popunder/social bar code");
 });
 check("app.js calls noteGenuineDownload after the report download", () => {
   const app = read("assets/js/app.js");

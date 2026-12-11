@@ -164,8 +164,8 @@ def directory():
 
 
 def foot():
-    # Smartlink: when this site's Adsterra Smartlink key exists, add the labelled
-    # "Sponsored" footer link here (fleet pattern — see assets/js/ads.js config).
+    # Smartlink (placement 32792865, wired 11 Dec 2026) lives ONLY on the
+    # genuine-download hook in assets/js/ads.js — deliberately no footer link.
     return f"""<div class="ad-slot" data-slot="page-bottom" data-size="native"></div>
 </main>
 {sisters()}
