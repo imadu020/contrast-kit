@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2962FF">
+<title>APCA Contrast Checker — Lc Score vs WCAG Ratio | ContrastKit</title>
+<meta name="description" content="Free APCA contrast checker: get the WCAG 3 candidate Lc score beside the WCAG 2 ratio, see the readability bands, and where the two methods disagree.">
+<link rel="canonical" href="https://contrast-kit.pages.dev/apca-contrast-checker/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ContrastKit">
+<meta property="og:title" content="APCA Contrast Checker — Lc Score vs WCAG Ratio | ContrastKit">
+<meta property="og:description" content="Free APCA contrast checker: get the WCAG 3 candidate Lc score beside the WCAG 2 ratio, see the readability bands, and where the two methods disagree.">
+<meta property="og:url" content="https://contrast-kit.pages.dev/apca-contrast-checker/">
+<meta property="og:image" content="https://contrast-kit.pages.dev/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="ContrastKit — free WCAG color contrast checker and fixer">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="APCA Contrast Checker — Lc Score vs WCAG Ratio | ContrastKit">
+<meta name="twitter:description" content="Free APCA contrast checker: get the WCAG 3 candidate Lc score beside the WCAG 2 ratio, see the readability bands, and where the two methods disagree.">
+<link rel="icon" href="/assets/img/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/img/favicon-48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon-16.png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"ContrastKit","url":"https://contrast-kit.pages.dev/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Should I use APCA or WCAG 2 to pass an audit?", "acceptedAnswer": {"@type": "Answer", "text": "WCAG 2. Audits, laws and procurement rules cite WCAG 2.x ratios today; APCA is the candidate method being developed for WCAG 3 and has no compliance threshold yet. Use WCAG to pass, and APCA as a second opinion on how readable the pair really feels."}}, {"@type": "Question", "name": "Why can a pair pass WCAG AA but score poorly on APCA?", "acceptedAnswer": {"@type": "Answer", "text": "The WCAG ratio treats dark-on-light and light-on-dark identically and overstates contrast for dark pairs. #777777 on black passes AA at 4.69:1, yet APCA gives it only Lc \u221231 \u2014 spot-text territory. APCA models polarity and perceived lightness, so it catches that case."}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "ContrastKit APCA Contrast Checker", "url": "https://contrast-kit.pages.dev/apca-contrast-checker/", "applicationCategory": "DesignApplication", "operatingSystem": "Any (browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ContrastKit", "item": "https://contrast-kit.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "APCA Contrast Checker", "item": "https://contrast-kit.pages.dev/apca-contrast-checker/"}]}</script>
+</head>
+<body>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="/"><span class="logo-mark"><img src="/assets/img/logo.svg" alt="" width="38" height="38"></span>Contrast<span>Kit</span></a>
+    <nav><a href="/#pair-checker">Pair Checker</a><a href="/palette-contrast-matrix/">Palette Matrix</a><a href="/link-contrast-checker/">Link Checker</a><a href="/image-contrast-checker/">Image Checker</a><a href="/wcag-guide/">WCAG Guide</a><a href="/about/">About</a></nav>
+  </div>
+</header>
+<main>
+<div class="ad-slot leader-slot" data-slot="page-top" data-size="728x90"></div>
+
+<section class="hero">
+  <p class="kicker">Free · No sign-up · Colours never leave your device</p>
+  <h1>APCA contrast checker — <span>Lc beside the WCAG ratio</span></h1>
+  <p class="lede">APCA (Accessible Perceptual Contrast Algorithm) is the candidate contrast
+  method for WCAG 3. Instead of a ratio it gives a signed lightness-contrast score, Lc, that
+  knows which colour is the text. Check any pair both ways — and see the pairs where today's
+  legal standard and tomorrow's candidate disagree.</p>
+</section>
+<section data-tool="apca">
+  <h2>Check a pair both ways</h2>
+  <div class="pair-grid">
+    <div class="colour-panel" data-cfield="fg">
+  <h3>Text colour</h3>
+  <div class="swatch" data-cswatch style="background:#767676"></div>
+  <label class="fld-label" for="c-fg">Colour — hex, rgb(), hsl() or a name</label>
+  <div class="picker-row">
+    <input type="color" data-cpick value="#767676" aria-label="Text colour colour picker">
+    <input type="text" id="c-fg" data-ctext value="#767676" placeholder="#RRGGBB" autocomplete="off" spellcheck="false" aria-label="Text colour — hex, rgb(), hsl() or a name">
+  </div>
+  <p class="field-error" data-cerror hidden></p>
+</div>
+    <div class="swap-wrap"><button type="button" class="btn swap-btn" data-apca-swap title="Swap text and background colours" aria-label="Swap colours">⇄</button></div>
+    <div class="colour-panel" data-cfield="bg">
+  <h3>Background colour</h3>
+  <div class="swatch" data-cswatch style="background:#FFFFFF"></div>
+  <label class="fld-label" for="c-bg">Colour — hex, rgb(), hsl() or a name</label>
+  <div class="picker-row">
+    <input type="color" data-cpick value="#FFFFFF" aria-label="Background colour colour picker">
+    <input type="text" id="c-bg" data-ctext value="#FFFFFF" placeholder="#RRGGBB" autocomplete="off" spellcheck="false" aria-label="Background colour — hex, rgb(), hsl() or a name">
+  </div>
+  <p class="field-error" data-cerror hidden></p>
+</div>
+  </div>
+  <p class="copy-row">
+    <button type="button" class="btn ghost" data-preset-fg="#767676" data-preset-bg="#FFFFFF">Try #767676 on white</button>
+    <button type="button" class="btn ghost" data-preset-fg="#777777" data-preset-bg="#000000">Try #777777 on black</button>
+    <button type="button" class="btn ghost" data-preset-fg="#FFFFFF" data-preset-bg="#2962FF">Try white on brand blue</button>
+  </p>
+  <div class="preview" data-apca-preview>
+    <p class="pv-large">Large text in your pair</p>
+    <p class="pv-normal">Body text in your pair — the size APCA is strictest about, and the size most audits measure.</p>
+  </div>
+  <div data-results aria-live="polite"></div>
+  <p class="copy-row"><button type="button" class="btn" data-copy-tool>Copy result</button>
+  <a class="btn ghost" data-apca-open-pair href="/">Open this pair in the full checker &amp; fixer</a></p>
+</section>
+<div class="ad-slot" data-slot="in-content" data-size="300x250"></div>
+<section>
+  <h2>Reading the Lc score</h2>
+  <table class="data"><thead><tr><th>|Lc|</th><th>APCA guidance</th></tr></thead><tbody>
+    <tr><td>90+</td><td>Preferred for body text</td></tr>
+    <tr><td>75+</td><td>Minimum for body text</td></tr>
+    <tr><td>60+</td><td>Content text — large or fluent reading, not small body copy</td></tr>
+    <tr><td>45+</td><td>Large headlines and bold text</td></tr>
+    <tr><td>30+</td><td>Spot text only</td></tr>
+    <tr><td>15+</td><td>Non-text elements such as borders and icons</td></tr>
+  </tbody></table>
+  <p>The sign encodes polarity: positive Lc is dark text on a light background, negative is
+  light text on dark. Strength is the absolute value — Lc −75 is as strong as Lc +75. These
+  bands are APCA's own readability guidance, not a legal threshold; the WCAG 2 verdicts remain
+  the ones audits use. The maths here is the official apca-w3 implementation, verified against
+  its published test pairs.</p>
+  <h2>Where the two methods disagree</h2>
+  <ul class="notes">
+    <li><strong>#767676 on white</strong> passes WCAG AA for normal text (4.54:1) but scores Lc +72 — below APCA's 75 body-text minimum.</li>
+    <li><strong>#777777 on black</strong> passes WCAG AA (4.69:1) yet scores only Lc −31, because WCAG overstates dark pairs and ignores polarity.</li>
+    <li><strong>White on #2962FF</strong> passes WCAG AA (4.90:1) and scores Lc −79, comfortably readable by both methods.</li>
+  </ul>
+  <p>Use the preset buttons above to see each case live, then fix any failing pair in the
+  <a href="/#pair-checker">pair checker</a>.</p>
+</section>
+<section><h2>Common questions</h2><h3>Should I use APCA or WCAG 2 to pass an audit?</h3><p>WCAG 2. Audits, laws and procurement rules cite WCAG 2.x ratios today; APCA is the candidate method being developed for WCAG 3 and has no compliance threshold yet. Use WCAG to pass, and APCA as a second opinion on how readable the pair really feels.</p><h3>Why can a pair pass WCAG AA but score poorly on APCA?</h3><p>The WCAG ratio treats dark-on-light and light-on-dark identically and overstates contrast for dark pairs. #777777 on black passes AA at 4.69:1, yet APCA gives it only Lc −31 — spot-text territory. APCA models polarity and perceived lightness, so it catches that case.</p></section><div class="ad-slot" data-slot="page-bottom" data-size="native"></div>
+</main>
+<section class="sisters">
+  <h2>Related sites</h2>
+  <div class="sister-grid"><a class="sister-card" style="--sc:#5D4037" href="https://datafileworkbench.pages.dev"><span class="sister-mark">D</span><span class="sister-body"><strong>Data File Workbench</strong><span>Convert & clean data files in your browser</span></span><span class="sister-go">Open →</span></a><a class="sister-card" style="--sc:#6A1B9A" href="https://imagetoolshub-38j.pages.dev"><span class="sister-mark">I</span><span class="sister-body"><strong>Image Tools Hub</strong><span>Image tools in your browser</span></span><span class="sister-go">Open →</span></a><a class="sister-card" style="--sc:#B3261E" href="https://pdftoolshub.pages.dev"><span class="sister-mark">P</span><span class="sister-body"><strong>PDF Tools Hub</strong><span>PDF tools in your browser</span></span><span class="sister-go">Open →</span></a></div>
+</section>
+
+<footer class="site-foot">
+  <div class="site-foot-in">
+  <p><strong>ContrastKit</strong> — every colour pair in your palette, checked against WCAG in your browser. Facts checked 11 December 2026.</p>
+  <p class="foot-note">ContrastKit checks colour contrast only, using the WCAG 2.x formula. Automated contrast checks cover colour only — accessibility is more than contrast: keyboard access, focus order, labels, alt text and more all matter, and no automated checker can certify that a site is accessible or legally compliant.</p>
+  <p class="small"><a href="/">Color Contrast Checker</a> · <a href="/palette-contrast-matrix/">Palette Matrix</a> · <a href="/link-contrast-checker/">Link Contrast Checker</a> · <a href="/image-contrast-checker/">Image Contrast Checker</a> · <a href="/gradient-contrast-checker/">Gradient Contrast Checker</a> · <a href="/apca-contrast-checker/">APCA Checker</a> · <a href="/wcag-guide/">WCAG Guide</a></p>
+  <p class="small"><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/#all-our-websites">All our websites</a></p>
+  </div>
+</footer>
+<script src="/assets/js/ads.js" defer></script>
+<script src="/assets/js/contrast.js" defer></script>
+<script src="/assets/js/app.js" defer></script>
+<script src="/assets/js/tools.js" defer></script>
+</body>
+</html>

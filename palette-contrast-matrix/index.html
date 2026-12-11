@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2962FF">
+<title>Palette Contrast Matrix — Check Every Colour Pair | ContrastKit</title>
+<meta name="description" content="Free accessible palette checker: paste up to 8 brand colours, see every pair's WCAG ratio in one matrix, worst pairs first, with CSV and CSS export.">
+<link rel="canonical" href="https://contrast-kit.pages.dev/palette-contrast-matrix/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ContrastKit">
+<meta property="og:title" content="Palette Contrast Matrix — Check Every Colour Pair | ContrastKit">
+<meta property="og:description" content="Free accessible palette checker: paste up to 8 brand colours, see every pair's WCAG ratio in one matrix, worst pairs first, with CSV and CSS export.">
+<meta property="og:url" content="https://contrast-kit.pages.dev/palette-contrast-matrix/">
+<meta property="og:image" content="https://contrast-kit.pages.dev/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="ContrastKit — free WCAG color contrast checker and fixer">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Palette Contrast Matrix — Check Every Colour Pair | ContrastKit">
+<meta name="twitter:description" content="Free accessible palette checker: paste up to 8 brand colours, see every pair's WCAG ratio in one matrix, worst pairs first, with CSV and CSS export.">
+<link rel="icon" href="/assets/img/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/img/favicon-48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon-16.png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"ContrastKit","url":"https://contrast-kit.pages.dev/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many colours can the matrix check?", "acceptedAnswer": {"@type": "Answer", "text": "Up to 8 colours \u2014 28 unique pairs, each shown in both directions because text-on-background is not the same design decision as background-on-text, even though the ratio is symmetric. For a larger design system, run the matrix per theme or per component family."}}, {"@type": "Question", "name": "What do I do with the CSV and CSS export?", "acceptedAnswer": {"@type": "Answer", "text": "The CSV drops into a spreadsheet or audit document with every pair's ratio and verdicts. The CSS variables paste straight into a stylesheet as design tokens, so the palette you checked is the palette that ships."}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "ContrastKit Palette Contrast Matrix", "url": "https://contrast-kit.pages.dev/palette-contrast-matrix/", "applicationCategory": "DesignApplication", "operatingSystem": "Any (browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ContrastKit", "item": "https://contrast-kit.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "Palette Contrast Matrix", "item": "https://contrast-kit.pages.dev/palette-contrast-matrix/"}]}</script>
+</head>
+<body>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="/"><span class="logo-mark"><img src="/assets/img/logo.svg" alt="" width="38" height="38"></span>Contrast<span>Kit</span></a>
+    <nav><a href="/#pair-checker">Pair Checker</a><a href="/palette-contrast-matrix/">Palette Matrix</a><a href="/link-contrast-checker/">Link Checker</a><a href="/image-contrast-checker/">Image Checker</a><a href="/wcag-guide/">WCAG Guide</a><a href="/about/">About</a></nav>
+  </div>
+</header>
+<main>
+<div class="ad-slot leader-slot" data-slot="page-top" data-size="728x90"></div>
+
+<section class="hero">
+  <p class="kicker">Free · No sign-up · Colours never leave your device</p>
+  <h1>Palette contrast matrix — <span>every pair, at once</span></h1>
+  <p class="lede">Brand palettes fail in combinations nobody checked: the accent on the tint,
+  the grey on the dark surface. Paste up to 8 colours — from brand guidelines, CSS or a spec —
+  and see all of them against all of them, colour-coded by WCAG level, worst pairs first.</p>
+</section>
+<section data-tool="palette">
+  <h2>Check your palette</h2>
+  <form class="tool-form" data-pal-form autocomplete="off">
+    <label class="fld">Add colours — paste hex, rgb() or hsl() values in any text
+      <textarea class="paste-box" data-pal-input placeholder="e.g. #2962FF, #111111, #F5F5F5 — up to 8 colours"></textarea>
+    </label>
+    <p><button class="btn" type="submit">Add colours</button>
+    <button class="btn ghost" type="button" data-pal-clear>Clear palette</button></p>
+    <p class="small" data-pal-note role="status"></p>
+  </form>
+  <div class="chips" data-pal-chips></div>
+  <div class="matrix-scroll"><div data-pal-matrix></div></div>
+  <div class="legend">
+    <span><i class="cell-aaa"></i> AAA (7:1+)</span>
+    <span><i class="cell-aa"></i> AA normal (4.5:1+)</span>
+    <span><i class="cell-large"></i> Large text / UI only (3:1+)</span>
+    <span><i class="cell-fail"></i> Fails everything</span>
+  </div>
+  <div data-pal-worst></div>
+  <p><button class="btn" type="button" data-pal-csv>Download matrix (.csv)</button>
+  <button class="btn ghost" type="button" data-pal-css>Copy CSS variables</button></p>
+  <p class="small">Click any cell to open that pair in the full checker with the nearest-shade fixer.</p>
+</section>
+<div class="ad-slot" data-slot="in-content" data-size="300x250"></div>
+<section>
+  <h2>How to use the matrix like a design system audit</h2>
+  <ol class="notes">
+    <li><strong>Paste the real tokens</strong> — text, background, surface, accent, muted, border — not the marketing swatches.</li>
+    <li><strong>Read the worst pairs first.</strong> They are listed under the matrix; each one is a combination a visitor may actually meet.</li>
+    <li><strong>Decide allowed combinations</strong> and write them down: which colours may carry body text (4.5:1+), which are large-text or decoration only.</li>
+    <li><strong>Fix at the token level</strong> with the <a href="/#pair-checker">nearest-shade fixer</a>, then re-run the matrix — one token change can break a different pair.</li>
+    <li><strong>Export the evidence:</strong> CSV for the audit file, CSS variables for the stylesheet.</li>
+  </ol>
+</section>
+<section><h2>Common questions</h2><h3>How many colours can the matrix check?</h3><p>Up to 8 colours — 28 unique pairs, each shown in both directions because text-on-background is not the same design decision as background-on-text, even though the ratio is symmetric. For a larger design system, run the matrix per theme or per component family.</p><h3>What do I do with the CSV and CSS export?</h3><p>The CSV drops into a spreadsheet or audit document with every pair's ratio and verdicts. The CSS variables paste straight into a stylesheet as design tokens, so the palette you checked is the palette that ships.</p></section><div class="ad-slot" data-slot="page-bottom" data-size="native"></div>
+</main>
+<section class="sisters">
+  <h2>Related sites</h2>
+  <div class="sister-grid"><a class="sister-card" style="--sc:#5D4037" href="https://datafileworkbench.pages.dev"><span class="sister-mark">D</span><span class="sister-body"><strong>Data File Workbench</strong><span>Convert & clean data files in your browser</span></span><span class="sister-go">Open →</span></a><a class="sister-card" style="--sc:#6A1B9A" href="https://imagetoolshub-38j.pages.dev"><span class="sister-mark">I</span><span class="sister-body"><strong>Image Tools Hub</strong><span>Image tools in your browser</span></span><span class="sister-go">Open →</span></a><a class="sister-card" style="--sc:#B3261E" href="https://pdftoolshub.pages.dev"><span class="sister-mark">P</span><span class="sister-body"><strong>PDF Tools Hub</strong><span>PDF tools in your browser</span></span><span class="sister-go">Open →</span></a></div>
+</section>
+
+<footer class="site-foot">
+  <div class="site-foot-in">
+  <p><strong>ContrastKit</strong> — every colour pair in your palette, checked against WCAG in your browser. Facts checked 11 December 2026.</p>
+  <p class="foot-note">ContrastKit checks colour contrast only, using the WCAG 2.x formula. Automated contrast checks cover colour only — accessibility is more than contrast: keyboard access, focus order, labels, alt text and more all matter, and no automated checker can certify that a site is accessible or legally compliant.</p>
+  <p class="small"><a href="/">Color Contrast Checker</a> · <a href="/palette-contrast-matrix/">Palette Matrix</a> · <a href="/link-contrast-checker/">Link Contrast Checker</a> · <a href="/image-contrast-checker/">Image Contrast Checker</a> · <a href="/gradient-contrast-checker/">Gradient Contrast Checker</a> · <a href="/apca-contrast-checker/">APCA Checker</a> · <a href="/wcag-guide/">WCAG Guide</a></p>
+  <p class="small"><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/#all-our-websites">All our websites</a></p>
+  </div>
+</footer>
+<script src="/assets/js/ads.js" defer></script>
+<script src="/assets/js/contrast.js" defer></script>
+<script src="/assets/js/app.js" defer></script>
+<script src="/assets/js/tools.js" defer></script>
+</body>
+</html>

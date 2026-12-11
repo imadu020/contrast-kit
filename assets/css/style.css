@@ -183,3 +183,23 @@ table.matrix th{text-align:center}
   .swap-wrap{padding-top:0;justify-content:center}
   .ratio-big{font-size:2rem}
 }
+
+/* ---- tool pages (11 Dec 2026) ---- */
+.pair-grid-3{grid-template-columns:1fr 1fr 1fr}
+.tool-card{display:block;text-decoration:none;color:var(--ink)}
+.tool-card:hover{border-color:var(--accent)}
+.check-row{display:flex;gap:10px;align-items:center;font-weight:600;margin:14px 0;min-height:44px;cursor:pointer}
+.check-row input{width:22px;height:22px;accent-color:var(--accent);flex:0 0 auto}
+.verdict{display:inline-block;padding:1px 10px;border-radius:6px;color:#fff;font-size:.82rem;font-weight:800;letter-spacing:.05em}
+.verdict.pass{background:var(--good)}
+.verdict.fail{background:var(--bad)}
+.is-stale{opacity:.45}
+.img-wrap{border:2px solid var(--line);border-radius:14px;overflow:hidden;margin:14px 0;background:#fff}
+.img-wrap canvas{display:block;width:100%;height:auto;cursor:crosshair;touch-action:manipulation}
+.grad-preview{border:none}
+.cell-link{color:inherit;text-decoration:none;display:block;min-height:44px;line-height:44px}
+.cell-link:hover{text-decoration:underline}
+label.btn{cursor:pointer}
+@media (max-width:760px){
+  .pair-grid-3{grid-template-columns:1fr}
+}

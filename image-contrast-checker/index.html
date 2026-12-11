@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2962FF">
+<title>Image Contrast Checker — Sample a Screenshot | ContrastKit</title>
+<meta name="description" content="Free image contrast checker: upload a screenshot or mockup, click the text and background to sample their real colours, and get the WCAG ratio. Nothing uploaded.">
+<link rel="canonical" href="https://contrast-kit.pages.dev/image-contrast-checker/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ContrastKit">
+<meta property="og:title" content="Image Contrast Checker — Sample a Screenshot | ContrastKit">
+<meta property="og:description" content="Free image contrast checker: upload a screenshot or mockup, click the text and background to sample their real colours, and get the WCAG ratio. Nothing uploaded.">
+<meta property="og:url" content="https://contrast-kit.pages.dev/image-contrast-checker/">
+<meta property="og:image" content="https://contrast-kit.pages.dev/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="ContrastKit — free WCAG color contrast checker and fixer">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Image Contrast Checker — Sample a Screenshot | ContrastKit">
+<meta name="twitter:description" content="Free image contrast checker: upload a screenshot or mockup, click the text and background to sample their real colours, and get the WCAG ratio. Nothing uploaded.">
+<link rel="icon" href="/assets/img/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/img/favicon-48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon-16.png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"ContrastKit","url":"https://contrast-kit.pages.dev/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is my image uploaded anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. The image is read by your browser and drawn on a canvas on your device; sampling reads pixels locally. Nothing is sent to a server \u2014 close the tab and the image is gone."}}, {"@type": "Question", "name": "Why sample a screenshot instead of using the design file's hex values?", "acceptedAnswer": {"@type": "Answer", "text": "Because what ships is not always what was designed: compression, overlays, transparency and anti-aliasing change the rendered colour. Sampling the actual pixels checks what visitors really see. Sample from the middle of a letterform and a flat area of background, avoiding edges."}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "ContrastKit Image Contrast Checker", "url": "https://contrast-kit.pages.dev/image-contrast-checker/", "applicationCategory": "DesignApplication", "operatingSystem": "Any (browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ContrastKit", "item": "https://contrast-kit.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "Image Contrast Checker", "item": "https://contrast-kit.pages.dev/image-contrast-checker/"}]}</script>
+</head>
+<body>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="/"><span class="logo-mark"><img src="/assets/img/logo.svg" alt="" width="38" height="38"></span>Contrast<span>Kit</span></a>
+    <nav><a href="/#pair-checker">Pair Checker</a><a href="/palette-contrast-matrix/">Palette Matrix</a><a href="/link-contrast-checker/">Link Checker</a><a href="/image-contrast-checker/">Image Checker</a><a href="/wcag-guide/">WCAG Guide</a><a href="/about/">About</a></nav>
+  </div>
+</header>
+<main>
+<div class="ad-slot leader-slot" data-slot="page-top" data-size="728x90"></div>
+
+<section class="hero">
+  <p class="kicker">Free · No sign-up · Image never leaves your device</p>
+  <h1>Image contrast checker — <span>sample the real pixels</span></h1>
+  <p class="lede">Text over a photo, a button in a mockup, a chart label in a screenshot: the
+  colours that matter are the rendered ones. Open your image, click the text, click its
+  background, and get the exact WCAG ratio and verdicts. Try it on the built-in demo first —
+  no file needed.</p>
+</section>
+<section data-tool="image">
+  <h2>Sample your image</h2>
+  <p><label class="btn" for="img-file">Open an image…</label>
+  <input type="file" id="img-file" data-img-file accept="image/*" class="vh">
+  <button type="button" class="btn ghost" data-img-demo>Use the demo image</button></p>
+  <p class="small" data-img-note role="status">Demo image shown. Open your own screenshot or mockup to check real colours — it stays on this device.</p>
+  <div class="pv-controls" role="radiogroup" aria-label="What the next click samples">
+    <label><input type="radio" name="sample-mode" value="fg" checked> Next click samples the <strong>text</strong></label>
+    <label><input type="radio" name="sample-mode" value="bg"> Next click samples the <strong>background</strong></label>
+  </div>
+  <div class="img-wrap"><canvas data-img-canvas width="960" height="420" aria-label="Image to sample. Click to pick a colour."></canvas></div>
+  <div class="pair-grid">
+    <div class="colour-panel" data-cfield="fg">
+  <h3>Sampled text colour</h3>
+  <div class="swatch" data-cswatch style="background:#FFFFFF"></div>
+  <label class="fld-label" for="c-fg">Colour — hex, rgb(), hsl() or a name</label>
+  <div class="picker-row">
+    <input type="color" data-cpick value="#FFFFFF" aria-label="Sampled text colour colour picker">
+    <input type="text" id="c-fg" data-ctext value="#FFFFFF" placeholder="#RRGGBB" autocomplete="off" spellcheck="false" aria-label="Sampled text colour — hex, rgb(), hsl() or a name">
+  </div>
+  <p class="field-error" data-cerror hidden></p>
+</div>
+    <div class="swap-wrap"><button type="button" class="btn swap-btn" data-img-swap title="Swap sampled colours" aria-label="Swap sampled colours">⇄</button></div>
+    <div class="colour-panel" data-cfield="bg">
+  <h3>Sampled background colour</h3>
+  <div class="swatch" data-cswatch style="background:#2962FF"></div>
+  <label class="fld-label" for="c-bg">Colour — hex, rgb(), hsl() or a name</label>
+  <div class="picker-row">
+    <input type="color" data-cpick value="#2962FF" aria-label="Sampled background colour colour picker">
+    <input type="text" id="c-bg" data-ctext value="#2962FF" placeholder="#RRGGBB" autocomplete="off" spellcheck="false" aria-label="Sampled background colour — hex, rgb(), hsl() or a name">
+  </div>
+  <p class="field-error" data-cerror hidden></p>
+</div>
+  </div>
+  <div class="preview" data-img-preview>
+    <p class="pv-large">Sampled pair at large size</p>
+    <p class="pv-normal">And at body-text size, where the strict 4.5:1 AA line applies.</p>
+  </div>
+  <div data-results aria-live="polite"></div>
+  <p class="copy-row"><button type="button" class="btn" data-copy-tool>Copy result</button>
+  <a class="btn ghost" data-img-open-pair href="/">Open this pair in the full checker &amp; fixer</a></p>
+</section>
+<div class="ad-slot" data-slot="in-content" data-size="300x250"></div>
+<section>
+  <h2>How to sample honestly</h2>
+  <ul class="notes">
+    <li><strong>Sample the middle of a letter</strong>, not its anti-aliased edge — edge pixels are blends and flatter the result.</li>
+    <li><strong>Sample the background right behind the text</strong>, especially over photos: the weakest spot behind the words is the one that counts.</li>
+    <li><strong>Check several spots</strong> on a photo or gradient background and keep the worst ratio; the <a href="/gradient-contrast-checker/">gradient checker</a> does this automatically for CSS gradients.</li>
+    <li><strong>JPEG artefacts shift colours</strong> slightly. For a borderline result, confirm with the source hex values in the <a href="/#pair-checker">pair checker</a>.</li>
+  </ul>
+</section>
+<section><h2>Common questions</h2><h3>Is my image uploaded anywhere?</h3><p>No. The image is read by your browser and drawn on a canvas on your device; sampling reads pixels locally. Nothing is sent to a server — close the tab and the image is gone.</p><h3>Why sample a screenshot instead of using the design file's hex values?</h3><p>Because what ships is not always what was designed: compression, overlays, transparency and anti-aliasing change the rendered colour. Sampling the actual pixels checks what visitors really see. Sample from the middle of a letterform and a flat area of background, avoiding edges.</p></section><div class="ad-slot" data-slot="page-bottom" data-size="native"></div>
+</main>
+<section class="sisters">
+  <h2>Related sites</h2>
+  <div class="sister-grid"><a class="sister-card" style="--sc:#5D4037" href="https://datafileworkbench.pages.dev"><span class="sister-mark">D</span><span class="sister-body"><strong>Data File Workbench</strong><span>Convert & clean data files in your browser</span></span><span class="sister-go">Open →</span></a><a class="sister-card" style="--sc:#6A1B9A" href="https://imagetoolshub-38j.pages.dev"><span class="sister-mark">I</span><span class="sister-body"><strong>Image Tools Hub</strong><span>Image tools in your browser</span></span><span class="sister-go">Open →</span></a><a class="sister-card" style="--sc:#B3261E" href="https://pdftoolshub.pages.dev"><span class="sister-mark">P</span><span class="sister-body"><strong>PDF Tools Hub</strong><span>PDF tools in your browser</span></span><span class="sister-go">Open →</span></a></div>
+</section>
+
+<footer class="site-foot">
+  <div class="site-foot-in">
+  <p><strong>ContrastKit</strong> — every colour pair in your palette, checked against WCAG in your browser. Facts checked 11 December 2026.</p>
+  <p class="foot-note">ContrastKit checks colour contrast only, using the WCAG 2.x formula. Automated contrast checks cover colour only — accessibility is more than contrast: keyboard access, focus order, labels, alt text and more all matter, and no automated checker can certify that a site is accessible or legally compliant.</p>
+  <p class="small"><a href="/">Color Contrast Checker</a> · <a href="/palette-contrast-matrix/">Palette Matrix</a> · <a href="/link-contrast-checker/">Link Contrast Checker</a> · <a href="/image-contrast-checker/">Image Contrast Checker</a> · <a href="/gradient-contrast-checker/">Gradient Contrast Checker</a> · <a href="/apca-contrast-checker/">APCA Checker</a> · <a href="/wcag-guide/">WCAG Guide</a></p>
+  <p class="small"><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/#all-our-websites">All our websites</a></p>
+  </div>
+</footer>
+<script src="/assets/js/ads.js" defer></script>
+<script src="/assets/js/contrast.js" defer></script>
+<script src="/assets/js/app.js" defer></script>
+<script src="/assets/js/tools.js" defer></script>
+</body>
+</html>

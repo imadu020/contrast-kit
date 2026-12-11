@@ -3,21 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ContrastKit — WCAG Colour Contrast Checker & Fixer</title>
-<meta name="description" content="Free WCAG contrast checker: test any colour pair, fix a failing colour to the nearest passing shade, and check a whole palette in one matrix. No sign-up.">
+<meta name="theme-color" content="#2962FF">
+<title>Color Contrast Checker — Free WCAG AA/AAA & Fixer | ContrastKit</title>
+<meta name="description" content="Free online color contrast checker: test any pair against WCAG AA/AAA, fix a failing color to the nearest passing shade, and check a whole palette. No sign-up.">
 <link rel="canonical" href="https://contrast-kit.pages.dev/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ContrastKit">
-<meta property="og:title" content="ContrastKit — WCAG Colour Contrast Checker & Fixer">
-<meta property="og:description" content="Free WCAG contrast checker: test any colour pair, fix a failing colour to the nearest passing shade, and check a whole palette in one matrix. No sign-up.">
+<meta property="og:title" content="Color Contrast Checker — Free WCAG AA/AAA & Fixer | ContrastKit">
+<meta property="og:description" content="Free online color contrast checker: test any pair against WCAG AA/AAA, fix a failing color to the nearest passing shade, and check a whole palette. No sign-up.">
 <meta property="og:url" content="https://contrast-kit.pages.dev/">
 <meta property="og:image" content="https://contrast-kit.pages.dev/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="ContrastKit — free WCAG color contrast checker and fixer">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="ContrastKit — WCAG Colour Contrast Checker & Fixer">
-<meta name="twitter:description" content="Free WCAG contrast checker: test any colour pair, fix a failing colour to the nearest passing shade, and check a whole palette in one matrix. No sign-up.">
+<meta name="twitter:title" content="Color Contrast Checker — Free WCAG AA/AAA & Fixer | ContrastKit">
+<meta name="twitter:description" content="Free online color contrast checker: test any pair against WCAG AA/AAA, fix a failing color to the nearest passing shade, and check a whole palette. No sign-up.">
 <link rel="icon" href="/assets/img/favicon.ico" sizes="any">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" type="image/png" sizes="48x48" href="/assets/img/favicon-48.png">
@@ -32,7 +34,7 @@
 <header class="site-head">
   <div class="head-in">
     <a class="brand" href="/"><span class="logo-mark"><img src="/assets/img/logo.svg" alt="" width="38" height="38"></span>Contrast<span>Kit</span></a>
-    <nav><a href="/#pair-checker">Pair Checker</a><a href="/#palette-matrix">Palette Matrix</a><a href="/#saved-palettes">Saved Palettes</a><a href="/wcag-guide/">WCAG Guide</a><a href="/about/">About</a></nav>
+    <nav><a href="/#pair-checker">Pair Checker</a><a href="/palette-contrast-matrix/">Palette Matrix</a><a href="/link-contrast-checker/">Link Checker</a><a href="/image-contrast-checker/">Image Checker</a><a href="/wcag-guide/">WCAG Guide</a><a href="/about/">About</a></nav>
   </div>
 </header>
 <main>
@@ -40,7 +42,7 @@
 
 <section class="hero">
   <p class="kicker">Free · No sign-up · Colours never leave your device</p>
-  <h1>Every colour pair, checked — <span>and fixed</span></h1>
+  <h1>Color contrast checker — every pair checked, <span>and fixed</span></h1>
   <p class="lede">Low contrast is the most common accessibility failure on the web. ContrastKit
   checks a pair against every WCAG level, finds the nearest shade that passes when one fails,
   tests a whole palette in a single matrix, and exports the report — instantly, in your browser.</p>
@@ -56,6 +58,7 @@
   <div class="picker-row">
     <input type="color" data-picker value="#777777" aria-label="Text colour colour picker">
     <input type="text" id="hex-fg" data-hex value="#777777" placeholder="#RRGGBB" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Text colour — hex, rgb(), hsl() or a name">
+    <button type="button" class="btn ghost list-btn" data-eyedropper="fg" hidden>Pick from screen</button>
   </div>
   <p class="field-error" id="fg-error" hidden></p>
   <div class="hsl-row"><label for="hsl-fg-h">Hue</label><input id="hsl-fg-h" type="range" min="0" max="360" step="1" data-hsl="h"><span class="hsl-val" data-hsl-val="h">0°</span></div>
@@ -70,6 +73,7 @@
   <div class="picker-row">
     <input type="color" data-picker value="#FFFFFF" aria-label="Background colour colour picker">
     <input type="text" id="hex-bg" data-hex value="#FFFFFF" placeholder="#RRGGBB" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Background colour — hex, rgb(), hsl() or a name">
+    <button type="button" class="btn ghost list-btn" data-eyedropper="bg" hidden>Pick from screen</button>
   </div>
   <p class="field-error" id="bg-error" hidden></p>
   <div class="hsl-row"><label for="hsl-bg-h">Hue</label><input id="hsl-bg-h" type="range" min="0" max="360" step="1" data-hsl="h"><span class="hsl-val" data-hsl-val="h">0°</span></div>
@@ -145,7 +149,9 @@
   <span><i class="cell-fail"></i> Fails everything</span>
 </div>
 <div data-worst></div>
-<p><button class="btn" type="button" data-export>Download the report (.txt)</button></p>
+<p><button class="btn" type="button" data-export>Download the report (.txt)</button>
+<button class="btn ghost" type="button" data-export-csv>Download matrix (.csv)</button>
+<button class="btn ghost" type="button" data-copy-css>Copy CSS variables</button></p>
 
 </section>
 <section id="saved-palettes">
@@ -161,6 +167,7 @@
 <div data-saved-list></div>
 
 </section>
+<section><h2>Every contrast job, one free toolkit</h2><div class="steps"><a class="step tool-card" href="/#pair-checker"><strong>Pair checker & fixer</strong>Any two colours: every WCAG verdict, APCA score, colour-vision preview and the nearest passing shade.</a><a class="step tool-card" href="/palette-contrast-matrix/"><strong>Palette contrast matrix</strong>Paste up to 8 brand colours and check every pair at once, worst first, with CSV and CSS export.</a><a class="step tool-card" href="/link-contrast-checker/"><strong>Link contrast checker</strong>Link vs background and link vs surrounding text — the 3:1 rule for links without underlines.</a><a class="step tool-card" href="/image-contrast-checker/"><strong>Image contrast checker</strong>Upload a screenshot or mockup and click the text and its background to sample the real colours.</a><a class="step tool-card" href="/gradient-contrast-checker/"><strong>Gradient contrast checker</strong>Text over a gradient fails at its weakest point — find that worst-case ratio and fix the text colour.</a><a class="step tool-card" href="/apca-contrast-checker/"><strong>APCA contrast checker</strong>The WCAG 3 candidate Lc score beside the WCAG 2 ratio, including pairs where the two disagree.</a></div></section>
 <section>
   <h2>The WCAG contrast requirements, plainly</h2>
   <div class="steps">
@@ -201,13 +208,15 @@
 
 <footer class="site-foot">
   <div class="site-foot-in">
-  <p><strong>ContrastKit</strong> — every colour pair in your palette, checked against WCAG in your browser. Facts checked 7 December 2026.</p>
+  <p><strong>ContrastKit</strong> — every colour pair in your palette, checked against WCAG in your browser. Facts checked 11 December 2026.</p>
   <p class="foot-note">ContrastKit checks colour contrast only, using the WCAG 2.x formula. Automated contrast checks cover colour only — accessibility is more than contrast: keyboard access, focus order, labels, alt text and more all matter, and no automated checker can certify that a site is accessible or legally compliant.</p>
-  <p class="small"><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/wcag-guide/">WCAG Guide</a> · <a href="/#all-our-websites">All our websites</a></p>
+  <p class="small"><a href="/">Color Contrast Checker</a> · <a href="/palette-contrast-matrix/">Palette Matrix</a> · <a href="/link-contrast-checker/">Link Contrast Checker</a> · <a href="/image-contrast-checker/">Image Contrast Checker</a> · <a href="/gradient-contrast-checker/">Gradient Contrast Checker</a> · <a href="/apca-contrast-checker/">APCA Checker</a> · <a href="/wcag-guide/">WCAG Guide</a></p>
+  <p class="small"><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/#all-our-websites">All our websites</a></p>
   </div>
 </footer>
 <script src="/assets/js/ads.js" defer></script>
 <script src="/assets/js/contrast.js" defer></script>
 <script src="/assets/js/app.js" defer></script>
+<script src="/assets/js/tools.js" defer></script>
 </body>
 </html>

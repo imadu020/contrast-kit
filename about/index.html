@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2962FF">
 <title>About ContrastKit — Exact WCAG Math, Nothing Uploaded</title>
 <meta name="description" content="How ContrastKit works: the exact WCAG 2.x luminance formula, a computed nearest-shade fixer, a full palette matrix, and what the site deliberately does not claim.">
 <link rel="canonical" href="https://contrast-kit.pages.dev/about/">
@@ -15,6 +16,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="ContrastKit — free WCAG color contrast checker and fixer">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="About ContrastKit — Exact WCAG Math, Nothing Uploaded">
 <meta name="twitter:description" content="How ContrastKit works: the exact WCAG 2.x luminance formula, a computed nearest-shade fixer, a full palette matrix, and what the site deliberately does not claim.">
@@ -32,7 +34,7 @@
 <header class="site-head">
   <div class="head-in">
     <a class="brand" href="/"><span class="logo-mark"><img src="/assets/img/logo.svg" alt="" width="38" height="38"></span>Contrast<span>Kit</span></a>
-    <nav><a href="/#pair-checker">Pair Checker</a><a href="/#palette-matrix">Palette Matrix</a><a href="/#saved-palettes">Saved Palettes</a><a href="/wcag-guide/">WCAG Guide</a><a href="/about/">About</a></nav>
+    <nav><a href="/#pair-checker">Pair Checker</a><a href="/palette-contrast-matrix/">Palette Matrix</a><a href="/link-contrast-checker/">Link Checker</a><a href="/image-contrast-checker/">Image Checker</a><a href="/wcag-guide/">WCAG Guide</a><a href="/about/">About</a></nav>
   </div>
 </header>
 <main>
@@ -49,11 +51,12 @@ passes instead of leaving you to drag a lightness slider by eye.</p>
 <ul class="notes">
 <li><strong>The exact WCAG 2.x formula.</strong> sRGB channels are linearised, weighted 0.2126 / 0.7152 / 0.0722 into relative luminance, and combined as (L1 + 0.05) / (L2 + 0.05). Black on white is 21.00, white on white is 1.00, #777777 on white is 4.48 — check them yourself in the tool.</li>
 <li><strong>A computed fixer, not a lookup.</strong> The fix search steps lightness in 0.1-point increments in both directions and returns the first shade whose real rounded hex passes — the nearest passing shade by construction.</li>
+<li><strong>The hard cases too.</strong> Dedicated checkers cover link-vs-surrounding-text contrast, text over gradients (worst point, not the average), colours sampled from your own screenshot, a full palette matrix with CSV/CSS export, and the APCA score proposed for WCAG 3 — all from the same verified engine.</li>
 <li><strong>Everything on-device.</strong> The checker, matrix, fixer, saved palettes and report all run in your browser. Your colours are never sent to a server; saved palettes live in your browser's local storage only.</li>
 </ul>
 <h2>What ContrastKit is not</h2>
 <p>ContrastKit checks colour contrast only, using the WCAG 2.x formula. Automated contrast checks cover colour only — accessibility is more than contrast: keyboard access, focus order, labels, alt text and more all matter, and no automated checker can certify that a site is accessible or legally compliant.</p>
-<p class="small">Facts checked 7 December 2026.</p>
+<p class="small">Facts checked 11 December 2026.</p>
 </section><div class="ad-slot" data-slot="page-bottom" data-size="native"></div>
 </main>
 <section class="sisters">
@@ -63,13 +66,15 @@ passes instead of leaving you to drag a lightness slider by eye.</p>
 
 <footer class="site-foot">
   <div class="site-foot-in">
-  <p><strong>ContrastKit</strong> — every colour pair in your palette, checked against WCAG in your browser. Facts checked 7 December 2026.</p>
+  <p><strong>ContrastKit</strong> — every colour pair in your palette, checked against WCAG in your browser. Facts checked 11 December 2026.</p>
   <p class="foot-note">ContrastKit checks colour contrast only, using the WCAG 2.x formula. Automated contrast checks cover colour only — accessibility is more than contrast: keyboard access, focus order, labels, alt text and more all matter, and no automated checker can certify that a site is accessible or legally compliant.</p>
-  <p class="small"><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/wcag-guide/">WCAG Guide</a> · <a href="/#all-our-websites">All our websites</a></p>
+  <p class="small"><a href="/">Color Contrast Checker</a> · <a href="/palette-contrast-matrix/">Palette Matrix</a> · <a href="/link-contrast-checker/">Link Contrast Checker</a> · <a href="/image-contrast-checker/">Image Contrast Checker</a> · <a href="/gradient-contrast-checker/">Gradient Contrast Checker</a> · <a href="/apca-contrast-checker/">APCA Checker</a> · <a href="/wcag-guide/">WCAG Guide</a></p>
+  <p class="small"><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/#all-our-websites">All our websites</a></p>
   </div>
 </footer>
 <script src="/assets/js/ads.js" defer></script>
 <script src="/assets/js/contrast.js" defer></script>
 <script src="/assets/js/app.js" defer></script>
+<script src="/assets/js/tools.js" defer></script>
 </body>
 </html>

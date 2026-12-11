@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2962FF">
+<title>Gradient Contrast Checker — Worst-Case Text Ratio | ContrastKit</title>
+<meta name="description" content="Free gradient contrast checker: find the weakest point behind text on a CSS gradient, get the true worst-case WCAG ratio, and fix the text colour. No sign-up.">
+<link rel="canonical" href="https://contrast-kit.pages.dev/gradient-contrast-checker/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ContrastKit">
+<meta property="og:title" content="Gradient Contrast Checker — Worst-Case Text Ratio | ContrastKit">
+<meta property="og:description" content="Free gradient contrast checker: find the weakest point behind text on a CSS gradient, get the true worst-case WCAG ratio, and fix the text colour. No sign-up.">
+<meta property="og:url" content="https://contrast-kit.pages.dev/gradient-contrast-checker/">
+<meta property="og:image" content="https://contrast-kit.pages.dev/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="ContrastKit — free WCAG color contrast checker and fixer">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Gradient Contrast Checker — Worst-Case Text Ratio | ContrastKit">
+<meta name="twitter:description" content="Free gradient contrast checker: find the weakest point behind text on a CSS gradient, get the true worst-case WCAG ratio, and fix the text colour. No sign-up.">
+<link rel="icon" href="/assets/img/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/img/favicon-48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon-16.png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"ContrastKit","url":"https://contrast-kit.pages.dev/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which point of the gradient does WCAG judge?", "acceptedAnswer": {"@type": "Answer", "text": "WCAG does not name a single point \u2014 the text must be readable everywhere it sits, so the honest test is the weakest point behind the text: the place where the gradient colour is closest in luminance to the text colour. That worst-case ratio is what this checker reports."}}, {"@type": "Question", "name": "Does the gradient angle matter?", "acceptedAnswer": {"@type": "Answer", "text": "Not for the worst case. Angle changes where the weak point falls on screen, not which colours the gradient passes through. What matters is the two end colours and the text colour."}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "ContrastKit Gradient Contrast Checker", "url": "https://contrast-kit.pages.dev/gradient-contrast-checker/", "applicationCategory": "DesignApplication", "operatingSystem": "Any (browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ContrastKit", "item": "https://contrast-kit.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "Gradient Contrast Checker", "item": "https://contrast-kit.pages.dev/gradient-contrast-checker/"}]}</script>
+</head>
+<body>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="/"><span class="logo-mark"><img src="/assets/img/logo.svg" alt="" width="38" height="38"></span>Contrast<span>Kit</span></a>
+    <nav><a href="/#pair-checker">Pair Checker</a><a href="/palette-contrast-matrix/">Palette Matrix</a><a href="/link-contrast-checker/">Link Checker</a><a href="/image-contrast-checker/">Image Checker</a><a href="/wcag-guide/">WCAG Guide</a><a href="/about/">About</a></nav>
+  </div>
+</header>
+<main>
+<div class="ad-slot leader-slot" data-slot="page-top" data-size="728x90"></div>
+
+<section class="hero">
+  <p class="kicker">Free · No sign-up · Colours never leave your device</p>
+  <h1>Gradient contrast checker — <span>the worst point counts</span></h1>
+  <p class="lede">White text on a blue-to-sky gradient can pass at the dark end and vanish at the
+  light end. Checking one end — or the average — hides the failure. This checker samples the
+  whole gradient, reports the weakest ratio your text actually sits on, and finds the nearest
+  text shade that passes everywhere.</p>
+</section>
+<section data-tool="gradient">
+  <h2>Check text over a gradient</h2>
+  <div class="pair-grid pair-grid-3">
+    <div class="colour-panel" data-cfield="text">
+  <h3>Text colour</h3>
+  <div class="swatch" data-cswatch style="background:#FFFFFF"></div>
+  <label class="fld-label" for="c-text">Colour — hex, rgb(), hsl() or a name</label>
+  <div class="picker-row">
+    <input type="color" data-cpick value="#FFFFFF" aria-label="Text colour colour picker">
+    <input type="text" id="c-text" data-ctext value="#FFFFFF" placeholder="#RRGGBB" autocomplete="off" spellcheck="false" aria-label="Text colour — hex, rgb(), hsl() or a name">
+  </div>
+  <p class="field-error" data-cerror hidden></p>
+</div>
+    <div class="colour-panel" data-cfield="from">
+  <h3>Gradient start</h3>
+  <div class="swatch" data-cswatch style="background:#2962FF"></div>
+  <label class="fld-label" for="c-from">Colour — hex, rgb(), hsl() or a name</label>
+  <div class="picker-row">
+    <input type="color" data-cpick value="#2962FF" aria-label="Gradient start colour picker">
+    <input type="text" id="c-from" data-ctext value="#2962FF" placeholder="#RRGGBB" autocomplete="off" spellcheck="false" aria-label="Gradient start — hex, rgb(), hsl() or a name">
+  </div>
+  <p class="field-error" data-cerror hidden></p>
+</div>
+    <div class="colour-panel" data-cfield="to">
+  <h3>Gradient end</h3>
+  <div class="swatch" data-cswatch style="background:#90CAF9"></div>
+  <label class="fld-label" for="c-to">Colour — hex, rgb(), hsl() or a name</label>
+  <div class="picker-row">
+    <input type="color" data-cpick value="#90CAF9" aria-label="Gradient end colour picker">
+    <input type="text" id="c-to" data-ctext value="#90CAF9" placeholder="#RRGGBB" autocomplete="off" spellcheck="false" aria-label="Gradient end — hex, rgb(), hsl() or a name">
+  </div>
+  <p class="field-error" data-cerror hidden></p>
+</div>
+  </div>
+  <div class="preview grad-preview" data-grad-preview>
+    <p class="pv-large">Headline over your gradient</p>
+    <p class="pv-normal">Body text over the same gradient — read the worst-case verdict below, not the prettiest spot.</p>
+  </div>
+  <div data-results aria-live="polite"></div>
+  <label class="fld fld-inline">Fix target
+    <select data-grad-level>
+      <option value="3">AA large text &amp; UI (3:1)</option>
+      <option value="4.5" selected>AA normal text (4.5:1)</option>
+      <option value="7">AAA normal text (7:1)</option>
+    </select>
+  </label>
+  <div data-grad-fix></div>
+  <p class="copy-row"><button type="button" class="btn" data-copy-tool>Copy result</button></p>
+  <p class="small">Sampling: 201 points along the gradient, interpolated in sRGB the way CSS
+  renders a default linear-gradient. Multi-stop gradients: check each adjacent pair of stops —
+  the worst segment is your answer.</p>
+</section>
+<div class="ad-slot" data-slot="in-content" data-size="300x250"></div>
+<section>
+  <h2>Fixing gradient text without killing the design</h2>
+  <ul class="notes">
+    <li><strong>Darken the light end</strong> rather than the whole gradient — the weak point is almost always the end nearest the text luminance.</li>
+    <li><strong>Add a scrim:</strong> a semi-transparent dark overlay behind the text block raises the worst case everywhere at once. Sample the result in the <a href="/image-contrast-checker/">image checker</a>.</li>
+    <li><strong>Keep body text off gradients</strong> where you can; reserve gradient backgrounds for large headlines, which only need 3:1.</li>
+    <li><strong>Never judge by the middle.</strong> The midpoint colour is the one place your text may never actually sit.</li>
+  </ul>
+</section>
+<section><h2>Common questions</h2><h3>Which point of the gradient does WCAG judge?</h3><p>WCAG does not name a single point — the text must be readable everywhere it sits, so the honest test is the weakest point behind the text: the place where the gradient colour is closest in luminance to the text colour. That worst-case ratio is what this checker reports.</p><h3>Does the gradient angle matter?</h3><p>Not for the worst case. Angle changes where the weak point falls on screen, not which colours the gradient passes through. What matters is the two end colours and the text colour.</p></section><div class="ad-slot" data-slot="page-bottom" data-size="native"></div>
+</main>
+<section class="sisters">
+  <h2>Related sites</h2>
+  <div class="sister-grid"><a class="sister-card" style="--sc:#5D4037" href="https://datafileworkbench.pages.dev"><span class="sister-mark">D</span><span class="sister-body"><strong>Data File Workbench</strong><span>Convert & clean data files in your browser</span></span><span class="sister-go">Open →</span></a><a class="sister-card" style="--sc:#6A1B9A" href="https://imagetoolshub-38j.pages.dev"><span class="sister-mark">I</span><span class="sister-body"><strong>Image Tools Hub</strong><span>Image tools in your browser</span></span><span class="sister-go">Open →</span></a><a class="sister-card" style="--sc:#B3261E" href="https://pdftoolshub.pages.dev"><span class="sister-mark">P</span><span class="sister-body"><strong>PDF Tools Hub</strong><span>PDF tools in your browser</span></span><span class="sister-go">Open →</span></a></div>
+</section>
+
+<footer class="site-foot">
+  <div class="site-foot-in">
+  <p><strong>ContrastKit</strong> — every colour pair in your palette, checked against WCAG in your browser. Facts checked 11 December 2026.</p>
+  <p class="foot-note">ContrastKit checks colour contrast only, using the WCAG 2.x formula. Automated contrast checks cover colour only — accessibility is more than contrast: keyboard access, focus order, labels, alt text and more all matter, and no automated checker can certify that a site is accessible or legally compliant.</p>
+  <p class="small"><a href="/">Color Contrast Checker</a> · <a href="/palette-contrast-matrix/">Palette Matrix</a> · <a href="/link-contrast-checker/">Link Contrast Checker</a> · <a href="/image-contrast-checker/">Image Contrast Checker</a> · <a href="/gradient-contrast-checker/">Gradient Contrast Checker</a> · <a href="/apca-contrast-checker/">APCA Checker</a> · <a href="/wcag-guide/">WCAG Guide</a></p>
+  <p class="small"><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/#all-our-websites">All our websites</a></p>
+  </div>
+</footer>
+<script src="/assets/js/ads.js" defer></script>
+<script src="/assets/js/contrast.js" defer></script>
+<script src="/assets/js/app.js" defer></script>
+<script src="/assets/js/tools.js" defer></script>
+</body>
+</html>

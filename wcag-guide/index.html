@@ -3,20 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WCAG Contrast Guide — Ratios, Thresholds & the Pairs That Fail | ContrastKit</title>
+<meta name="theme-color" content="#2962FF">
+<title>WCAG Contrast Guide — AA/AAA Ratios & Thresholds | ContrastKit</title>
 <meta name="description" content="The WCAG 2.x contrast rules explained: AA and AAA thresholds, large-text rules, the ratio formula, and the colour pairs that fail most — with the numbers.">
 <link rel="canonical" href="https://contrast-kit.pages.dev/wcag-guide/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ContrastKit">
-<meta property="og:title" content="WCAG Contrast Guide — Ratios, Thresholds & the Pairs That Fail | ContrastKit">
+<meta property="og:title" content="WCAG Contrast Guide — AA/AAA Ratios & Thresholds | ContrastKit">
 <meta property="og:description" content="The WCAG 2.x contrast rules explained: AA and AAA thresholds, large-text rules, the ratio formula, and the colour pairs that fail most — with the numbers.">
 <meta property="og:url" content="https://contrast-kit.pages.dev/wcag-guide/">
 <meta property="og:image" content="https://contrast-kit.pages.dev/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="ContrastKit — free WCAG color contrast checker and fixer">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="WCAG Contrast Guide — Ratios, Thresholds & the Pairs That Fail | ContrastKit">
+<meta name="twitter:title" content="WCAG Contrast Guide — AA/AAA Ratios & Thresholds | ContrastKit">
 <meta name="twitter:description" content="The WCAG 2.x contrast rules explained: AA and AAA thresholds, large-text rules, the ratio formula, and the colour pairs that fail most — with the numbers.">
 <link rel="icon" href="/assets/img/favicon.ico" sizes="any">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
@@ -32,7 +34,7 @@
 <header class="site-head">
   <div class="head-in">
     <a class="brand" href="/"><span class="logo-mark"><img src="/assets/img/logo.svg" alt="" width="38" height="38"></span>Contrast<span>Kit</span></a>
-    <nav><a href="/#pair-checker">Pair Checker</a><a href="/#palette-matrix">Palette Matrix</a><a href="/#saved-palettes">Saved Palettes</a><a href="/wcag-guide/">WCAG Guide</a><a href="/about/">About</a></nav>
+    <nav><a href="/#pair-checker">Pair Checker</a><a href="/palette-contrast-matrix/">Palette Matrix</a><a href="/link-contrast-checker/">Link Checker</a><a href="/image-contrast-checker/">Image Checker</a><a href="/wcag-guide/">WCAG Guide</a><a href="/about/">About</a></nav>
   </div>
 </header>
 <main>
@@ -76,6 +78,17 @@
   answer — it is not legal advice. The practical point stands on its own: readers with low vision,
   ageing eyes or a phone in bright sunlight meet your contrast choices first.</p>
   <p class="small">Honest limitation: automated contrast checks cover colour only — accessibility is more than contrast.</p>
+  <h2>Check the hard cases, not just flat pairs</h2>
+  <p>Real interfaces rarely fail on a plain pair in isolation. Links identified by colour alone
+  need 3:1 against the surrounding text as well as 4.5:1 against the background — test all three
+  colours in the <a href="/link-contrast-checker/">link contrast checker</a>. Text over a gradient
+  must pass at the gradient's weakest point, which the
+  <a href="/gradient-contrast-checker/">gradient contrast checker</a> finds for you. Colours trapped
+  in a screenshot or mockup can be sampled directly in the
+  <a href="/image-contrast-checker/">image contrast checker</a>, a whole brand palette can be
+  audited at once in the <a href="/palette-contrast-matrix/">palette contrast matrix</a>, and the
+  <a href="/apca-contrast-checker/">APCA checker</a> shows how the WCAG 3 candidate method judges
+  the same pair.</p>
 </section>
 <section><h2>Common questions</h2><h3>Is #767676 really the lightest grey that passes AA on white?</h3><p>For a pure neutral grey used as normal text on pure white, yes: #767676 gives 4.54:1 and #777777 gives 4.48:1, just under the 4.5:1 line. Coloured greys differ, because luminance weights green far more than blue — always check the actual pair, which is what the checker is for.</p><h3>Do links need 4.5:1 if they are underlined?</h3><p>The link text itself still needs 4.5:1 against its background as normal text. If a link is identified by colour alone (no underline or other cue), WCAG's use-of-colour guidance also looks at its contrast against the surrounding body text — one more reason underlines are the safer default.</p></section><div class="ad-slot" data-slot="page-bottom" data-size="native"></div>
 </main>
@@ -86,13 +99,15 @@
 
 <footer class="site-foot">
   <div class="site-foot-in">
-  <p><strong>ContrastKit</strong> — every colour pair in your palette, checked against WCAG in your browser. Facts checked 7 December 2026.</p>
+  <p><strong>ContrastKit</strong> — every colour pair in your palette, checked against WCAG in your browser. Facts checked 11 December 2026.</p>
   <p class="foot-note">ContrastKit checks colour contrast only, using the WCAG 2.x formula. Automated contrast checks cover colour only — accessibility is more than contrast: keyboard access, focus order, labels, alt text and more all matter, and no automated checker can certify that a site is accessible or legally compliant.</p>
-  <p class="small"><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/wcag-guide/">WCAG Guide</a> · <a href="/#all-our-websites">All our websites</a></p>
+  <p class="small"><a href="/">Color Contrast Checker</a> · <a href="/palette-contrast-matrix/">Palette Matrix</a> · <a href="/link-contrast-checker/">Link Contrast Checker</a> · <a href="/image-contrast-checker/">Image Contrast Checker</a> · <a href="/gradient-contrast-checker/">Gradient Contrast Checker</a> · <a href="/apca-contrast-checker/">APCA Checker</a> · <a href="/wcag-guide/">WCAG Guide</a></p>
+  <p class="small"><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/#all-our-websites">All our websites</a></p>
   </div>
 </footer>
 <script src="/assets/js/ads.js" defer></script>
 <script src="/assets/js/contrast.js" defer></script>
 <script src="/assets/js/app.js" defer></script>
+<script src="/assets/js/tools.js" defer></script>
 </body>
 </html>

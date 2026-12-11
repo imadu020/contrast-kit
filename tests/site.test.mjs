@@ -94,10 +94,10 @@ check("SEO: description lengths, og:image dims, title lead, sitemap lastmod", ()
   assert.ok(html.includes('<meta property="og:image:height" content="630">'));
   assert.ok(html.includes('<meta property="og:image:type" content="image/png">'));
   const title = html.match(/<title>([^<]*)<\/title>/)[1];
-  assert.ok(title.startsWith("ContrastKit — WCAG Colour Contrast Checker"), "title keeps the lead");
+  assert.ok(title.startsWith("Color Contrast Checker — Free WCAG"), "title leads with the query");
   assert.ok(title.length <= 65, `homepage title ≤65 chars (got ${title.length})`);
   const sm = read("sitemap.xml");
-  assert.ok((sm.match(/<lastmod>2026-12-08<\/lastmod>/g) || []).length >= 4, "lastmod on every sitemap entry");
+  assert.ok((sm.match(/<lastmod>2026-12-11<\/lastmod>/g) || []).length >= 9, "lastmod on every sitemap entry");
 });
 check("CSS: no dead fleet-template selectors, motion/focus/44px systems present", () => {
   const css = read("assets/css/style.css");
@@ -118,10 +118,9 @@ check("CSS: no dead fleet-template selectors, motion/focus/44px systems present"
 });
 check("privacy: honest ads wording, colours-never-leave line intact", () => {
   const html = read("privacy/index.html");
-  assert.ok(html.includes("built to show"), "ads framed as built-to-show, not currently serving");
-  assert.ok(html.includes("ad slots are reserved"), "slots described as reserved");
-  assert.ok(html.includes("when ads are active"), "cookies conditional on ads being active");
-  assert.ok(!html.includes("This site shows ads served by"), "old serving claim gone");
+  assert.ok(html.includes("shows ads served"), "ads are live since 11 Dec — privacy says so");
+  assert.ok(html.includes("may use cookies"), "ad cookies disclosed");
+  assert.ok(html.includes("never uploaded"), "image checker privacy stated");
   assert.ok(html.includes("never sent to a server"), "colours never leave the device");
   assert.ok(html.includes("local storage only"), "localStorage-only line kept");
 });
@@ -129,6 +128,52 @@ check("guide + about + privacy + 404 exist", () => {
   for (const p of ["wcag-guide/index.html", "about/index.html", "privacy/index.html", "404.html"]) {
     assert.ok(existsSync(root + p), p);
   }
+});
+check("tool pages: exist, canonical, unique titles/descriptions, ad slots, tools.js", () => {
+  const pages = ["link-contrast-checker", "image-contrast-checker", "gradient-contrast-checker",
+    "apca-contrast-checker", "palette-contrast-matrix"];
+  const titles = new Set(), descs = new Set();
+  const sm = read("sitemap.xml");
+  for (const slug of pages) {
+    const html = read(slug + "/index.html");
+    assert.ok(html.includes(`<link rel="canonical" href="https://contrast-kit.pages.dev/${slug}/">`), slug + " canonical");
+    assert.ok(sm.includes(`<loc>https://contrast-kit.pages.dev/${slug}/</loc>`), slug + " in sitemap");
+    const title = html.match(/<title>([^<]*)<\/title>/)[1];
+    const desc = html.match(/<meta name="description" content="([^"]*)">/)[1];
+    assert.ok(title.length <= 70, slug + " title ≤70 (" + title.length + ")");
+    assert.ok(desc.length >= 120 && desc.length <= 165, slug + " desc 120-165 (" + desc.length + ")");
+    assert.ok(!titles.has(title) && !descs.has(desc), slug + " title/desc unique");
+    titles.add(title); descs.add(desc);
+    for (const slot of ["page-top", "in-content", "page-bottom"]) {
+      assert.ok(html.includes(`data-slot="${slot}"`), slug + " slot " + slot);
+    }
+    assert.equal((html.match(/data-slot="page-bottom"/g) || []).length, 1, slug + " one native slot");
+    assert.ok(html.includes("/assets/js/tools.js"), slug + " loads tools.js");
+    assert.ok(html.includes("accessibility is more than contrast"), slug + " honest limitation");
+    assert.ok(html.includes('"@type":"WebApplication"') || html.includes('"@type": "WebApplication"'), slug + " app schema");
+  }
+});
+check("tool pages carry their working hooks", () => {
+  assert.ok(read("link-contrast-checker/index.html").includes('data-tool="link"'));
+  assert.ok(read("link-contrast-checker/index.html").includes("data-link-underline"));
+  assert.ok(read("image-contrast-checker/index.html").includes("data-img-canvas"));
+  assert.ok(read("image-contrast-checker/index.html").includes('accept="image/*"'));
+  assert.ok(read("gradient-contrast-checker/index.html").includes("data-grad-level"));
+  assert.ok(read("apca-contrast-checker/index.html").includes("data-preset-fg"));
+  assert.ok(read("palette-contrast-matrix/index.html").includes("data-pal-csv"));
+  const tools = read("assets/js/tools.js");
+  for (const frag of ["worstOverGradient", "nearestShade", "getImageData", "apcaContrast", "noteGenuineDownload"]) {
+    assert.ok(tools.includes(frag), "tools.js missing " + frag);
+  }
+});
+check("homepage: eyedropper + exports + tool cards, theme-color", () => {
+  const html = read("index.html");
+  for (const frag of ["data-eyedropper", "data-export-csv", "data-copy-css",
+    "/link-contrast-checker/", "/image-contrast-checker/", "/gradient-contrast-checker/",
+    "/apca-contrast-checker/", "/palette-contrast-matrix/", 'name="theme-color"']) {
+    assert.ok(html.includes(frag), "missing " + frag);
+  }
+  assert.ok(read("assets/js/app.js").includes("EyeDropper"), "eyedropper wired feature-detected");
 });
 
 console.log(`\nsite.test.mjs: ${passed}/${passed} passed`);

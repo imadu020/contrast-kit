@@ -556,6 +556,51 @@
     if (window.noteGenuineDownload) window.noteGenuineDownload();
   });
 
+
+  /* ---------------- eyedropper (feature-detected, honest when absent) ---------------- */
+  if ("EyeDropper" in window) {
+    $$("[data-eyedropper]").forEach(function (btn) {
+      btn.removeAttribute("hidden");
+      btn.addEventListener("click", function () {
+        var which = btn.getAttribute("data-eyedropper");
+        new window.EyeDropper().open().then(function (result) {
+          if (result && result.sRGBHex) setColour(which, result.sRGBHex);
+        }).catch(function () { /* visitor cancelled — nothing changes */ });
+      });
+    });
+  }
+
+  /* ---------------- palette CSV + CSS variables export ---------------- */
+  var csvBtn = $("[data-export-csv]");
+  if (csvBtn) csvBtn.addEventListener("click", function () {
+    var note = $("[data-palette-note]");
+    if (palette.length < 2) { if (note) note.textContent = "Add at least two colours before exporting."; return; }
+    var lines = ["text,background,ratio,aa_normal_4_5,aa_large_3,aaa_normal_7,aaa_large_4_5,ui_3"];
+    palette.forEach(function (a) {
+      palette.forEach(function (b) {
+        if (a === b) return;
+        var v = CK.verdicts(a, b);
+        lines.push([a, b, v.ratio.toFixed(2), yn(v.aaNormal), yn(v.aaLarge), yn(v.aaaNormal), yn(v.aaaLarge), yn(v.ui)].join(","));
+      });
+    });
+    var blob = new Blob([lines.join("\n") + "\n"], { type: "text/csv" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "contrastkit-palette-matrix.csv";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+    if (window.noteGenuineDownload) window.noteGenuineDownload();
+  });
+  var cssBtn = $("[data-copy-css]");
+  if (cssBtn) cssBtn.addEventListener("click", function () {
+    if (!palette.length) return;
+    copyText(":root {\n" + palette.map(function (hex, i) {
+      return "  --color-" + (i + 1) + ": " + hex + ";";
+    }).join("\n") + "\n}", cssBtn);
+  });
+
   /* ---------------- saved palettes (localStorage) ---------------- */
   var KEY = "contrastkit-palettes";
   function loadSaved() {

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2962FF">
+<title>Link Contrast Checker — Link vs Text & Background | ContrastKit</title>
+<meta name="description" content="Free link contrast checker: test link colour against its background (4.5:1) and against surrounding body text (3:1), with a nearest-shade fix. No sign-up.">
+<link rel="canonical" href="https://contrast-kit.pages.dev/link-contrast-checker/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ContrastKit">
+<meta property="og:title" content="Link Contrast Checker — Link vs Text & Background | ContrastKit">
+<meta property="og:description" content="Free link contrast checker: test link colour against its background (4.5:1) and against surrounding body text (3:1), with a nearest-shade fix. No sign-up.">
+<meta property="og:url" content="https://contrast-kit.pages.dev/link-contrast-checker/">
+<meta property="og:image" content="https://contrast-kit.pages.dev/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="ContrastKit — free WCAG color contrast checker and fixer">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Link Contrast Checker — Link vs Text & Background | ContrastKit">
+<meta name="twitter:description" content="Free link contrast checker: test link colour against its background (4.5:1) and against surrounding body text (3:1), with a nearest-shade fix. No sign-up.">
+<link rel="icon" href="/assets/img/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/img/favicon-48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon-16.png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"ContrastKit","url":"https://contrast-kit.pages.dev/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do links need 3:1 against surrounding text if they are underlined?", "acceptedAnswer": {"@type": "Answer", "text": "No. The 3:1 link-versus-surrounding-text requirement applies when colour is the only thing identifying the link. An underline (or another non-colour cue) satisfies the use-of-colour criterion on its own \u2014 but the link text still needs 4.5:1 against its background as normal text."}}, {"@type": "Question", "name": "Why does my blue link fail against black body text?", "acceptedAnswer": {"@type": "Answer", "text": "Because the ratio is about luminance distance, and a mid-blue sits between black and white: it can reach 4.5:1 against white while staying under 3:1 against near-black text. Darkening the link helps against the background but hurts against the body text \u2014 the fix search on this page finds the nearest shade that satisfies both at once, when one exists."}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "ContrastKit Link Contrast Checker", "url": "https://contrast-kit.pages.dev/link-contrast-checker/", "applicationCategory": "DesignApplication", "operatingSystem": "Any (browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ContrastKit", "item": "https://contrast-kit.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "Link Contrast Checker", "item": "https://contrast-kit.pages.dev/link-contrast-checker/"}]}</script>
+</head>
+<body>
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="/"><span class="logo-mark"><img src="/assets/img/logo.svg" alt="" width="38" height="38"></span>Contrast<span>Kit</span></a>
+    <nav><a href="/#pair-checker">Pair Checker</a><a href="/palette-contrast-matrix/">Palette Matrix</a><a href="/link-contrast-checker/">Link Checker</a><a href="/image-contrast-checker/">Image Checker</a><a href="/wcag-guide/">WCAG Guide</a><a href="/about/">About</a></nav>
+  </div>
+</header>
+<main>
+<div class="ad-slot leader-slot" data-slot="page-top" data-size="728x90"></div>
+
+<section class="hero">
+  <p class="kicker">Free · No sign-up · Colours never leave your device</p>
+  <h1>Link contrast checker — <span>all three colours at once</span></h1>
+  <p class="lede">A link has two contrast jobs, not one: 4.5:1 against its background like any
+  normal text, and — if it is not underlined — 3:1 against the body text around it, so colour is
+  not the only clue that it is a link. Most pair checkers test only the first. This one tests
+  both, plus the body text itself, and finds the nearest link shade that passes everything.</p>
+</section>
+<section data-tool="link">
+  <h2>Check your link colours</h2>
+  <div class="pair-grid pair-grid-3">
+    <div class="colour-panel" data-cfield="link">
+  <h3>Link colour</h3>
+  <div class="swatch" data-cswatch style="background:#2962FF"></div>
+  <label class="fld-label" for="c-link">Colour — hex, rgb(), hsl() or a name</label>
+  <div class="picker-row">
+    <input type="color" data-cpick value="#2962FF" aria-label="Link colour colour picker">
+    <input type="text" id="c-link" data-ctext value="#2962FF" placeholder="#RRGGBB" autocomplete="off" spellcheck="false" aria-label="Link colour — hex, rgb(), hsl() or a name">
+  </div>
+  <p class="field-error" data-cerror hidden></p>
+</div>
+    <div class="colour-panel" data-cfield="body">
+  <h3>Surrounding text colour</h3>
+  <div class="swatch" data-cswatch style="background:#171A21"></div>
+  <label class="fld-label" for="c-body">Colour — hex, rgb(), hsl() or a name</label>
+  <div class="picker-row">
+    <input type="color" data-cpick value="#171A21" aria-label="Surrounding text colour colour picker">
+    <input type="text" id="c-body" data-ctext value="#171A21" placeholder="#RRGGBB" autocomplete="off" spellcheck="false" aria-label="Surrounding text colour — hex, rgb(), hsl() or a name">
+  </div>
+  <p class="field-error" data-cerror hidden></p>
+</div>
+    <div class="colour-panel" data-cfield="bg">
+  <h3>Background colour</h3>
+  <div class="swatch" data-cswatch style="background:#FFFFFF"></div>
+  <label class="fld-label" for="c-bg">Colour — hex, rgb(), hsl() or a name</label>
+  <div class="picker-row">
+    <input type="color" data-cpick value="#FFFFFF" aria-label="Background colour colour picker">
+    <input type="text" id="c-bg" data-ctext value="#FFFFFF" placeholder="#RRGGBB" autocomplete="off" spellcheck="false" aria-label="Background colour — hex, rgb(), hsl() or a name">
+  </div>
+  <p class="field-error" data-cerror hidden></p>
+</div>
+  </div>
+  <label class="check-row"><input type="checkbox" data-link-underline> My links are underlined (or marked another non-colour way)</label>
+  <div class="preview" data-link-preview>
+    <p>This is ordinary body text with <a href="#" data-link-sample onclick="return false">a link inside the sentence</a>
+    so you can see whether it stands out from the words around it, not just from the background.</p>
+  </div>
+  <div data-results aria-live="polite"></div>
+  <div data-link-fix></div>
+  <p class="copy-row"><button type="button" class="btn" data-copy-tool>Copy result</button></p>
+</section>
+<div class="ad-slot" data-slot="in-content" data-size="300x250"></div>
+<section>
+  <h2>How to fix a failing link colour</h2>
+  <ol class="notes">
+    <li><strong>Underline first.</strong> It removes the 3:1-against-text requirement entirely and is the clearest signal for every reader, including in bright sunlight and print.</li>
+    <li><strong>Then fix the background ratio.</strong> The link still needs 4.5:1 against its background; the fix above moves only lightness, keeping your brand hue.</li>
+    <li><strong>Check hover and visited states too</strong> — each state is a different colour pair, and the visited purple is a classic failure.</li>
+    <li><strong>Re-check in dark mode.</strong> A link that passes on white often fails both tests on a dark surface; swap the three colours and run it again.</li>
+  </ol>
+  <p>Checking a plain text pair instead? Use the <a href="/#pair-checker">pair checker</a>. The
+  rules behind the numbers are in the <a href="/wcag-guide/">WCAG contrast guide</a>.</p>
+</section>
+<section><h2>Common questions</h2><h3>Do links need 3:1 against surrounding text if they are underlined?</h3><p>No. The 3:1 link-versus-surrounding-text requirement applies when colour is the only thing identifying the link. An underline (or another non-colour cue) satisfies the use-of-colour criterion on its own — but the link text still needs 4.5:1 against its background as normal text.</p><h3>Why does my blue link fail against black body text?</h3><p>Because the ratio is about luminance distance, and a mid-blue sits between black and white: it can reach 4.5:1 against white while staying under 3:1 against near-black text. Darkening the link helps against the background but hurts against the body text — the fix search on this page finds the nearest shade that satisfies both at once, when one exists.</p></section><div class="ad-slot" data-slot="page-bottom" data-size="native"></div>
+</main>
+<section class="sisters">
+  <h2>Related sites</h2>
+  <div class="sister-grid"><a class="sister-card" style="--sc:#5D4037" href="https://datafileworkbench.pages.dev"><span class="sister-mark">D</span><span class="sister-body"><strong>Data File Workbench</strong><span>Convert & clean data files in your browser</span></span><span class="sister-go">Open →</span></a><a class="sister-card" style="--sc:#6A1B9A" href="https://imagetoolshub-38j.pages.dev"><span class="sister-mark">I</span><span class="sister-body"><strong>Image Tools Hub</strong><span>Image tools in your browser</span></span><span class="sister-go">Open →</span></a><a class="sister-card" style="--sc:#B3261E" href="https://pdftoolshub.pages.dev"><span class="sister-mark">P</span><span class="sister-body"><strong>PDF Tools Hub</strong><span>PDF tools in your browser</span></span><span class="sister-go">Open →</span></a></div>
+</section>
+
+<footer class="site-foot">
+  <div class="site-foot-in">
+  <p><strong>ContrastKit</strong> — every colour pair in your palette, checked against WCAG in your browser. Facts checked 11 December 2026.</p>
+  <p class="foot-note">ContrastKit checks colour contrast only, using the WCAG 2.x formula. Automated contrast checks cover colour only — accessibility is more than contrast: keyboard access, focus order, labels, alt text and more all matter, and no automated checker can certify that a site is accessible or legally compliant.</p>
+  <p class="small"><a href="/">Color Contrast Checker</a> · <a href="/palette-contrast-matrix/">Palette Matrix</a> · <a href="/link-contrast-checker/">Link Contrast Checker</a> · <a href="/image-contrast-checker/">Image Contrast Checker</a> · <a href="/gradient-contrast-checker/">Gradient Contrast Checker</a> · <a href="/apca-contrast-checker/">APCA Checker</a> · <a href="/wcag-guide/">WCAG Guide</a></p>
+  <p class="small"><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/#all-our-websites">All our websites</a></p>
+  </div>
+</footer>
+<script src="/assets/js/ads.js" defer></script>
+<script src="/assets/js/contrast.js" defer></script>
+<script src="/assets/js/app.js" defer></script>
+<script src="/assets/js/tools.js" defer></script>
+</body>
+</html>

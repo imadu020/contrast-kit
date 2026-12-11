@@ -7,11 +7,13 @@ import json, os, re
 
 BASE = "https://contrast-kit.pages.dev"
 ROOT = os.path.dirname(os.path.abspath(__file__))
-CHECKED = "7 December 2026"
+CHECKED = "11 December 2026"
+LASTMOD = "2026-12-11"
 INDEXNOW_KEY = "288beefc61ff507a5fb6c6aab225c274"
 
-NAV = [("Pair Checker", "/#pair-checker"), ("Palette Matrix", "/#palette-matrix"),
-       ("Saved Palettes", "/#saved-palettes"), ("WCAG Guide", "/wcag-guide/"), ("About", "/about/")]
+NAV = [("Pair Checker", "/#pair-checker"), ("Palette Matrix", "/palette-contrast-matrix/"),
+       ("Link Checker", "/link-contrast-checker/"), ("Image Checker", "/image-contrast-checker/"),
+       ("WCAG Guide", "/wcag-guide/"), ("About", "/about/")]
 
 DISCLAIMER = ("ContrastKit checks colour contrast only, using the WCAG 2.x formula. "
               "Automated contrast checks cover colour only — accessibility is more than contrast: "
@@ -30,6 +32,7 @@ def head(title, desc, path, ld_extra="", noindex=False):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2962FF">
 <title>{title}</title>
 <meta name="description" content="{desc}">
 {robots}{canon}
@@ -42,6 +45,7 @@ def head(title, desc, path, ld_extra="", noindex=False):
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="ContrastKit — free WCAG color contrast checker and fixer">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{title}">
 <meta name="twitter:description" content="{desc}">
@@ -173,12 +177,14 @@ def foot():
   <div class="site-foot-in">
   <p><strong>ContrastKit</strong> — every colour pair in your palette, checked against WCAG in your browser. Facts checked {CHECKED}.</p>
   <p class="foot-note">{DISCLAIMER}</p>
-  <p class="small"><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/wcag-guide/">WCAG Guide</a> · <a href="/#all-our-websites">All our websites</a></p>
+  <p class="small"><a href="/">Color Contrast Checker</a> · <a href="/palette-contrast-matrix/">Palette Matrix</a> · <a href="/link-contrast-checker/">Link Contrast Checker</a> · <a href="/image-contrast-checker/">Image Contrast Checker</a> · <a href="/gradient-contrast-checker/">Gradient Contrast Checker</a> · <a href="/apca-contrast-checker/">APCA Checker</a> · <a href="/wcag-guide/">WCAG Guide</a></p>
+  <p class="small"><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/#all-our-websites">All our websites</a></p>
   </div>
 </footer>
 <script src="/assets/js/ads.js" defer></script>
 <script src="/assets/js/contrast.js" defer></script>
 <script src="/assets/js/app.js" defer></script>
+<script src="/assets/js/tools.js" defer></script>
 </body>
 </html>
 """
@@ -227,6 +233,7 @@ def colour_panel(which, label, default):
   <div class="picker-row">
     <input type="color" data-picker value="{default}" aria-label="{label} colour picker">
     <input type="text" id="hex-{which}" data-hex value="{default}" placeholder="#RRGGBB" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="{label} — hex, rgb(), hsl() or a name">
+    <button type="button" class="btn ghost list-btn" data-eyedropper="{which}" hidden>Pick from screen</button>
   </div>
   <p class="field-error" id="{which}-error" hidden></p>
   <div class="hsl-row"><label for="hsl-{which}-h">Hue</label><input id="hsl-{which}-h" type="range" min="0" max="360" step="1" data-hsl="h"><span class="hsl-val" data-hsl-val="h">0°</span></div>
@@ -303,7 +310,9 @@ MATRIX_TOOL = """
   <span><i class="cell-fail"></i> Fails everything</span>
 </div>
 <div data-worst></div>
-<p><button class="btn" type="button" data-export>Download the report (.txt)</button></p>
+<p><button class="btn" type="button" data-export>Download the report (.txt)</button>
+<button class="btn ghost" type="button" data-export-csv>Download matrix (.csv)</button>
+<button class="btn ghost" type="button" data-copy-css>Copy CSS variables</button></p>
 """
 
 SAVED_TOOL = """
@@ -314,6 +323,34 @@ SAVED_TOOL = """
 <p class="small" data-save-note role="status"></p>
 <div data-saved-list></div>
 """
+
+def simple_panel(name, label, default):
+    """Compact colour field wired by assets/js/tools.js on the tool pages."""
+    return f"""<div class="colour-panel" data-cfield="{name}">
+  <h3>{label}</h3>
+  <div class="swatch" data-cswatch style="background:{default}"></div>
+  <label class="fld-label" for="c-{name}">Colour — hex, rgb(), hsl() or a name</label>
+  <div class="picker-row">
+    <input type="color" data-cpick value="{default}" aria-label="{label} colour picker">
+    <input type="text" id="c-{name}" data-ctext value="{default}" placeholder="#RRGGBB" autocomplete="off" spellcheck="false" aria-label="{label} — hex, rgb(), hsl() or a name">
+  </div>
+  <p class="field-error" data-cerror hidden></p>
+</div>"""
+
+
+def tool_cards():
+    cards = [
+        ("Pair checker & fixer", "/#pair-checker", "Any two colours: every WCAG verdict, APCA score, colour-vision preview and the nearest passing shade."),
+        ("Palette contrast matrix", "/palette-contrast-matrix/", "Paste up to 8 brand colours and check every pair at once, worst first, with CSV and CSS export."),
+        ("Link contrast checker", "/link-contrast-checker/", "Link vs background and link vs surrounding text — the 3:1 rule for links without underlines."),
+        ("Image contrast checker", "/image-contrast-checker/", "Upload a screenshot or mockup and click the text and its background to sample the real colours."),
+        ("Gradient contrast checker", "/gradient-contrast-checker/", "Text over a gradient fails at its weakest point — find that worst-case ratio and fix the text colour."),
+        ("APCA contrast checker", "/apca-contrast-checker/", "The WCAG 3 candidate Lc score beside the WCAG 2 ratio, including pairs where the two disagree."),
+    ]
+    inner = "".join(
+        f'<a class="step tool-card" href="{u}"><strong>{t}</strong>{d}</a>' for t, u, d in cards)
+    return f'<section><h2>Every contrast job, one free toolkit</h2><div class="steps">{inner}</div></section>'
+
 
 FAQS = [
     ("What contrast ratio do I actually need?",
@@ -348,12 +385,12 @@ PAGES = {}
 
 # ------------------------------------------------------------ homepage
 PAGES["index.html"] = page(
-    "ContrastKit — WCAG Colour Contrast Checker & Fixer",
-    "Free WCAG contrast checker: test any colour pair, fix a failing colour to the nearest passing shade, and check a whole palette in one matrix. No sign-up.",
+    "Color Contrast Checker — Free WCAG AA/AAA & Fixer | ContrastKit",
+    "Free online color contrast checker: test any pair against WCAG AA/AAA, fix a failing color to the nearest passing shade, and check a whole palette. No sign-up.",
     "/", f"""
 <section class="hero">
   <p class="kicker">Free · No sign-up · Colours never leave your device</p>
-  <h1>Every colour pair, checked — <span>and fixed</span></h1>
+  <h1>Color contrast checker — every pair checked, <span>and fixed</span></h1>
   <p class="lede">Low contrast is the most common accessibility failure on the web. ContrastKit
   checks a pair against every WCAG level, finds the nearest shade that passes when one fails,
   tests a whole palette in a single matrix, and exports the report — instantly, in your browser.</p>
@@ -376,6 +413,7 @@ PAGES["index.html"] = page(
   no account, nothing uploaded — and load back into the matrix in one click.</p>
   {SAVED_TOOL}
 </section>
+{tool_cards()}
 <section>
   <h2>The WCAG contrast requirements, plainly</h2>
   <div class="steps">
@@ -416,7 +454,7 @@ _guide_faqs = [
      "looks at its contrast against the surrounding body text — one more reason underlines are the safer default."),
 ]
 PAGES["wcag-guide/index.html"] = page(
-    "WCAG Contrast Guide — Ratios, Thresholds & the Pairs That Fail | ContrastKit",
+    "WCAG Contrast Guide — AA/AAA Ratios & Thresholds | ContrastKit",
     "The WCAG 2.x contrast rules explained: AA and AAA thresholds, large-text rules, the ratio formula, and the colour pairs that fail most — with the numbers.",
     "/wcag-guide/", f"""
 <section class="hero">
@@ -457,9 +495,321 @@ PAGES["wcag-guide/index.html"] = page(
   answer — it is not legal advice. The practical point stands on its own: readers with low vision,
   ageing eyes or a phone in bright sunlight meet your contrast choices first.</p>
   <p class="small">Honest limitation: automated contrast checks cover colour only — accessibility is more than contrast.</p>
+  <h2>Check the hard cases, not just flat pairs</h2>
+  <p>Real interfaces rarely fail on a plain pair in isolation. Links identified by colour alone
+  need 3:1 against the surrounding text as well as 4.5:1 against the background — test all three
+  colours in the <a href="/link-contrast-checker/">link contrast checker</a>. Text over a gradient
+  must pass at the gradient's weakest point, which the
+  <a href="/gradient-contrast-checker/">gradient contrast checker</a> finds for you. Colours trapped
+  in a screenshot or mockup can be sampled directly in the
+  <a href="/image-contrast-checker/">image contrast checker</a>, a whole brand palette can be
+  audited at once in the <a href="/palette-contrast-matrix/">palette contrast matrix</a>, and the
+  <a href="/apca-contrast-checker/">APCA checker</a> shows how the WCAG 3 candidate method judges
+  the same pair.</p>
 </section>
 <section><h2>Common questions</h2>{faq_html(_guide_faqs)}</section>""",
     faq_ld(_guide_faqs))
+
+# ------------------------------------------------------------ tool pages (11 Dec 2026)
+_link_faqs = [
+    ("Do links need 3:1 against surrounding text if they are underlined?",
+     "No. The 3:1 link-versus-surrounding-text requirement applies when colour is the only thing "
+     "identifying the link. An underline (or another non-colour cue) satisfies the use-of-colour "
+     "criterion on its own — but the link text still needs 4.5:1 against its background as normal text."),
+    ("Why does my blue link fail against black body text?",
+     "Because the ratio is about luminance distance, and a mid-blue sits between black and white: "
+     "it can reach 4.5:1 against white while staying under 3:1 against near-black text. Darkening "
+     "the link helps against the background but hurts against the body text — the fix search on "
+     "this page finds the nearest shade that satisfies both at once, when one exists."),
+]
+PAGES["link-contrast-checker/index.html"] = page(
+    "Link Contrast Checker — Link vs Text & Background | ContrastKit",
+    "Free link contrast checker: test link colour against its background (4.5:1) and against surrounding body text (3:1), with a nearest-shade fix. No sign-up.",
+    "/link-contrast-checker/", f"""
+<section class="hero">
+  <p class="kicker">Free · No sign-up · Colours never leave your device</p>
+  <h1>Link contrast checker — <span>all three colours at once</span></h1>
+  <p class="lede">A link has two contrast jobs, not one: 4.5:1 against its background like any
+  normal text, and — if it is not underlined — 3:1 against the body text around it, so colour is
+  not the only clue that it is a link. Most pair checkers test only the first. This one tests
+  both, plus the body text itself, and finds the nearest link shade that passes everything.</p>
+</section>
+<section data-tool="link">
+  <h2>Check your link colours</h2>
+  <div class="pair-grid pair-grid-3">
+    {simple_panel("link", "Link colour", "#2962FF")}
+    {simple_panel("body", "Surrounding text colour", "#171A21")}
+    {simple_panel("bg", "Background colour", "#FFFFFF")}
+  </div>
+  <label class="check-row"><input type="checkbox" data-link-underline> My links are underlined (or marked another non-colour way)</label>
+  <div class="preview" data-link-preview>
+    <p>This is ordinary body text with <a href="#" data-link-sample onclick="return false">a link inside the sentence</a>
+    so you can see whether it stands out from the words around it, not just from the background.</p>
+  </div>
+  <div data-results aria-live="polite"></div>
+  <div data-link-fix></div>
+  <p class="copy-row"><button type="button" class="btn" data-copy-tool>Copy result</button></p>
+</section>
+<div class="ad-slot" data-slot="in-content" data-size="300x250"></div>
+<section>
+  <h2>How to fix a failing link colour</h2>
+  <ol class="notes">
+    <li><strong>Underline first.</strong> It removes the 3:1-against-text requirement entirely and is the clearest signal for every reader, including in bright sunlight and print.</li>
+    <li><strong>Then fix the background ratio.</strong> The link still needs 4.5:1 against its background; the fix above moves only lightness, keeping your brand hue.</li>
+    <li><strong>Check hover and visited states too</strong> — each state is a different colour pair, and the visited purple is a classic failure.</li>
+    <li><strong>Re-check in dark mode.</strong> A link that passes on white often fails both tests on a dark surface; swap the three colours and run it again.</li>
+  </ol>
+  <p>Checking a plain text pair instead? Use the <a href="/#pair-checker">pair checker</a>. The
+  rules behind the numbers are in the <a href="/wcag-guide/">WCAG contrast guide</a>.</p>
+</section>
+<section><h2>Common questions</h2>{faq_html(_link_faqs)}</section>""",
+    faq_ld(_link_faqs) + app_ld("ContrastKit Link Contrast Checker", "/link-contrast-checker/"))
+
+_image_faqs = [
+    ("Is my image uploaded anywhere?",
+     "No. The image is read by your browser and drawn on a canvas on your device; sampling reads "
+     "pixels locally. Nothing is sent to a server — close the tab and the image is gone."),
+    ("Why sample a screenshot instead of using the design file's hex values?",
+     "Because what ships is not always what was designed: compression, overlays, transparency and "
+     "anti-aliasing change the rendered colour. Sampling the actual pixels checks what visitors "
+     "really see. Sample from the middle of a letterform and a flat area of background, avoiding edges."),
+]
+PAGES["image-contrast-checker/index.html"] = page(
+    "Image Contrast Checker — Sample a Screenshot | ContrastKit",
+    "Free image contrast checker: upload a screenshot or mockup, click the text and background to sample their real colours, and get the WCAG ratio. Nothing uploaded.",
+    "/image-contrast-checker/", f"""
+<section class="hero">
+  <p class="kicker">Free · No sign-up · Image never leaves your device</p>
+  <h1>Image contrast checker — <span>sample the real pixels</span></h1>
+  <p class="lede">Text over a photo, a button in a mockup, a chart label in a screenshot: the
+  colours that matter are the rendered ones. Open your image, click the text, click its
+  background, and get the exact WCAG ratio and verdicts. Try it on the built-in demo first —
+  no file needed.</p>
+</section>
+<section data-tool="image">
+  <h2>Sample your image</h2>
+  <p><label class="btn" for="img-file">Open an image…</label>
+  <input type="file" id="img-file" data-img-file accept="image/*" class="vh">
+  <button type="button" class="btn ghost" data-img-demo>Use the demo image</button></p>
+  <p class="small" data-img-note role="status">Demo image shown. Open your own screenshot or mockup to check real colours — it stays on this device.</p>
+  <div class="pv-controls" role="radiogroup" aria-label="What the next click samples">
+    <label><input type="radio" name="sample-mode" value="fg" checked> Next click samples the <strong>text</strong></label>
+    <label><input type="radio" name="sample-mode" value="bg"> Next click samples the <strong>background</strong></label>
+  </div>
+  <div class="img-wrap"><canvas data-img-canvas width="960" height="420" aria-label="Image to sample. Click to pick a colour."></canvas></div>
+  <div class="pair-grid">
+    {simple_panel("fg", "Sampled text colour", "#FFFFFF")}
+    <div class="swap-wrap"><button type="button" class="btn swap-btn" data-img-swap title="Swap sampled colours" aria-label="Swap sampled colours">⇄</button></div>
+    {simple_panel("bg", "Sampled background colour", "#2962FF")}
+  </div>
+  <div class="preview" data-img-preview>
+    <p class="pv-large">Sampled pair at large size</p>
+    <p class="pv-normal">And at body-text size, where the strict 4.5:1 AA line applies.</p>
+  </div>
+  <div data-results aria-live="polite"></div>
+  <p class="copy-row"><button type="button" class="btn" data-copy-tool>Copy result</button>
+  <a class="btn ghost" data-img-open-pair href="/">Open this pair in the full checker &amp; fixer</a></p>
+</section>
+<div class="ad-slot" data-slot="in-content" data-size="300x250"></div>
+<section>
+  <h2>How to sample honestly</h2>
+  <ul class="notes">
+    <li><strong>Sample the middle of a letter</strong>, not its anti-aliased edge — edge pixels are blends and flatter the result.</li>
+    <li><strong>Sample the background right behind the text</strong>, especially over photos: the weakest spot behind the words is the one that counts.</li>
+    <li><strong>Check several spots</strong> on a photo or gradient background and keep the worst ratio; the <a href="/gradient-contrast-checker/">gradient checker</a> does this automatically for CSS gradients.</li>
+    <li><strong>JPEG artefacts shift colours</strong> slightly. For a borderline result, confirm with the source hex values in the <a href="/#pair-checker">pair checker</a>.</li>
+  </ul>
+</section>
+<section><h2>Common questions</h2>{faq_html(_image_faqs)}</section>""",
+    faq_ld(_image_faqs) + app_ld("ContrastKit Image Contrast Checker", "/image-contrast-checker/"))
+
+_gradient_faqs = [
+    ("Which point of the gradient does WCAG judge?",
+     "WCAG does not name a single point — the text must be readable everywhere it sits, so the "
+     "honest test is the weakest point behind the text: the place where the gradient colour is "
+     "closest in luminance to the text colour. That worst-case ratio is what this checker reports."),
+    ("Does the gradient angle matter?",
+     "Not for the worst case. Angle changes where the weak point falls on screen, not which "
+     "colours the gradient passes through. What matters is the two end colours and the text colour."),
+]
+PAGES["gradient-contrast-checker/index.html"] = page(
+    "Gradient Contrast Checker — Worst-Case Text Ratio | ContrastKit",
+    "Free gradient contrast checker: find the weakest point behind text on a CSS gradient, get the true worst-case WCAG ratio, and fix the text colour. No sign-up.",
+    "/gradient-contrast-checker/", f"""
+<section class="hero">
+  <p class="kicker">Free · No sign-up · Colours never leave your device</p>
+  <h1>Gradient contrast checker — <span>the worst point counts</span></h1>
+  <p class="lede">White text on a blue-to-sky gradient can pass at the dark end and vanish at the
+  light end. Checking one end — or the average — hides the failure. This checker samples the
+  whole gradient, reports the weakest ratio your text actually sits on, and finds the nearest
+  text shade that passes everywhere.</p>
+</section>
+<section data-tool="gradient">
+  <h2>Check text over a gradient</h2>
+  <div class="pair-grid pair-grid-3">
+    {simple_panel("text", "Text colour", "#FFFFFF")}
+    {simple_panel("from", "Gradient start", "#2962FF")}
+    {simple_panel("to", "Gradient end", "#90CAF9")}
+  </div>
+  <div class="preview grad-preview" data-grad-preview>
+    <p class="pv-large">Headline over your gradient</p>
+    <p class="pv-normal">Body text over the same gradient — read the worst-case verdict below, not the prettiest spot.</p>
+  </div>
+  <div data-results aria-live="polite"></div>
+  <label class="fld fld-inline">Fix target
+    <select data-grad-level>
+      <option value="3">AA large text &amp; UI (3:1)</option>
+      <option value="4.5" selected>AA normal text (4.5:1)</option>
+      <option value="7">AAA normal text (7:1)</option>
+    </select>
+  </label>
+  <div data-grad-fix></div>
+  <p class="copy-row"><button type="button" class="btn" data-copy-tool>Copy result</button></p>
+  <p class="small">Sampling: 201 points along the gradient, interpolated in sRGB the way CSS
+  renders a default linear-gradient. Multi-stop gradients: check each adjacent pair of stops —
+  the worst segment is your answer.</p>
+</section>
+<div class="ad-slot" data-slot="in-content" data-size="300x250"></div>
+<section>
+  <h2>Fixing gradient text without killing the design</h2>
+  <ul class="notes">
+    <li><strong>Darken the light end</strong> rather than the whole gradient — the weak point is almost always the end nearest the text luminance.</li>
+    <li><strong>Add a scrim:</strong> a semi-transparent dark overlay behind the text block raises the worst case everywhere at once. Sample the result in the <a href="/image-contrast-checker/">image checker</a>.</li>
+    <li><strong>Keep body text off gradients</strong> where you can; reserve gradient backgrounds for large headlines, which only need 3:1.</li>
+    <li><strong>Never judge by the middle.</strong> The midpoint colour is the one place your text may never actually sit.</li>
+  </ul>
+</section>
+<section><h2>Common questions</h2>{faq_html(_gradient_faqs)}</section>""",
+    faq_ld(_gradient_faqs) + app_ld("ContrastKit Gradient Contrast Checker", "/gradient-contrast-checker/"))
+
+_apca_faqs = [
+    ("Should I use APCA or WCAG 2 to pass an audit?",
+     "WCAG 2. Audits, laws and procurement rules cite WCAG 2.x ratios today; APCA is the "
+     "candidate method being developed for WCAG 3 and has no compliance threshold yet. Use WCAG "
+     "to pass, and APCA as a second opinion on how readable the pair really feels."),
+    ("Why can a pair pass WCAG AA but score poorly on APCA?",
+     "The WCAG ratio treats dark-on-light and light-on-dark identically and overstates contrast "
+     "for dark pairs. #777777 on black passes AA at 4.69:1, yet APCA gives it only Lc −31 — "
+     "spot-text territory. APCA models polarity and perceived lightness, so it catches that case."),
+]
+PAGES["apca-contrast-checker/index.html"] = page(
+    "APCA Contrast Checker — Lc Score vs WCAG Ratio | ContrastKit",
+    "Free APCA contrast checker: get the WCAG 3 candidate Lc score beside the WCAG 2 ratio, see the readability bands, and where the two methods disagree.",
+    "/apca-contrast-checker/", f"""
+<section class="hero">
+  <p class="kicker">Free · No sign-up · Colours never leave your device</p>
+  <h1>APCA contrast checker — <span>Lc beside the WCAG ratio</span></h1>
+  <p class="lede">APCA (Accessible Perceptual Contrast Algorithm) is the candidate contrast
+  method for WCAG 3. Instead of a ratio it gives a signed lightness-contrast score, Lc, that
+  knows which colour is the text. Check any pair both ways — and see the pairs where today's
+  legal standard and tomorrow's candidate disagree.</p>
+</section>
+<section data-tool="apca">
+  <h2>Check a pair both ways</h2>
+  <div class="pair-grid">
+    {simple_panel("fg", "Text colour", "#767676")}
+    <div class="swap-wrap"><button type="button" class="btn swap-btn" data-apca-swap title="Swap text and background colours" aria-label="Swap colours">⇄</button></div>
+    {simple_panel("bg", "Background colour", "#FFFFFF")}
+  </div>
+  <p class="copy-row">
+    <button type="button" class="btn ghost" data-preset-fg="#767676" data-preset-bg="#FFFFFF">Try #767676 on white</button>
+    <button type="button" class="btn ghost" data-preset-fg="#777777" data-preset-bg="#000000">Try #777777 on black</button>
+    <button type="button" class="btn ghost" data-preset-fg="#FFFFFF" data-preset-bg="#2962FF">Try white on brand blue</button>
+  </p>
+  <div class="preview" data-apca-preview>
+    <p class="pv-large">Large text in your pair</p>
+    <p class="pv-normal">Body text in your pair — the size APCA is strictest about, and the size most audits measure.</p>
+  </div>
+  <div data-results aria-live="polite"></div>
+  <p class="copy-row"><button type="button" class="btn" data-copy-tool>Copy result</button>
+  <a class="btn ghost" data-apca-open-pair href="/">Open this pair in the full checker &amp; fixer</a></p>
+</section>
+<div class="ad-slot" data-slot="in-content" data-size="300x250"></div>
+<section>
+  <h2>Reading the Lc score</h2>
+  <table class="data"><thead><tr><th>|Lc|</th><th>APCA guidance</th></tr></thead><tbody>
+    <tr><td>90+</td><td>Preferred for body text</td></tr>
+    <tr><td>75+</td><td>Minimum for body text</td></tr>
+    <tr><td>60+</td><td>Content text — large or fluent reading, not small body copy</td></tr>
+    <tr><td>45+</td><td>Large headlines and bold text</td></tr>
+    <tr><td>30+</td><td>Spot text only</td></tr>
+    <tr><td>15+</td><td>Non-text elements such as borders and icons</td></tr>
+  </tbody></table>
+  <p>The sign encodes polarity: positive Lc is dark text on a light background, negative is
+  light text on dark. Strength is the absolute value — Lc −75 is as strong as Lc +75. These
+  bands are APCA's own readability guidance, not a legal threshold; the WCAG 2 verdicts remain
+  the ones audits use. The maths here is the official apca-w3 implementation, verified against
+  its published test pairs.</p>
+  <h2>Where the two methods disagree</h2>
+  <ul class="notes">
+    <li><strong>#767676 on white</strong> passes WCAG AA for normal text (4.54:1) but scores Lc +72 — below APCA's 75 body-text minimum.</li>
+    <li><strong>#777777 on black</strong> passes WCAG AA (4.69:1) yet scores only Lc −31, because WCAG overstates dark pairs and ignores polarity.</li>
+    <li><strong>White on #2962FF</strong> passes WCAG AA (4.90:1) and scores Lc −79, comfortably readable by both methods.</li>
+  </ul>
+  <p>Use the preset buttons above to see each case live, then fix any failing pair in the
+  <a href="/#pair-checker">pair checker</a>.</p>
+</section>
+<section><h2>Common questions</h2>{faq_html(_apca_faqs)}</section>""",
+    faq_ld(_apca_faqs) + app_ld("ContrastKit APCA Contrast Checker", "/apca-contrast-checker/"))
+
+_palette_faqs = [
+    ("How many colours can the matrix check?",
+     "Up to 8 colours — 28 unique pairs, each shown in both directions because text-on-background "
+     "is not the same design decision as background-on-text, even though the ratio is symmetric. "
+     "For a larger design system, run the matrix per theme or per component family."),
+    ("What do I do with the CSV and CSS export?",
+     "The CSV drops into a spreadsheet or audit document with every pair's ratio and verdicts. "
+     "The CSS variables paste straight into a stylesheet as design tokens, so the palette you "
+     "checked is the palette that ships."),
+]
+PAGES["palette-contrast-matrix/index.html"] = page(
+    "Palette Contrast Matrix — Check Every Colour Pair | ContrastKit",
+    "Free accessible palette checker: paste up to 8 brand colours, see every pair's WCAG ratio in one matrix, worst pairs first, with CSV and CSS export.",
+    "/palette-contrast-matrix/", f"""
+<section class="hero">
+  <p class="kicker">Free · No sign-up · Colours never leave your device</p>
+  <h1>Palette contrast matrix — <span>every pair, at once</span></h1>
+  <p class="lede">Brand palettes fail in combinations nobody checked: the accent on the tint,
+  the grey on the dark surface. Paste up to 8 colours — from brand guidelines, CSS or a spec —
+  and see all of them against all of them, colour-coded by WCAG level, worst pairs first.</p>
+</section>
+<section data-tool="palette">
+  <h2>Check your palette</h2>
+  <form class="tool-form" data-pal-form autocomplete="off">
+    <label class="fld">Add colours — paste hex, rgb() or hsl() values in any text
+      <textarea class="paste-box" data-pal-input placeholder="e.g. #2962FF, #111111, #F5F5F5 — up to 8 colours"></textarea>
+    </label>
+    <p><button class="btn" type="submit">Add colours</button>
+    <button class="btn ghost" type="button" data-pal-clear>Clear palette</button></p>
+    <p class="small" data-pal-note role="status"></p>
+  </form>
+  <div class="chips" data-pal-chips></div>
+  <div class="matrix-scroll"><div data-pal-matrix></div></div>
+  <div class="legend">
+    <span><i class="cell-aaa"></i> AAA (7:1+)</span>
+    <span><i class="cell-aa"></i> AA normal (4.5:1+)</span>
+    <span><i class="cell-large"></i> Large text / UI only (3:1+)</span>
+    <span><i class="cell-fail"></i> Fails everything</span>
+  </div>
+  <div data-pal-worst></div>
+  <p><button class="btn" type="button" data-pal-csv>Download matrix (.csv)</button>
+  <button class="btn ghost" type="button" data-pal-css>Copy CSS variables</button></p>
+  <p class="small">Click any cell to open that pair in the full checker with the nearest-shade fixer.</p>
+</section>
+<div class="ad-slot" data-slot="in-content" data-size="300x250"></div>
+<section>
+  <h2>How to use the matrix like a design system audit</h2>
+  <ol class="notes">
+    <li><strong>Paste the real tokens</strong> — text, background, surface, accent, muted, border — not the marketing swatches.</li>
+    <li><strong>Read the worst pairs first.</strong> They are listed under the matrix; each one is a combination a visitor may actually meet.</li>
+    <li><strong>Decide allowed combinations</strong> and write them down: which colours may carry body text (4.5:1+), which are large-text or decoration only.</li>
+    <li><strong>Fix at the token level</strong> with the <a href="/#pair-checker">nearest-shade fixer</a>, then re-run the matrix — one token change can break a different pair.</li>
+    <li><strong>Export the evidence:</strong> CSV for the audit file, CSS variables for the stylesheet.</li>
+  </ol>
+</section>
+<section><h2>Common questions</h2>{faq_html(_palette_faqs)}</section>""",
+    faq_ld(_palette_faqs) + app_ld("ContrastKit Palette Contrast Matrix", "/palette-contrast-matrix/"))
+
 
 # ------------------------------------------------------------ about / privacy / 404
 PAGES["about/index.html"] = page(
@@ -477,6 +827,7 @@ passes instead of leaving you to drag a lightness slider by eye.</p>
 <ul class="notes">
 <li><strong>The exact WCAG 2.x formula.</strong> sRGB channels are linearised, weighted 0.2126 / 0.7152 / 0.0722 into relative luminance, and combined as (L1 + 0.05) / (L2 + 0.05). Black on white is 21.00, white on white is 1.00, #777777 on white is 4.48 — check them yourself in the tool.</li>
 <li><strong>A computed fixer, not a lookup.</strong> The fix search steps lightness in 0.1-point increments in both directions and returns the first shade whose real rounded hex passes — the nearest passing shade by construction.</li>
+<li><strong>The hard cases too.</strong> Dedicated checkers cover link-vs-surrounding-text contrast, text over gradients (worst point, not the average), colours sampled from your own screenshot, a full palette matrix with CSV/CSS export, and the APCA score proposed for WCAG 3 — all from the same verified engine.</li>
 <li><strong>Everything on-device.</strong> The checker, matrix, fixer, saved palettes and report all run in your browser. Your colours are never sent to a server; saved palettes live in your browser's local storage only.</li>
 </ul>
 <h2>What ContrastKit is not</h2>
@@ -486,7 +837,7 @@ passes instead of leaving you to drag a lightness slider by eye.</p>
 
 PAGES["privacy/index.html"] = page(
     "Privacy — ContrastKit",
-    "Every check runs in your browser. Your colours are never sent to a server, and there is no account.",
+    "ContrastKit privacy: every check and image sample runs in your browser, colours are never sent to a server, saved palettes stay local, and there is no account.",
     "/privacy/", """
 <section class="hero"><h1>Privacy</h1></section>
 <section>
@@ -494,9 +845,9 @@ PAGES["privacy/index.html"] = page(
 are matched on your own device — they are never sent to a server, logged, or shared. Saved
 palettes are stored in your browser's local storage only, never sent anywhere, and are deleted
 if you clear this site's data. The report export is generated on your device and downloaded
-directly. There is no account and we ask for no personal details. This site is built to show
-ads served by Adsterra: ad slots are reserved on its pages, and when ads are active, Adsterra
-and its partners may use cookies to show and measure those ads.</p>
+directly. There is no account and we ask for no personal details. This site shows ads served
+by Adsterra, and Adsterra and its partners may use cookies to show and measure those ads.
+Images you open in the image contrast checker are read on your device only and never uploaded.</p>
 </section>""")
 
 PAGES["404.html"] = head("Page not found — ContrastKit", "That page is not here.", "/404.html", noindex=True) + """
@@ -513,7 +864,7 @@ def build():
             f.write(html)
     urls = [BASE + ("/" if rel == "index.html" else "/" + rel.replace("index.html", "")) for rel in PAGES if rel != "404.html"]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    sm += [f"<url><loc>{u}</loc><lastmod>2026-12-08</lastmod></url>" for u in sorted(urls)]
+    sm += [f"<url><loc>{u}</loc><lastmod>{LASTMOD}</lastmod></url>" for u in sorted(urls)]
     sm.append("</urlset>")
     with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write("\n".join(sm) + "\n")

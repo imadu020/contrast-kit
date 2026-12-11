@@ -1,7 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://contrast-kit.pages.dev/</loc><lastmod>2026-12-08</lastmod></url>
-<url><loc>https://contrast-kit.pages.dev/about/</loc><lastmod>2026-12-08</lastmod></url>
-<url><loc>https://contrast-kit.pages.dev/privacy/</loc><lastmod>2026-12-08</lastmod></url>
-<url><loc>https://contrast-kit.pages.dev/wcag-guide/</loc><lastmod>2026-12-08</lastmod></url>
+<url><loc>https://contrast-kit.pages.dev/</loc><lastmod>2026-12-11</lastmod></url>
+<url><loc>https://contrast-kit.pages.dev/about/</loc><lastmod>2026-12-11</lastmod></url>
+<url><loc>https://contrast-kit.pages.dev/apca-contrast-checker/</loc><lastmod>2026-12-11</lastmod></url>
+<url><loc>https://contrast-kit.pages.dev/gradient-contrast-checker/</loc><lastmod>2026-12-11</lastmod></url>
+<url><loc>https://contrast-kit.pages.dev/image-contrast-checker/</loc><lastmod>2026-12-11</lastmod></url>
+<url><loc>https://contrast-kit.pages.dev/link-contrast-checker/</loc><lastmod>2026-12-11</lastmod></url>
+<url><loc>https://contrast-kit.pages.dev/palette-contrast-matrix/</loc><lastmod>2026-12-11</lastmod></url>
+<url><loc>https://contrast-kit.pages.dev/privacy/</loc><lastmod>2026-12-11</lastmod></url>
+<url><loc>https://contrast-kit.pages.dev/wcag-guide/</loc><lastmod>2026-12-11</lastmod></url>
 </urlset>
