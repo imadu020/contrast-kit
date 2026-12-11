@@ -70,7 +70,7 @@ page). No Popunder, no Social Bar, no new keys.
   stack ≤760px, 44px targets, matrix scroll wrapper, canvas width 100%).
 
 ## IndexNow
-Changed/new URLs submitted after deploy (result recorded in the fleet report).
+All 9 sitemap URLs submitted 11 Dec 2026 after live verification — IndexNow API returned HTTP 200.
 
 ## Top how-to queries for the tutorial-video lane
 1. how to check color contrast for WCAG AA (free online)
