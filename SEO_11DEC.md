@@ -1,7 +1,7 @@
 # Contrast Kit — Enhancement + SEO/Query Pass (11 Dec 2026)
 
 Live: https://contrast-kit.pages.dev (verified 200 before starting).
-Commit: af507a9 (branch main). All completions agent-claimed, awaiting
+Commit: a7f2ea0 (branch main). All completions agent-claimed, awaiting
 Imad's rendered-eye verdict.
 
 ## Honest data note
