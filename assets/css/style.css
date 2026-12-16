@@ -203,3 +203,53 @@ label.btn{cursor:pointer}
 @media (max-width:760px){
   .pair-grid-3{grid-template-columns:1fr}
 }
+
+/* ===== DESIGN REBUILD 16 Dec 2026 batch7d (Imad: more beautiful, not AI-made) ===== */
+.ad-slot{min-height:0!important;margin:22px auto;text-align:center;max-width:100%}
+.ad-slot:empty{display:none}
+.ad-label{display:none!important}
+.ad-slot.filled .ad-label{display:block!important;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#6b7280;text-align:center;margin-bottom:6px}
+.ad-slot .ad-body{display:flex;justify-content:center;overflow-x:auto}
+@media (max-width:760px){.ad-slot.leader-slot{display:none!important}.ad-slot iframe,.ad-slot img{max-width:100%}}
+.eyebrow,.kicker{text-transform:none!important;letter-spacing:0!important;font-size:.95rem!important;font-weight:600}
+.site-head{box-shadow:none!important}
+.head-in{padding-top:10px!important;padding-bottom:10px!important;flex-wrap:nowrap!important}
+.site-head nav{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.site-head nav::-webkit-scrollbar{display:none}
+.site-head nav a{white-space:nowrap;padding:7px 8px!important;font-size:.95rem!important}
+.head-in{gap:14px!important}
+.hero{padding-top:30px!important;padding-bottom:18px!important}
+h1{font-size:clamp(2rem,4.6vw,3.15rem)!important;line-height:1.08!important;letter-spacing:-.02em}
+h1 span{color:inherit!important;background:none!important}
+.lede{font-size:1.08rem!important;max-width:42em}
+.card,.step,.sister-card{box-shadow:none!important}
+.btn{box-shadow:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Identity: the checker checks itself. Hard black/white split, swatches
+   as colour blocks, mono hex values, the ratio is the biggest number. */
+:root{--accent:#1d4ed8;--accent-dark:#1e3a8a;--ink:#111318}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+h1,h2{font-weight:850;letter-spacing:-.025em}
+.hero{border:2px solid #111318;border-radius:14px;padding:26px 28px 22px!important;margin-top:22px;position:relative;overflow:hidden;
+ background:linear-gradient(90deg,#fff 0 54%,#111318 54% 100%)}
+.hero h1,.hero .lede{color:#111318;max-width:50%}
+.hero::after{content:"Aa 21:1";position:absolute;right:4%;top:50%;transform:translateY(-50%);
+ color:#fff;font-weight:850;font-size:clamp(2.2rem,6vw,4rem);letter-spacing:-.02em}
+@media (max-width:640px){.hero{background:#fff}.hero h1,.hero .lede{max-width:100%}
+ .hero::after{position:static;display:block;margin-top:14px;background:#111318;border-radius:8px;
+ padding:10px 14px;font-size:1.8rem;transform:none}}
+.colour-panel{border:2px solid #111318!important;border-radius:12px;box-shadow:5px 5px 0 #111318!important;background:#fff}
+.swatch{border:2px solid #111318!important;border-radius:8px;min-height:64px}
+input[data-hex]{font-family:ui-monospace,Menlo,Consolas,monospace!important;font-size:1.2rem!important;font-weight:700;
+ border:2px solid #111318!important;border-radius:8px}
+.ratio-big{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:clamp(3rem,8vw,4.6rem)!important;font-weight:800;color:#111318}
+.badge{border:2px solid #111318!important;border-radius:8px;background:#fff;font-weight:650}
+.btn{background:#1d4ed8!important;color:#fff!important;border-radius:8px;font-weight:750;box-shadow:0 3px 0 #111318!important}
+.btn.ghost{background:#fff!important;color:#111318!important;border:2px solid #111318;box-shadow:none!important}
+.swap-btn{border-radius:50%!important;width:52px;height:52px}
+.card,.step{border:1.5px solid #111318!important;border-radius:10px;background:#fff}
+.head-in{max-width:1240px!important}
+.hero{padding:22px 28px 18px!important}
+.picker-row{display:flex;flex-wrap:wrap;gap:8px}
+@media(max-width:640px){.hero{padding:20px!important}.hero h1{font-size:1.9rem!important}}

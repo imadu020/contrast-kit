@@ -56,7 +56,7 @@ def head(title, desc, path, ld_extra="", noindex=False):
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon-16.png">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="/assets/css/style.css?v=design16d">
 <script type="application/ld+json">{ld}</script>
 {ld_extra}
 </head>
@@ -182,7 +182,7 @@ def foot():
   <p class="small"><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/#all-our-websites">All our websites</a></p>
   </div>
 </footer>
-<script src="/assets/js/ads.js" defer></script>
+<script src="/assets/js/ads.js?v=ads16d" defer></script>
 <script src="/assets/js/contrast.js" defer></script>
 <script src="/assets/js/app.js" defer></script>
 <script src="/assets/js/tools.js" defer></script>
@@ -350,7 +350,8 @@ def tool_cards():
     ]
     inner = "".join(
         f'<a class="step tool-card" href="{u}"><strong>{t}</strong>{d}</a>' for t, u, d in cards)
-    return f'<section><h2>Every contrast job, one free toolkit</h2><div class="steps">{inner}</div></section>'
+    return f'<section><div class="ad-slot" data-slot="in-content"></div>
+<h2>Every contrast job, one free toolkit</h2><div class="steps">{inner}</div></section>'
 
 
 FAQS = [
@@ -390,17 +391,15 @@ PAGES["index.html"] = page(
     "Free online color contrast checker: test any pair against WCAG AA/AAA, fix a failing color to the nearest passing shade, and check a whole palette. No sign-up.",
     "/", f"""
 <section class="hero">
-  <p class="kicker">Free · No sign-up · Colours never leave your device</p>
   <h1>Color contrast checker — every pair checked, <span>and fixed</span></h1>
-  <p class="lede">Low contrast is the most common accessibility failure on the web. ContrastKit
-  checks a pair against every WCAG level, finds the nearest shade that passes when one fails,
-  tests a whole palette in a single matrix, and exports the report — instantly, in your browser.</p>
+  <p class="lede">Pick two colours. See the ratio, every WCAG verdict, and the nearest shade that passes. Free — colours never leave your device.</p>
 </section>
 <section id="pair-checker">
   <h2>Pair checker</h2>
   {PAIR_TOOL}
 </section>
-<div class="ad-slot" data-slot="in-content" data-size="300x250"></div>
+<div class="ad-slot" data-slot="native"></div>
+<div class="ad-slot leader-slot" data-slot="page-top"></div>
 <section id="palette-matrix">
   <h2>Palette matrix — every pair at once</h2>
   <p>Most checkers test one pair at a time. Paste up to 8 colours and see all of them against all

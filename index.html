@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Color Contrast Checker — Free WCAG AA/AAA & Fixer | ContrastKit">
 <meta name="twitter:description" content="Free online color contrast checker: test any pair against WCAG AA/AAA, fix a failing color to the nearest passing shade, and check a whole palette. No sign-up.">
-<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="/assets/css/style.css?v=design16d">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"ContrastKit","url":"https://contrast-kit.pages.dev/"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What contrast ratio do I actually need?", "acceptedAnswer": {"@type": "Answer", "text": "For WCAG 2.x AA \u2014 the level most laws and procurement rules point at \u2014 normal text needs 4.5:1 against its background, and large text needs 3:1. AAA is stricter: 7:1 for normal text and 4.5:1 for large text. Icons, input borders, chart lines and other UI components and meaningful graphics need 3:1 against adjacent colours."}}, {"@type": "Question", "name": "What counts as large text in WCAG?", "acceptedAnswer": {"@type": "Answer", "text": "Text at 18 point (about 24 CSS pixels) or larger, or 14 point (about 18.66 CSS pixels) or larger if it is bold. Anything smaller is normal text and is judged at the stricter ratio."}}, {"@type": "Question", "name": "How is the ratio calculated?", "acceptedAnswer": {"@type": "Answer", "text": "Each colour's relative luminance is computed from its sRGB channels: every channel is linearised (c/12.92 at or below 0.03928, otherwise ((c+0.055)/1.055)^2.4), then weighted L = 0.2126R + 0.7152G + 0.0722B. The ratio is (L1 + 0.05) / (L2 + 0.05), lighter over darker, so it always falls between 1:1 (identical colours) and 21:1 (black on white). ContrastKit runs exactly this formula \u2014 the same one the WCAG specification defines."}}, {"@type": "Question", "name": "Why does mid-grey text on white fail so often?", "acceptedAnswer": {"@type": "Answer", "text": "#777777 on white is 4.48:1 \u2014 a hair under the 4.5:1 AA line for normal text, so it fails AA for body copy while passing for large text. One step darker, #767676, is 4.54:1 and passes. Grey body text is the single most common contrast failure on the web, and it is usually this close."}}, {"@type": "Question", "name": "Does passing contrast mean my site is accessible?", "acceptedAnswer": {"@type": "Answer", "text": "No. Contrast is one criterion among many \u2014 keyboard access, visible focus, form labels, alt text, heading structure, motion and more all matter. Automated contrast checks cover colour only \u2014 accessibility is more than contrast. Use this tool for the colour part, and test the rest too."}}, {"@type": "Question", "name": "Is ContrastKit free? Where do my colours go?", "acceptedAnswer": {"@type": "Answer", "text": "Completely free, no account, no sign-up. Every calculation runs in your browser and your colours never leave your device \u2014 there is no server receiving them. Saved palettes are stored in your browser's local storage only."}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "ContrastKit", "url": "https://contrast-kit.pages.dev/", "applicationCategory": "DesignApplication", "operatingSystem": "Any (browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -38,14 +38,10 @@
   </div>
 </header>
 <main>
-<div class="ad-slot leader-slot" data-slot="page-top" data-size="728x90"></div>
 
 <section class="hero">
-  <p class="kicker">Free · No sign-up · Colours never leave your device</p>
   <h1>Color contrast checker — every pair checked, <span>and fixed</span></h1>
-  <p class="lede">Low contrast is the most common accessibility failure on the web. ContrastKit
-  checks a pair against every WCAG level, finds the nearest shade that passes when one fails,
-  tests a whole palette in a single matrix, and exports the report — instantly, in your browser.</p>
+  <p class="lede">Pick two colours. See the ratio, every WCAG verdict, and the nearest shade that passes. Free — colours never leave your device.</p>
 </section>
 <section id="pair-checker">
   <h2>Pair checker</h2>
@@ -125,7 +121,8 @@
 </section>
 
 </section>
-<div class="ad-slot" data-slot="in-content" data-size="300x250"></div>
+<div class="ad-slot" data-slot="native"></div>
+<div class="ad-slot leader-slot" data-slot="page-top"></div>
 <section id="palette-matrix">
   <h2>Palette matrix — every pair at once</h2>
   <p>Most checkers test one pair at a time. Paste up to 8 colours and see all of them against all
@@ -167,7 +164,8 @@
 <div data-saved-list></div>
 
 </section>
-<section><h2>Every contrast job, one free toolkit</h2><div class="steps"><a class="step tool-card" href="/#pair-checker"><strong>Pair checker & fixer</strong>Any two colours: every WCAG verdict, APCA score, colour-vision preview and the nearest passing shade.</a><a class="step tool-card" href="/palette-contrast-matrix/"><strong>Palette contrast matrix</strong>Paste up to 8 brand colours and check every pair at once, worst first, with CSV and CSS export.</a><a class="step tool-card" href="/link-contrast-checker/"><strong>Link contrast checker</strong>Link vs background and link vs surrounding text — the 3:1 rule for links without underlines.</a><a class="step tool-card" href="/image-contrast-checker/"><strong>Image contrast checker</strong>Upload a screenshot or mockup and click the text and its background to sample the real colours.</a><a class="step tool-card" href="/gradient-contrast-checker/"><strong>Gradient contrast checker</strong>Text over a gradient fails at its weakest point — find that worst-case ratio and fix the text colour.</a><a class="step tool-card" href="/apca-contrast-checker/"><strong>APCA contrast checker</strong>The WCAG 3 candidate Lc score beside the WCAG 2 ratio, including pairs where the two disagree.</a></div></section>
+<section><div class="ad-slot" data-slot="in-content"></div>
+<h2>Every contrast job, one free toolkit</h2><div class="steps"><a class="step tool-card" href="/#pair-checker"><strong>Pair checker & fixer</strong>Any two colours: every WCAG verdict, APCA score, colour-vision preview and the nearest passing shade.</a><a class="step tool-card" href="/palette-contrast-matrix/"><strong>Palette contrast matrix</strong>Paste up to 8 brand colours and check every pair at once, worst first, with CSV and CSS export.</a><a class="step tool-card" href="/link-contrast-checker/"><strong>Link contrast checker</strong>Link vs background and link vs surrounding text — the 3:1 rule for links without underlines.</a><a class="step tool-card" href="/image-contrast-checker/"><strong>Image contrast checker</strong>Upload a screenshot or mockup and click the text and its background to sample the real colours.</a><a class="step tool-card" href="/gradient-contrast-checker/"><strong>Gradient contrast checker</strong>Text over a gradient fails at its weakest point — find that worst-case ratio and fix the text colour.</a><a class="step tool-card" href="/apca-contrast-checker/"><strong>APCA contrast checker</strong>The WCAG 3 candidate Lc score beside the WCAG 2 ratio, including pairs where the two disagree.</a></div></section>
 <section>
   <h2>The WCAG contrast requirements, plainly</h2>
   <div class="steps">
@@ -214,7 +212,7 @@
   <p class="small"><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/#all-our-websites">All our websites</a></p>
   </div>
 </footer>
-<script src="/assets/js/ads.js" defer></script>
+<script src="/assets/js/ads.js?v=ads16d" defer></script>
 <script src="/assets/js/contrast.js" defer></script>
 <script src="/assets/js/app.js" defer></script>
 <script src="/assets/js/tools.js" defer></script>
