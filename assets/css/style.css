@@ -253,3 +253,10 @@ input[data-hex]{font-family:ui-monospace,Menlo,Consolas,monospace!important;font
 .hero{padding:22px 28px 18px!important}
 .picker-row{display:flex;flex-wrap:wrap;gap:8px}
 @media(max-width:640px){.hero{padding:20px!important}.hero h1{font-size:1.9rem!important}}
+
+/* Answer-in-10-seconds block (16 Dec 2026) */
+.qa10{border:1.5px solid #111318;border-radius:14px;padding:20px 22px;margin:28px 0;background:#fff}
+.qa10 h2{margin-top:0}.qa10 h3{margin:16px 0 4px}.qa10 p{line-height:1.65;margin:.3em 0}
+.qa10 .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.qa10 .links a{border:1.5px solid #111318;border-radius:999px;padding:6px 14px;text-decoration:none;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.qa10 .trust{font-weight:700;margin-top:14px}

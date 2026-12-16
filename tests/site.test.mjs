@@ -97,7 +97,7 @@ check("SEO: description lengths, og:image dims, title lead, sitemap lastmod", ()
   assert.ok(title.startsWith("Color Contrast Checker — Free WCAG"), "title leads with the query");
   assert.ok(title.length <= 65, `homepage title ≤65 chars (got ${title.length})`);
   const sm = read("sitemap.xml");
-  assert.ok((sm.match(/<lastmod>2026-12-11<\/lastmod>/g) || []).length >= 9, "lastmod on every sitemap entry");
+  assert.ok((sm.match(/<lastmod>2026-12-16<\/lastmod>/g) || []).length >= 9, "lastmod on every sitemap entry");
 });
 check("CSS: no dead fleet-template selectors, motion/focus/44px systems present", () => {
   const css = read("assets/css/style.css");
@@ -131,7 +131,7 @@ check("guide + about + privacy + 404 exist", () => {
 });
 check("tool pages: exist, canonical, unique titles/descriptions, ad slots, tools.js", () => {
   const pages = ["link-contrast-checker", "image-contrast-checker", "gradient-contrast-checker",
-    "apca-contrast-checker", "palette-contrast-matrix"];
+    "apca-contrast-checker", "palette-contrast-matrix", "non-text-contrast-checker"];
   const titles = new Set(), descs = new Set();
   const sm = read("sitemap.xml");
   for (const slug of pages) {
@@ -161,6 +161,11 @@ check("tool pages carry their working hooks", () => {
   assert.ok(read("gradient-contrast-checker/index.html").includes("data-grad-level"));
   assert.ok(read("apca-contrast-checker/index.html").includes("data-preset-fg"));
   assert.ok(read("palette-contrast-matrix/index.html").includes("data-pal-csv"));
+  assert.ok(read("non-text-contrast-checker/index.html").includes('data-tool="nontext"'));
+  assert.ok(read("non-text-contrast-checker/index.html").includes("data-nt-kind"));
+  assert.ok(read("contrast-exemptions-logos-disabled-buttons/index.html").includes("/non-text-contrast-checker/"));
+  assert.ok(read("index.html").includes("Answer in 10 seconds"));
+  assert.ok(read("sitemap.xml").includes("contrast-exemptions-logos-disabled-buttons"));
   const tools = read("assets/js/tools.js");
   for (const frag of ["worstOverGradient", "nearestShade", "getImageData", "apcaContrast", "noteGenuineDownload"]) {
     assert.ok(tools.includes(frag), "tools.js missing " + frag);

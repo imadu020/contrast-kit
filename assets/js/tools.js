@@ -516,4 +516,96 @@
     });
     renderPalette();
   }
+
+  /* ---------------- non-text contrast (WCAG 1.4.11) ---------------- */
+  var ntRoot = $('[data-tool="nontext"]');
+  if (ntRoot) {
+    var ntCopy = "";
+    var NT_LABELS = {
+      input: "Input border", focus: "Focus ring", checkbox: "Checkbox outline & tick",
+      icon: "Icon-only button icon", button: "Button fill/outline", chart: "Chart line"
+    };
+    var NT_CSS = {
+      input: function (c) { return "input { border: 2px solid " + c + "; }"; },
+      focus: function (c) { return ":focus-visible { outline: 3px solid " + c + "; outline-offset: 2px; }"; },
+      checkbox: function (c) { return "input[type=checkbox] { accent-color: " + c + "; } /* plus outline " + c + " */"; },
+      icon: function (c) { return ".icon-button { color: " + c + "; }"; },
+      button: function (c) { return ".button { border: 2px solid " + c + "; }"; },
+      chart: function (c) { return ".chart-line { stroke: " + c + "; }"; }
+    };
+    function ntMock(kind, comp, adj) {
+      var inner = "";
+      if (kind === "input") inner = '<label style="display:block;font-weight:600;margin-bottom:6px">Email address</label>' +
+        '<div style="border:2px solid ' + comp + ';border-radius:8px;padding:12px 14px;background:' + adj + '">you@example.com</div>';
+      else if (kind === "focus") inner = '<div style="display:inline-block;border:2px solid #171A21;border-radius:8px;padding:12px 20px;outline:3px solid ' + comp + ';outline-offset:3px;background:' + adj + ';font-weight:700">Focused button</div>';
+      else if (kind === "checkbox") inner = '<div style="display:flex;gap:10px;align-items:center"><span style="width:26px;height:26px;border:2px solid ' + comp + ';border-radius:6px;display:inline-flex;align-items:center;justify-content:center;color:' + comp + ';font-weight:900;background:' + adj + '">✓</span><span style="font-weight:600">Subscribe</span></div>';
+      else if (kind === "icon") inner = '<div style="display:inline-flex;width:52px;height:52px;border-radius:12px;align-items:center;justify-content:center;background:' + adj + ';color:' + comp + ';font-size:30px;font-weight:900">⌕</div>';
+      else if (kind === "button") inner = '<div style="display:inline-block;border:2px solid ' + comp + ';border-radius:10px;padding:12px 26px;background:' + adj + ';font-weight:700">Continue</div>';
+      else inner = '<svg width="260" height="90" viewBox="0 0 260 90" role="img" aria-label="Chart line preview"><polyline points="8,78 60,52 110,62 160,28 210,38 252,12" fill="none" stroke="' + comp + '" stroke-width="4" stroke-linejoin="round"/></svg>';
+      return inner;
+    }
+    var renderNt = function (state) {
+      var box = $("[data-results]", ntRoot), fixBox = $("[data-nt-fix]", ntRoot);
+      var kind = $("[data-nt-kind]", ntRoot).value;
+      if (!allValid(state)) {
+        stale(ntRoot, true);
+        box.innerHTML = "<p>Enter valid colours to see the result.</p>"; fixBox.innerHTML = "";
+        return;
+      }
+      stale(ntRoot, false);
+      var adjRgb = composite(state.adj.parsed, WHITE);
+      var adj = CK.rgbToHex(adjRgb.r, adjRgb.g, adjRgb.b);
+      var comp = effHex(state.comp.parsed, adjRgb);
+      var ratio = CK.contrastRatio(comp, adj);
+      var pass = ratio >= 3;
+      var pv = $("[data-nt-preview]", ntRoot);
+      pv.style.background = adj;
+      pv.innerHTML = ntMock(kind, comp, adj);
+      box.innerHTML = resultsTable([badgeRow(
+        NT_LABELS[kind] + " " + comp + " against adjacent " + adj + " (WCAG 1.4.11)",
+        ratio, 3, pass ? "identifiable at 3:1" : "below 3:1 — hard to identify for low-vision users")]) +
+        (kind === "button" ? '<p class="small">Note: if the button label already identifies it, this boundary check is informational — the label needs 4.5:1 against the fill instead. It is required when the fill/outline is the only cue.</p>' : "");
+      var fix = nearestShade(comp, function (cand) { return CK.contrastRatio(cand, adj) >= 3; });
+      var useHex = comp;
+      if (!fix) {
+        fixBox.innerHTML = "<p><strong>No lightness-only shade reaches 3:1 against " + adj +
+          ".</strong> Change the hue, or change the adjacent colour.</p>";
+      } else if (fix.deltaL === 0) {
+        fixBox.innerHTML = "<p><strong>Your component colour already passes 3:1</strong> — no change needed.</p>";
+      } else {
+        useHex = fix.hex;
+        fixBox.innerHTML = '<div class="fix-row"><span class="fix-swatch" style="background:' + fix.hex + '"></span>' +
+          "<p><strong>Nearest passing colour:</strong> " + fix.hex + " — " +
+          CK.contrastRatio(fix.hex, adj).toFixed(2) + ":1 against " + adj +
+          " (lightness moved " + Math.abs(fix.deltaL).toFixed(1) + " points " +
+          (fix.deltaL < 0 ? "darker" : "lighter") + ").</p>" +
+          '<button type="button" class="btn ghost list-btn" data-apply-nt="' + fix.hex + '">Use ' + fix.hex + "</button></div>";
+        $("[data-apply-nt]", fixBox).addEventListener("click", function () { ntState.comp.set(fix.hex); });
+      }
+      ntCopy = NT_LABELS[kind] + " " + comp + " vs adjacent " + adj + ": " + ratio.toFixed(2) +
+        ":1 — " + (pass ? "PASS" : "FAIL") + " WCAG 1.4.11 (needs 3:1)" +
+        (useHex !== comp ? " · nearest passing: " + useHex : "") +
+        "\n" + NT_CSS[kind](useHex) + "\nChecked free at https://contrast-kit.pages.dev/non-text-contrast-checker/";
+      try {
+        localStorage.setItem("ck-nontext", JSON.stringify({ kind: kind, comp: comp, adj: adj }));
+        $("[data-nt-note]", ntRoot).textContent = "Saved on this device only — reopening this page restores your check.";
+      } catch (e) { /* storage unavailable */ }
+    };
+    var ntState = wireFields(ntRoot, ["comp", "adj"], renderNt);
+    try {
+      var savedNt = JSON.parse(localStorage.getItem("ck-nontext") || "null");
+      if (savedNt && NT_LABELS[savedNt.kind]) {
+        $("[data-nt-kind]", ntRoot).value = savedNt.kind;
+        if (savedNt.adj) ntState.adj.set(savedNt.adj);
+        if (savedNt.comp) ntState.comp.set(savedNt.comp);
+      }
+    } catch (e) { /* ignore */ }
+    $("[data-nt-kind]", ntRoot).addEventListener("change", function () { renderNt(ntState); });
+    $("[data-copy-tool]", ntRoot).addEventListener("click", function () { copyText(ntCopy, this); });
+    $("[data-nt-clear]", ntRoot).addEventListener("click", function () {
+      try { localStorage.removeItem("ck-nontext"); } catch (e) { /* ignore */ }
+      $("[data-nt-note]", ntRoot).textContent = "Saved check cleared from this device.";
+    });
+    renderNt(ntState);
+  }
 })();

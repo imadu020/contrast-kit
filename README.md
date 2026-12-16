@@ -5,7 +5,8 @@ AA/AAA (normal + large text) and UI components, APCA score, colour-vision
 preview, a computed "fix my colour" nearest-passing-shade search, a full
 palette matrix (up to 8 colours) with CSV/CSS export, saved palettes in
 localStorage, and a downloadable .txt report. Dedicated tool pages:
-link-contrast, image-sampling, gradient worst-case, APCA and palette-matrix
+link-contrast, image-sampling, gradient worst-case, APCA, palette-matrix and
+non-text contrast (WCAG 1.4.11 buttons/borders/focus at 3:1: https://contrast-kit.pages.dev/non-text-contrast-checker/)
 checkers (assets/js/tools.js, same engine). Enhancement/SEO record:
 SEO_11DEC.md.
 

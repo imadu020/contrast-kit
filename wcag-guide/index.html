@@ -3,14 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="4cG-Xgdo_r61ClE7yeh8MrbAPYSqcxFUXi9z2Y-alfo">
 <meta name="theme-color" content="#2962FF">
 <title>WCAG Contrast Guide — AA/AAA Ratios & Thresholds | ContrastKit</title>
 <meta name="description" content="The WCAG 2.x contrast rules explained: AA and AAA thresholds, large-text rules, the ratio formula, and the colour pairs that fail most — with the numbers.">
 <link rel="canonical" href="https://contrast-kit.pages.dev/wcag-guide/">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Contrast Kit">
 <meta property="og:title" content="WCAG Contrast Guide — AA/AAA Ratios & Thresholds | ContrastKit">
 <meta property="og:description" content="The WCAG 2.x contrast rules explained: AA and AAA thresholds, large-text rules, the ratio formula, and the colour pairs that fail most — with the numbers.">
 <meta property="og:url" content="https://contrast-kit.pages.dev/wcag-guide/">
+<meta property="og:image" content="https://contrast-kit.pages.dev/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/png">
@@ -18,17 +21,20 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="WCAG Contrast Guide — AA/AAA Ratios & Thresholds | ContrastKit">
 <meta name="twitter:description" content="The WCAG 2.x contrast rules explained: AA and AAA thresholds, large-text rules, the ratio formula, and the colour pairs that fail most — with the numbers.">
-<link rel="stylesheet" href="/assets/css/style.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"ContrastKit","url":"https://contrast-kit.pages.dev/"}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is #767676 really the lightest grey that passes AA on white?", "acceptedAnswer": {"@type": "Answer", "text": "For a pure neutral grey used as normal text on pure white, yes: #767676 gives 4.54:1 and #777777 gives 4.48:1, just under the 4.5:1 line. Coloured greys differ, because luminance weights green far more than blue \u2014 always check the actual pair, which is what the checker is for."}}, {"@type": "Question", "name": "Do links need 4.5:1 if they are underlined?", "acceptedAnswer": {"@type": "Answer", "text": "The link text itself still needs 4.5:1 against its background as normal text. If a link is identified by colour alone (no underline or other cue), WCAG's use-of-colour guidance also looks at its contrast against the surrounding body text \u2014 one more reason underlines are the safer default."}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ContrastKit", "item": "https://contrast-kit.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "WCAG Contrast Guide", "item": "https://contrast-kit.pages.dev/wcag-guide/"}]}</script>
+<meta name="twitter:image" content="https://contrast-kit.pages.dev/og-image.png">
+<link rel="icon" href="/assets/img/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/img/favicon-48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon-16.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta property="og:site_name" content="Contrast Kit">
-<meta property="og:image" content="https://contrast-kit.pages.dev/og-image.png">
-<meta name="twitter:image" content="https://contrast-kit.pages.dev/og-image.png">
-<!-- brand-fix-13dec --></head>
+<link rel="stylesheet" href="/assets/css/style.css?v=design16e">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"ContrastKit","url":"https://contrast-kit.pages.dev/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is #767676 really the lightest grey that passes AA on white?", "acceptedAnswer": {"@type": "Answer", "text": "For a pure neutral grey used as normal text on pure white, yes: #767676 gives 4.54:1 and #777777 gives 4.48:1, just under the 4.5:1 line. Coloured greys differ, because luminance weights green far more than blue \u2014 always check the actual pair, which is what the checker is for."}}, {"@type": "Question", "name": "Do links need 4.5:1 if they are underlined?", "acceptedAnswer": {"@type": "Answer", "text": "The link text itself still needs 4.5:1 against its background as normal text. If a link is identified by colour alone (no underline or other cue), WCAG's use-of-colour guidance also looks at its contrast against the surrounding body text \u2014 one more reason underlines are the safer default."}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ContrastKit", "item": "https://contrast-kit.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "WCAG Contrast Guide", "item": "https://contrast-kit.pages.dev/wcag-guide/"}]}</script>
+</head>
 <body>
 <header class="site-head">
   <div class="head-in">
@@ -87,7 +93,10 @@
   <a href="/image-contrast-checker/">image contrast checker</a>, a whole brand palette can be
   audited at once in the <a href="/palette-contrast-matrix/">palette contrast matrix</a>, and the
   <a href="/apca-contrast-checker/">APCA checker</a> shows how the WCAG 3 candidate method judges
-  the same pair.</p>
+  the same pair. Buttons, input borders, focus rings and icons follow the separate 3:1 non-text
+  rule (1.4.11) — test them in the <a href="/non-text-contrast-checker/">non-text contrast
+  checker</a> — and logos, disabled controls and pure decoration are covered in
+  <a href="/contrast-exemptions-logos-disabled-buttons/">what is exempt from contrast</a>.</p>
 </section>
 <section><h2>Common questions</h2><h3>Is #767676 really the lightest grey that passes AA on white?</h3><p>For a pure neutral grey used as normal text on pure white, yes: #767676 gives 4.54:1 and #777777 gives 4.48:1, just under the 4.5:1 line. Coloured greys differ, because luminance weights green far more than blue — always check the actual pair, which is what the checker is for.</p><h3>Do links need 4.5:1 if they are underlined?</h3><p>The link text itself still needs 4.5:1 against its background as normal text. If a link is identified by colour alone (no underline or other cue), WCAG's use-of-colour guidance also looks at its contrast against the surrounding body text — one more reason underlines are the safer default.</p></section><div class="ad-slot" data-slot="page-bottom" data-size="native"></div>
 </main>
@@ -98,13 +107,13 @@
 
 <footer class="site-foot">
   <div class="site-foot-in">
-  <p><strong>ContrastKit</strong> — every colour pair in your palette, checked against WCAG in your browser. Facts checked 11 December 2026.</p>
+  <p><strong>ContrastKit</strong> — every colour pair in your palette, checked against WCAG in your browser. Facts checked 16 December 2026.</p>
   <p class="foot-note">ContrastKit checks colour contrast only, using the WCAG 2.x formula. Automated contrast checks cover colour only — accessibility is more than contrast: keyboard access, focus order, labels, alt text and more all matter, and no automated checker can certify that a site is accessible or legally compliant.</p>
-  <p class="small"><a href="/">Color Contrast Checker</a> · <a href="/palette-contrast-matrix/">Palette Matrix</a> · <a href="/link-contrast-checker/">Link Contrast Checker</a> · <a href="/image-contrast-checker/">Image Contrast Checker</a> · <a href="/gradient-contrast-checker/">Gradient Contrast Checker</a> · <a href="/apca-contrast-checker/">APCA Checker</a> · <a href="/wcag-guide/">WCAG Guide</a></p>
+  <p class="small"><a href="/">Color Contrast Checker</a> · <a href="/palette-contrast-matrix/">Palette Matrix</a> · <a href="/link-contrast-checker/">Link Contrast Checker</a> · <a href="/image-contrast-checker/">Image Contrast Checker</a> · <a href="/gradient-contrast-checker/">Gradient Contrast Checker</a> · <a href="/apca-contrast-checker/">APCA Checker</a> · <a href="/non-text-contrast-checker/">Non-Text Contrast Checker</a> · <a href="/wcag-guide/">WCAG Guide</a> · <a href="/contrast-exemptions-logos-disabled-buttons/">Contrast Exemptions</a></p>
   <p class="small"><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/#all-our-websites">All our websites</a></p>
   </div>
 </footer>
-<script src="/assets/js/ads.js" defer></script>
+<script src="/assets/js/ads.js?v=ads16d" defer></script>
 <script src="/assets/js/contrast.js" defer></script>
 <script src="/assets/js/app.js" defer></script>
 <script src="/assets/js/tools.js" defer></script>

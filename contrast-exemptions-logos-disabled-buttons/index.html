@@ -1,23 +1,101 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>What Is Exempt From WCAG Contrast? Logos, Disabled Buttons, Decoration</title><meta name="description" content="WCAG 1.4.3 exemptions explained: logotypes, inactive components and pure decoration — and the 3:1 rule for buttons, borders and focus."><link rel="canonical" href="https://contrast-kit.pages.dev/contrast-exemptions-logos-disabled-buttons/"><meta property="og:title" content="What Is Exempt From WCAG Contrast? Logos, Disabled Buttons, Decoration"><meta property="og:description" content="WCAG 1.4.3 exemptions explained: logotypes, inactive components and pure decoration — and the 3:1 rule for buttons, borders and focus."><meta property="og:url" content="https://contrast-kit.pages.dev/contrast-exemptions-logos-disabled-buttons/"><meta property="og:type" content="article"><link rel="stylesheet" href="/assets/css/style.css"><style>.qa10{max-width:860px;margin:2.5rem auto;padding:1.4rem 1.2rem;border:1px solid rgba(127,127,127,.35);border-radius:16px;box-sizing:border-box}.qa10 *{box-sizing:border-box}.qa10 h2{margin-top:0}.qa10 h3{margin:1.1rem 0 .3rem}.qa10 p,.qa10 li{line-height:1.65}.qa10 .tbl{overflow-x:auto}.qa10 table{border-collapse:collapse;width:100%}.qa10 th,.qa10 td{border:1px solid rgba(127,127,127,.35);padding:.5rem;text-align:left}.qa10 .links{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}.qa10 .links a{border:1px solid currentColor;border-radius:999px;padding:.35rem .8rem;text-decoration:none}.qa10 .trust{font-weight:600;margin-top:1rem}</style><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "What is exempt from contrast requirements?", "description": "WCAG 1.4.3 exemptions explained: logotypes, inactive components and pure decoration — and the 3:1 rule for buttons, borders and focus.", "datePublished": "2026-12-12", "dateModified": "2026-12-12", "mainEntityOfPage": "https://contrast-kit.pages.dev/contrast-exemptions-logos-disabled-buttons/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://contrast-kit.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "What is exempt from contrast requirements?", "item": "https://contrast-kit.pages.dev/contrast-exemptions-logos-disabled-buttons/"}]}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What contrast ratio do I need for WCAG AA?", "acceptedAnswer": {"@type": "Answer", "text": "4.5:1 for normal text, 3:1 for large text (24px+, or 18.66px+ bold). AAA raises normal text to 7:1."}}, {"@type": "Question", "name": "Are logos exempt from contrast requirements?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — logotypes are exempt under WCAG 1.4.3. Surrounding text, including taglines, is not automatically exempt."}}, {"@type": "Question", "name": "Do disabled buttons need to pass contrast?", "acceptedAnswer": {"@type": "Answer", "text": "Inactive components are exempt under 1.4.3. The moment the button becomes enabled, it must pass."}}, {"@type": "Question", "name": "What contrast do buttons, borders and focus indicators need?", "acceptedAnswer": {"@type": "Answer", "text": "3:1 against adjacent colours under WCAG 1.4.11, where the boundary is needed to identify the component or its focus state."}}]}</script><link rel="icon" href="/favicon.ico" sizes="48x48">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="4cG-Xgdo_r61ClE7yeh8MrbAPYSqcxFUXi9z2Y-alfo">
+<meta name="theme-color" content="#2962FF">
+<title>What Is Exempt From WCAG Contrast? Logos, Disabled Buttons, Decoration</title>
+<meta name="description" content="WCAG 1.4.3 exemptions explained: logotypes, inactive components and pure decoration — and the 3:1 rule for buttons, borders and focus.">
+<link rel="canonical" href="https://contrast-kit.pages.dev/contrast-exemptions-logos-disabled-buttons/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Contrast Kit">
+<meta property="og:title" content="What Is Exempt From WCAG Contrast? Logos, Disabled Buttons, Decoration">
+<meta property="og:description" content="WCAG 1.4.3 exemptions explained: logotypes, inactive components and pure decoration — and the 3:1 rule for buttons, borders and focus.">
+<meta property="og:url" content="https://contrast-kit.pages.dev/contrast-exemptions-logos-disabled-buttons/">
+<meta property="og:image" content="https://contrast-kit.pages.dev/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="ContrastKit — free WCAG color contrast checker and fixer">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What Is Exempt From WCAG Contrast? Logos, Disabled Buttons, Decoration">
+<meta name="twitter:description" content="WCAG 1.4.3 exemptions explained: logotypes, inactive components and pure decoration — and the 3:1 rule for buttons, borders and focus.">
+<meta name="twitter:image" content="https://contrast-kit.pages.dev/og-image.png">
+<link rel="icon" href="/assets/img/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/img/favicon-48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon-16.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta property="og:site_name" content="Contrast Kit">
-<meta property="og:image" content="https://contrast-kit.pages.dev/og-image.png">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://contrast-kit.pages.dev/og-image.png">
-<meta name="theme-color" content="#212121">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Contrast Kit","url":"https://contrast-kit.pages.dev/","publisher":{"@type":"Organization","name":"Contrast Kit","logo":{"@type":"ImageObject","url":"https://contrast-kit.pages.dev/logo.png"}}}</script>
-<!-- brand-fix-13dec --></head><body><header class="site-head">
+<link rel="stylesheet" href="/assets/css/style.css?v=design16e">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"ContrastKit","url":"https://contrast-kit.pages.dev/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What contrast ratio do I need for WCAG AA?", "acceptedAnswer": {"@type": "Answer", "text": "4.5:1 for normal text, 3:1 for large text (24px+, or 18.66px+ bold). AAA raises normal text to 7:1."}}, {"@type": "Question", "name": "Are logos exempt from contrast requirements?", "acceptedAnswer": {"@type": "Answer", "text": "Yes \u2014 logotypes are exempt under WCAG 1.4.3. Surrounding text, including taglines, is not automatically exempt."}}, {"@type": "Question", "name": "Do disabled buttons need to pass contrast?", "acceptedAnswer": {"@type": "Answer", "text": "Inactive components are exempt under 1.4.3. The moment the button becomes enabled, it must pass."}}, {"@type": "Question", "name": "What contrast do buttons, borders and focus indicators need?", "acceptedAnswer": {"@type": "Answer", "text": "3:1 against adjacent colours under WCAG 1.4.11, where the boundary is needed to identify the component or its focus state."}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ContrastKit", "item": "https://contrast-kit.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "What Is Exempt From WCAG Contrast? Logos, Disabled Buttons, Decoration", "item": "https://contrast-kit.pages.dev/contrast-exemptions-logos-disabled-buttons/"}]}</script>
+</head>
+<body>
+<header class="site-head">
   <div class="head-in">
     <a class="brand" href="/"><span class="logo-mark"><img src="/assets/img/logo.svg" alt="" width="38" height="38"></span>Contrast<span>Kit</span></a>
     <nav><a href="/#pair-checker">Pair Checker</a><a href="/palette-contrast-matrix/">Palette Matrix</a><a href="/link-contrast-checker/">Link Checker</a><a href="/image-contrast-checker/">Image Checker</a><a href="/wcag-guide/">WCAG Guide</a><a href="/about/">About</a></nav>
   </div>
-</header><main><article class="qa10"><p><a href="/">Home</a> &rsaquo; What is exempt from contrast requirements?</p><h1>What is exempt from contrast requirements?</h1><p>WCAG 2.1 criterion 1.4.3 has three narrow exemptions. Everything else — including placeholder text people must read — needs 4.5:1 for normal text and 3:1 for large text at AA.</p><h2>The three exemptions (1.4.3, incidental text)</h2><ul><li><strong>Inactive user-interface components</strong> — a disabled button that cannot be operated.</li><li><strong>Pure decoration</strong> — visual decoration that conveys no information and is not visible to assistive technology as content.</li><li><strong>Logotypes</strong> — text that is part of a logo or brand name. Essential presentation of a logo is exempt; the tagline next to it usually is not.</li></ul><p>“Incidental” is the key word. If a user needs to read it to complete a task, it is not incidental, whatever it looks like.</p><h2>Buttons, borders and focus indicators: 3:1</h2><p>Criterion 1.4.11 (non-text contrast) requires 3:1 against adjacent colours for essential UI boundaries — input borders, button outlines that identify the control, icons that convey meaning, and focus indicators. Test your pairs in the checker on our homepage and fix failures with the built-in fixer; check links separately with the <a href="/link-contrast-checker/">link contrast checker</a>.</p><h2>What counts as large text?</h2><p>At least 24px regular, or about 18.66px (14pt) bold. Large text needs 3:1 at AA instead of 4.5:1. The full table is in our <a href="/wcag-guide/">WCAG guide</a>.</p><h2>Questions, answered</h2><h3>What contrast ratio do I need for WCAG AA?</h3><p>4.5:1 for normal text, 3:1 for large text (24px+, or 18.66px+ bold). AAA raises normal text to 7:1.</p><h3>Are logos exempt from contrast requirements?</h3><p>Yes — logotypes are exempt under WCAG 1.4.3. Surrounding text, including taglines, is not automatically exempt.</p><h3>Do disabled buttons need to pass contrast?</h3><p>Inactive components are exempt under 1.4.3. The moment the button becomes enabled, it must pass.</p><h3>What contrast do buttons, borders and focus indicators need?</h3><p>3:1 against adjacent colours under WCAG 1.4.11, where the boundary is needed to identify the component or its focus state.</p><p class="trust">✓ Free · ✓ No sign-up · ✓ Runs on your device — nothing uploaded</p><div class="links"><a href="/wcag-guide/">WCAG guide</a><a href="/link-contrast-checker/">Link contrast checker</a><a href="/palette-contrast-matrix/">Palette matrix</a><a href="/apca-contrast-checker/">APCA checker</a></div></article></main><footer class="site-foot">
+</header>
+<main>
+<div class="ad-slot leader-slot" data-slot="page-top" data-size="728x90"></div>
+
+<section class="hero">
+  <p class="kicker">WCAG exemptions · Facts checked 16 December 2026</p>
+  <h1>What is exempt from contrast requirements?</h1>
+  <p class="lede">WCAG 2.1 criterion 1.4.3 has three narrow exemptions. Everything else — including
+  placeholder text people must read — needs 4.5:1 for normal text and 3:1 for large text at AA.</p>
+</section>
+<section>
+  <h2>The three exemptions (1.4.3, incidental text)</h2>
+  <ul class="notes">
+    <li><strong>Inactive user-interface components</strong> — a disabled button that cannot be operated.</li>
+    <li><strong>Pure decoration</strong> — visual decoration that conveys no information and is not visible to assistive technology as content.</li>
+    <li><strong>Logotypes</strong> — text that is part of a logo or brand name. Essential presentation of a logo is exempt; the tagline next to it usually is not.</li>
+  </ul>
+  <p>“Incidental” is the key word. If a user needs to read it to complete a task, it is not
+  incidental, whatever it looks like.</p>
+  <h2>Buttons, borders and focus indicators: 3:1</h2>
+  <p>Criterion 1.4.11 (non-text contrast) requires 3:1 against adjacent colours for essential UI
+  boundaries — input borders, button outlines that identify the control, icons that convey meaning,
+  and focus indicators. Test yours in the <a href="/non-text-contrast-checker/">non-text contrast
+  checker</a>, text pairs in the <a href="/#pair-checker">pair checker</a>, and links separately
+  with the <a href="/link-contrast-checker/">link contrast checker</a>.</p>
+  <h2>What counts as large text?</h2>
+  <p>At least 24px regular, or about 18.66px (14pt) bold. Large text needs 3:1 at AA instead of
+  4.5:1. The full table is in our <a href="/wcag-guide/">WCAG guide</a>.</p>
+  <p class="small">Honest limitation: automated contrast checks cover colour only — accessibility is more than contrast. This page explains a technical standard and is not legal advice.</p>
+</section>
+<section class="qa10" aria-label="Answer in 10 seconds">
+  <h2>Answer in 10 seconds</h2>
+  <h3>Are logos exempt?</h3><p>Yes, logotypes are. Taglines next to them usually are not.</p>
+  <h3>Are disabled buttons exempt?</h3><p>Yes, while inactive. Enabled, they must pass like everything else.</p>
+  <p class="trust">✓ Free · ✓ No sign-up · ✓ Runs on your device — nothing uploaded</p>
+  <div class="links"><a href="/non-text-contrast-checker/">Non-text contrast checker</a><a href="/wcag-guide/">WCAG guide</a><a href="/link-contrast-checker/">Link contrast checker</a><a href="/palette-contrast-matrix/">Palette matrix</a><a href="/apca-contrast-checker/">APCA checker</a></div>
+</section>
+<section><h2>Questions, answered</h2><h3>What contrast ratio do I need for WCAG AA?</h3><p>4.5:1 for normal text, 3:1 for large text (24px+, or 18.66px+ bold). AAA raises normal text to 7:1.</p><h3>Are logos exempt from contrast requirements?</h3><p>Yes — logotypes are exempt under WCAG 1.4.3. Surrounding text, including taglines, is not automatically exempt.</p><h3>Do disabled buttons need to pass contrast?</h3><p>Inactive components are exempt under 1.4.3. The moment the button becomes enabled, it must pass.</p><h3>What contrast do buttons, borders and focus indicators need?</h3><p>3:1 against adjacent colours under WCAG 1.4.11, where the boundary is needed to identify the component or its focus state.</p></section><div class="ad-slot" data-slot="page-bottom" data-size="native"></div>
+</main>
+<section class="sisters">
+  <h2>Related sites</h2>
+  <div class="sister-grid"><a class="sister-card" style="--sc:#5D4037" href="https://datafileworkbench.pages.dev"><span class="sister-mark">D</span><span class="sister-body"><strong>Data File Workbench</strong><span>Convert & clean data files in your browser</span></span><span class="sister-go">Open →</span></a><a class="sister-card" style="--sc:#6A1B9A" href="https://imagetoolshub-38j.pages.dev"><span class="sister-mark">I</span><span class="sister-body"><strong>Image Tools Hub</strong><span>Image tools in your browser</span></span><span class="sister-go">Open →</span></a><a class="sister-card" style="--sc:#B3261E" href="https://pdftoolshub.pages.dev"><span class="sister-mark">P</span><span class="sister-body"><strong>PDF Tools Hub</strong><span>PDF tools in your browser</span></span><span class="sister-go">Open →</span></a></div>
+</section>
+
+<footer class="site-foot">
   <div class="site-foot-in">
-  <p><strong>ContrastKit</strong> — every colour pair in your palette, checked against WCAG in your browser. Facts checked 11 December 2026.</p>
+  <p><strong>ContrastKit</strong> — every colour pair in your palette, checked against WCAG in your browser. Facts checked 16 December 2026.</p>
   <p class="foot-note">ContrastKit checks colour contrast only, using the WCAG 2.x formula. Automated contrast checks cover colour only — accessibility is more than contrast: keyboard access, focus order, labels, alt text and more all matter, and no automated checker can certify that a site is accessible or legally compliant.</p>
-  <p class="small"><a href="/">Color Contrast Checker</a> · <a href="/palette-contrast-matrix/">Palette Matrix</a> · <a href="/link-contrast-checker/">Link Contrast Checker</a> · <a href="/image-contrast-checker/">Image Contrast Checker</a> · <a href="/gradient-contrast-checker/">Gradient Contrast Checker</a> · <a href="/apca-contrast-checker/">APCA Checker</a> · <a href="/wcag-guide/">WCAG Guide</a></p>
+  <p class="small"><a href="/">Color Contrast Checker</a> · <a href="/palette-contrast-matrix/">Palette Matrix</a> · <a href="/link-contrast-checker/">Link Contrast Checker</a> · <a href="/image-contrast-checker/">Image Contrast Checker</a> · <a href="/gradient-contrast-checker/">Gradient Contrast Checker</a> · <a href="/apca-contrast-checker/">APCA Checker</a> · <a href="/non-text-contrast-checker/">Non-Text Contrast Checker</a> · <a href="/wcag-guide/">WCAG Guide</a> · <a href="/contrast-exemptions-logos-disabled-buttons/">Contrast Exemptions</a></p>
   <p class="small"><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/#all-our-websites">All our websites</a></p>
   </div>
-</footer></body></html>
+</footer>
+<script src="/assets/js/ads.js?v=ads16d" defer></script>
+<script src="/assets/js/contrast.js" defer></script>
+<script src="/assets/js/app.js" defer></script>
+<script src="/assets/js/tools.js" defer></script>
+</body>
+</html>

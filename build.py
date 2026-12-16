@@ -7,8 +7,8 @@ import json, os, re
 
 BASE = "https://contrast-kit.pages.dev"
 ROOT = os.path.dirname(os.path.abspath(__file__))
-CHECKED = "11 December 2026"
-LASTMOD = "2026-12-11"
+CHECKED = "16 December 2026"
+LASTMOD = "2026-12-16"
 INDEXNOW_KEY = "288beefc61ff507a5fb6c6aab225c274"
 
 NAV = [("Pair Checker", "/#pair-checker"), ("Palette Matrix", "/palette-contrast-matrix/"),
@@ -38,11 +38,11 @@ def head(title, desc, path, ld_extra="", noindex=False):
 <meta name="description" content="{desc}">
 {robots}{canon}
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="ContrastKit">
+<meta property="og:site_name" content="Contrast Kit">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{BASE}/assets/og.png">
+<meta property="og:image" content="{BASE}/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/png">
@@ -50,13 +50,17 @@ def head(title, desc, path, ld_extra="", noindex=False):
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{title}">
 <meta name="twitter:description" content="{desc}">
+<meta name="twitter:image" content="{BASE}/og-image.png">
 <link rel="icon" href="/assets/img/favicon.ico" sizes="any">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" type="image/png" sizes="48x48" href="/assets/img/favicon-48.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon-16.png">
-<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/css/style.css?v=design16d">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="stylesheet" href="/assets/css/style.css?v=design16e">
 <script type="application/ld+json">{ld}</script>
 {ld_extra}
 </head>
@@ -178,7 +182,7 @@ def foot():
   <div class="site-foot-in">
   <p><strong>ContrastKit</strong> — every colour pair in your palette, checked against WCAG in your browser. Facts checked {CHECKED}.</p>
   <p class="foot-note">{DISCLAIMER}</p>
-  <p class="small"><a href="/">Color Contrast Checker</a> · <a href="/palette-contrast-matrix/">Palette Matrix</a> · <a href="/link-contrast-checker/">Link Contrast Checker</a> · <a href="/image-contrast-checker/">Image Contrast Checker</a> · <a href="/gradient-contrast-checker/">Gradient Contrast Checker</a> · <a href="/apca-contrast-checker/">APCA Checker</a> · <a href="/wcag-guide/">WCAG Guide</a></p>
+  <p class="small"><a href="/">Color Contrast Checker</a> · <a href="/palette-contrast-matrix/">Palette Matrix</a> · <a href="/link-contrast-checker/">Link Contrast Checker</a> · <a href="/image-contrast-checker/">Image Contrast Checker</a> · <a href="/gradient-contrast-checker/">Gradient Contrast Checker</a> · <a href="/apca-contrast-checker/">APCA Checker</a> · <a href="/non-text-contrast-checker/">Non-Text Contrast Checker</a> · <a href="/wcag-guide/">WCAG Guide</a> · <a href="/contrast-exemptions-logos-disabled-buttons/">Contrast Exemptions</a></p>
   <p class="small"><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/#all-our-websites">All our websites</a></p>
   </div>
 </footer>
@@ -347,11 +351,13 @@ def tool_cards():
         ("Image contrast checker", "/image-contrast-checker/", "Upload a screenshot or mockup and click the text and its background to sample the real colours."),
         ("Gradient contrast checker", "/gradient-contrast-checker/", "Text over a gradient fails at its weakest point — find that worst-case ratio and fix the text colour."),
         ("APCA contrast checker", "/apca-contrast-checker/", "The WCAG 3 candidate Lc score beside the WCAG 2 ratio, including pairs where the two disagree."),
+        ("Non-text contrast checker", "/non-text-contrast-checker/", "Buttons, input borders, focus rings, icons and chart lines: the WCAG 1.4.11 3:1 rule, checked with a live mock component and a nearest-shade fix."),
+        ("What is exempt from contrast?", "/contrast-exemptions-logos-disabled-buttons/", "Logos, disabled buttons and pure decoration — the three narrow WCAG exemptions, and what is not exempt."),
     ]
     inner = "".join(
         f'<a class="step tool-card" href="{u}"><strong>{t}</strong>{d}</a>' for t, u, d in cards)
-    return f'<section><div class="ad-slot" data-slot="in-content"></div>
-<h2>Every contrast job, one free toolkit</h2><div class="steps">{inner}</div></section>'
+    return ('<section><div class="ad-slot" data-slot="in-content"></div>'
+            f'<h2>Every contrast job, one free toolkit</h2><div class="steps">{inner}</div></section>')
 
 
 FAQS = [
@@ -377,6 +383,14 @@ FAQS = [
      "No. Contrast is one criterion among many — keyboard access, visible focus, form labels, alt "
      "text, heading structure, motion and more all matter. Automated contrast checks cover colour "
      "only — accessibility is more than contrast. Use this tool for the colour part, and test the rest too."),
+    ("What contrast do buttons, borders and focus indicators need?",
+     "3:1 against the colours next to them, under WCAG 1.4.11 (non-text contrast) — input borders, "
+     "checkbox outlines, icon-only buttons, focus rings and chart lines. A button whose text label "
+     "already identifies it does not need a contrasting border, but its label still needs 4.5:1 "
+     "against the fill. Test yours in the non-text contrast checker."),
+    ("Are logos and disabled buttons exempt from contrast rules?",
+     "Yes — logotypes, purely decorative content and inactive (disabled) components are the three "
+     "narrow exemptions in WCAG 1.4.3. Taglines, placeholder text and enabled controls are not exempt."),
     ("Is ContrastKit free? Where do my colours go?",
      "Completely free, no account, no sign-up. Every calculation runs in your browser and your "
      "colours never leave your device — there is no server receiving them. Saved palettes are "
@@ -440,6 +454,21 @@ PAGES["index.html"] = page(
 <section>
   <h2>Questions, answered honestly</h2>
   {faq_html(FAQS)}
+</section>
+<section class="qa10" aria-label="Answer in 10 seconds">
+  <h2>Answer in 10 seconds</h2>
+  <h3>What contrast ratio do I need for WCAG AA?</h3>
+  <p>4.5:1 for normal text, 3:1 for large text (24px+, or 18.66px+ bold). AAA raises normal text to 7:1.</p>
+  <h3>What contrast do buttons, borders and focus indicators need?</h3>
+  <p>3:1 against adjacent colours under WCAG 1.4.11, where the boundary is needed to identify the
+  component or its state. A pale #D1D5DB input border on white is only 1.47:1 — it fails.
+  <a href="/non-text-contrast-checker/">Check yours</a>.</p>
+  <h3>Are logos exempt from contrast requirements?</h3>
+  <p>Yes — logotypes are exempt under WCAG 1.4.3. Surrounding text, including taglines, is not automatically exempt.</p>
+  <h3>Do disabled buttons need to pass contrast?</h3>
+  <p>Inactive components are exempt under 1.4.3. The moment the button becomes enabled, it must pass.</p>
+  <p class="trust">✓ Free · ✓ No sign-up · ✓ Runs on your device — nothing uploaded</p>
+  <div class="links"><a href="/non-text-contrast-checker/">Non-text contrast checker</a><a href="/contrast-exemptions-logos-disabled-buttons/">Contrast exemptions explained</a><a href="/wcag-guide/">WCAG guide</a><a href="/link-contrast-checker/">Link contrast checker</a><a href="/palette-contrast-matrix/">Palette matrix</a><a href="/apca-contrast-checker/">APCA checker</a></div>
 </section>""", faq_ld(FAQS) + app_ld("ContrastKit", "/"))
 
 # ------------------------------------------------------------ guide
@@ -505,7 +534,10 @@ PAGES["wcag-guide/index.html"] = page(
   <a href="/image-contrast-checker/">image contrast checker</a>, a whole brand palette can be
   audited at once in the <a href="/palette-contrast-matrix/">palette contrast matrix</a>, and the
   <a href="/apca-contrast-checker/">APCA checker</a> shows how the WCAG 3 candidate method judges
-  the same pair.</p>
+  the same pair. Buttons, input borders, focus rings and icons follow the separate 3:1 non-text
+  rule (1.4.11) — test them in the <a href="/non-text-contrast-checker/">non-text contrast
+  checker</a> — and logos, disabled controls and pure decoration are covered in
+  <a href="/contrast-exemptions-logos-disabled-buttons/">what is exempt from contrast</a>.</p>
 </section>
 <section><h2>Common questions</h2>{faq_html(_guide_faqs)}</section>""",
     faq_ld(_guide_faqs))
@@ -810,6 +842,164 @@ PAGES["palette-contrast-matrix/index.html"] = page(
 <section><h2>Common questions</h2>{faq_html(_palette_faqs)}</section>""",
     faq_ld(_palette_faqs) + app_ld("ContrastKit Palette Contrast Matrix", "/palette-contrast-matrix/"))
 
+
+
+# ------------------------------------------------------------ non-text contrast (16 Dec 2026, mined Q7)
+_nontext_faqs = [
+    ("What contrast ratio do input borders need?",
+     "3:1 against the adjacent background under WCAG 1.4.11, when the border is what shows the field "
+     "exists. The popular pale border #D1D5DB on white measures only 1.47:1 and fails; #949494 on "
+     "white is 3.03:1 and passes. W3C's own failing example is a #AAAAAA border at 2.32:1."),
+    ("Does a filled button need 3:1 against the page background?",
+     "Not if its text label already identifies it as a button. WCAG 1.4.11 covers the visual "
+     "information needed to identify a component, so a labelled button needs no contrasting "
+     "boundary — but the label still needs 4.5:1 against the fill as normal text (1.4.3), and its "
+     "focus indicator still needs 3:1 against the colours next to it."),
+    ("What contrast does a focus indicator need?",
+     "A custom focus ring, outline or border change needs 3:1 against the adjacent colours under "
+     "1.4.11 — the page colour if the ring sits outside the control, the control fill if it sits "
+     "inside. A bright yellow ring like #FACC15 on white is only 1.53:1 and effectively invisible "
+     "to many low-vision users. WCAG 2.2 also adds focus appearance at AAA (2.4.13): at least a "
+     "2 CSS pixel perimeter with 3:1 between focused and unfocused states."),
+    ("Are disabled buttons and decorative icons exempt?",
+     "Yes. Inactive components are exempt from both 1.4.3 and 1.4.11, unmodified browser-default "
+     "controls are exempt, and graphics that carry no information (pure decoration, logos, photos) "
+     "do not need 3:1. The moment a control is enabled, or an icon is the only sign of an action, "
+     "the rule applies."),
+    ("Is 2.99:1 close enough for the 3:1 rule?",
+     "No. W3C states the thresholds are exact and must not be rounded: 2.99:1 fails 3:1, just as "
+     "4.499:1 fails 4.5:1. Aim a little past the line so anti-aliasing and colour-profile shifts "
+     "do not drop you under it."),
+]
+PAGES["non-text-contrast-checker/index.html"] = page(
+    "Non-Text Contrast Checker — Buttons, Borders & Focus | ContrastKit",
+    "Free non-text contrast checker for WCAG 1.4.11: test input borders, button outlines, focus rings, icons and chart lines against the 3:1 rule, with a fix.",
+    "/non-text-contrast-checker/", f"""
+<section class="hero">
+  <p class="kicker">Free · No sign-up · Colours never leave your device</p>
+  <h1>Non-text contrast checker — <span>buttons, borders &amp; focus rings at 3:1</span></h1>
+  <p class="lede">Text is only half the rule. WCAG 1.4.11 requires <strong>3:1 against adjacent
+  colours</strong> for whatever a user needs to see to identify a control or its state: input
+  borders, checkbox outlines, icon-only buttons, focus indicators and chart lines. Pick the
+  component, enter its colour and the colour next to it, and see the verdict on a live mock —
+  plus the nearest shade that passes.</p>
+</section>
+<section data-tool="nontext">
+  <h2>Check your component</h2>
+  <label class="fld fld-inline">Component
+    <select data-nt-kind>
+      <option value="input" selected>Text input border</option>
+      <option value="focus">Focus ring / outline</option>
+      <option value="checkbox">Checkbox or radio outline &amp; tick</option>
+      <option value="icon">Icon-only button (search, close, menu)</option>
+      <option value="button">Button fill or outline (only cue it is a button)</option>
+      <option value="chart">Chart line or meaningful graphic</option>
+    </select>
+  </label>
+  <div class="pair-grid">
+    {simple_panel("comp", "Component colour", "#D1D5DB")}
+    {simple_panel("adj", "Adjacent colour (next to it)", "#FFFFFF")}
+  </div>
+  <div class="preview" data-nt-preview aria-hidden="true"></div>
+  <div data-results aria-live="polite"></div>
+  <div data-nt-fix></div>
+  <p class="copy-row"><button type="button" class="btn" data-copy-tool>Copy result &amp; CSS</button>
+  <button type="button" class="btn ghost" data-nt-clear>Clear saved check</button></p>
+  <p class="small" data-nt-note role="status"></p>
+</section>
+<div class="ad-slot" data-slot="in-content" data-size="300x250"></div>
+<section class="qa10" aria-label="Answer in 10 seconds">
+  <h2>Answer in 10 seconds</h2>
+  <h3>What contrast do buttons, borders and focus indicators need?</h3>
+  <p>3:1 against adjacent colours (WCAG 1.4.11) for the parts needed to identify the component or
+  its state. Button <em>labels</em> are text: 4.5:1 against the fill. A labelled button needs no
+  contrasting border; a disabled one is exempt.</p>
+  <p class="trust">✓ Free · ✓ No sign-up · ✓ Runs on your device — nothing uploaded</p>
+</section>
+<section>
+  <h2>What needs 3:1 — and what does not</h2>
+  <table class="data"><thead><tr><th>Part of the page</th><th>What must reach 3:1</th><th>Against</th></tr></thead>
+  <tbody>
+    <tr><td>Text input with a visible border</td><td>The border</td><td>Colour outside the field</td></tr>
+    <tr><td>Input shown only by its fill</td><td>The fill</td><td>Colour around the field</td></tr>
+    <tr><td>Button with a text label</td><td>Nothing around it — the label is text (4.5:1 vs fill)</td><td>— (focus ring still needs 3:1)</td></tr>
+    <tr><td>Icon-only button</td><td>The icon</td><td>Its background</td></tr>
+    <tr><td>Checkbox / radio / toggle</td><td>Outline, and the tick, dot or thumb showing state</td><td>Page outside; box inside</td></tr>
+    <tr><td>Focus indicator</td><td>The ring, outline or border change</td><td>Colour next to it (page or fill)</td></tr>
+    <tr><td>Chart lines &amp; meaningful graphics</td><td>The parts needed to understand the content</td><td>Adjacent colours</td></tr>
+    <tr><td>Disabled controls, decoration, logos</td><td>Exempt</td><td>—</td></tr>
+  </tbody></table>
+  <p>Worked examples, measured with the same formula this page uses: a #D1D5DB input border on
+  white is <strong>1.47:1</strong> (fail — the most common design-system border), W3C's #AAAAAA
+  example is <strong>2.32:1</strong> (fail), a #9D9D9D checkbox outline is <strong>2.71:1</strong>
+  (fail), and #949494 on white is <strong>3.03:1</strong> (pass). Thresholds are exact — 2.99:1
+  does not round up.</p>
+  <h2>How to fix a failing component</h2>
+  <ol class="notes">
+    <li><strong>Darken (or lighten) only the boundary.</strong> The fix above moves lightness the smallest amount that reaches 3:1, keeping your hue — a border rarely needs a redesign.</li>
+    <li><strong>Do not rely on a label to excuse a faint border.</strong> A label says what a field is for, not where it is; if the border is the only sign of the field, it needs 3:1.</li>
+    <li><strong>Check every state.</strong> Hover, checked, selected and focused are separate colour pairs; the focus ring is the one most often forgotten.</li>
+    <li><strong>Re-check in dark mode.</strong> A border that passes on white can vanish on a dark surface — swap the adjacent colour and run it again.</li>
+  </ol>
+  <p>Checking text instead? Use the <a href="/#pair-checker">pair checker</a> (4.5:1) or the
+  <a href="/link-contrast-checker/">link contrast checker</a>. What is exempt is explained in
+  <a href="/contrast-exemptions-logos-disabled-buttons/">contrast exemptions</a>, and the full
+  thresholds table is in the <a href="/wcag-guide/">WCAG contrast guide</a>.</p>
+  <p class="small">Honest limitation: automated contrast checks cover colour only — accessibility is more than contrast. This page explains a technical standard and is not legal advice.</p>
+</section>
+<section><h2>Common questions</h2>{faq_html(_nontext_faqs)}</section>""",
+    faq_ld(_nontext_faqs) + app_ld("ContrastKit Non-Text Contrast Checker", "/non-text-contrast-checker/"))
+
+# ------------------------------------------------------------ exemptions (12 Dec page, integrated into generator 16 Dec)
+_exempt_faqs = [
+    ("What contrast ratio do I need for WCAG AA?",
+     "4.5:1 for normal text, 3:1 for large text (24px+, or 18.66px+ bold). AAA raises normal text to 7:1."),
+    ("Are logos exempt from contrast requirements?",
+     "Yes — logotypes are exempt under WCAG 1.4.3. Surrounding text, including taglines, is not automatically exempt."),
+    ("Do disabled buttons need to pass contrast?",
+     "Inactive components are exempt under 1.4.3. The moment the button becomes enabled, it must pass."),
+    ("What contrast do buttons, borders and focus indicators need?",
+     "3:1 against adjacent colours under WCAG 1.4.11, where the boundary is needed to identify the component or its focus state."),
+]
+PAGES["contrast-exemptions-logos-disabled-buttons/index.html"] = page(
+    "What Is Exempt From WCAG Contrast? Logos, Disabled Buttons, Decoration",
+    "WCAG 1.4.3 exemptions explained: logotypes, inactive components and pure decoration — and the 3:1 rule for buttons, borders and focus.",
+    "/contrast-exemptions-logos-disabled-buttons/", f"""
+<section class="hero">
+  <p class="kicker">WCAG exemptions · Facts checked {CHECKED}</p>
+  <h1>What is exempt from contrast requirements?</h1>
+  <p class="lede">WCAG 2.1 criterion 1.4.3 has three narrow exemptions. Everything else — including
+  placeholder text people must read — needs 4.5:1 for normal text and 3:1 for large text at AA.</p>
+</section>
+<section>
+  <h2>The three exemptions (1.4.3, incidental text)</h2>
+  <ul class="notes">
+    <li><strong>Inactive user-interface components</strong> — a disabled button that cannot be operated.</li>
+    <li><strong>Pure decoration</strong> — visual decoration that conveys no information and is not visible to assistive technology as content.</li>
+    <li><strong>Logotypes</strong> — text that is part of a logo or brand name. Essential presentation of a logo is exempt; the tagline next to it usually is not.</li>
+  </ul>
+  <p>“Incidental” is the key word. If a user needs to read it to complete a task, it is not
+  incidental, whatever it looks like.</p>
+  <h2>Buttons, borders and focus indicators: 3:1</h2>
+  <p>Criterion 1.4.11 (non-text contrast) requires 3:1 against adjacent colours for essential UI
+  boundaries — input borders, button outlines that identify the control, icons that convey meaning,
+  and focus indicators. Test yours in the <a href="/non-text-contrast-checker/">non-text contrast
+  checker</a>, text pairs in the <a href="/#pair-checker">pair checker</a>, and links separately
+  with the <a href="/link-contrast-checker/">link contrast checker</a>.</p>
+  <h2>What counts as large text?</h2>
+  <p>At least 24px regular, or about 18.66px (14pt) bold. Large text needs 3:1 at AA instead of
+  4.5:1. The full table is in our <a href="/wcag-guide/">WCAG guide</a>.</p>
+  <p class="small">Honest limitation: automated contrast checks cover colour only — accessibility is more than contrast. This page explains a technical standard and is not legal advice.</p>
+</section>
+<section class="qa10" aria-label="Answer in 10 seconds">
+  <h2>Answer in 10 seconds</h2>
+  <h3>Are logos exempt?</h3><p>Yes, logotypes are. Taglines next to them usually are not.</p>
+  <h3>Are disabled buttons exempt?</h3><p>Yes, while inactive. Enabled, they must pass like everything else.</p>
+  <p class="trust">✓ Free · ✓ No sign-up · ✓ Runs on your device — nothing uploaded</p>
+  <div class="links"><a href="/non-text-contrast-checker/">Non-text contrast checker</a><a href="/wcag-guide/">WCAG guide</a><a href="/link-contrast-checker/">Link contrast checker</a><a href="/palette-contrast-matrix/">Palette matrix</a><a href="/apca-contrast-checker/">APCA checker</a></div>
+</section>
+<section><h2>Questions, answered</h2>{faq_html(_exempt_faqs)}</section>""",
+    faq_ld(_exempt_faqs))
 
 # ------------------------------------------------------------ about / privacy / 404
 PAGES["about/index.html"] = page(
