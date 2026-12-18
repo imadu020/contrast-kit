@@ -60,7 +60,7 @@ def head(title, desc, path, ld_extra="", noindex=False):
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
-<link rel="stylesheet" href="/assets/css/style.css?v=design16e">
+<link rel="stylesheet" href="/assets/css/style.css?v=rounded18">
 <script type="application/ld+json">{ld}</script>
 {ld_extra}
 </head>
