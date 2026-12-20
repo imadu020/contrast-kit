@@ -19,3 +19,12 @@ no page output changed (slots were already in the built HTML — only
 
 Tests: engine 31/31 · site 12/12 (ads check updated from empty-placeholder
 assertions to wired-key assertions).
+
+## Update 20 Dec 2026 (ChatGPT ads standard)
+
+Smartlink REMOVED entirely: config + `noteGenuineDownload` hook + its
+calls in app.js/tools.js deleted; downloads open nothing extra. Exactly
+one Native slot per page near tool/result (homepage static, loader-inserted
+after the tool elsewhere, duplicates dropped), label only on fill,
+unfilled slots collapse. Homepage duplicate `page-top` removed (one left).
+Native/banner keys unchanged. Do not re-add a Smartlink.

@@ -173,9 +173,9 @@ def directory():
 
 
 def foot():
-    # Smartlink (placement 32792865, wired 11 Dec 2026) lives ONLY on the
-    # genuine-download hook in assets/js/ads.js — deliberately no footer link.
-    return f"""<div class="ad-slot" data-slot="page-bottom" data-size="native"></div>
+    # No Smartlink anywhere (removed 20 Dec 2026, ChatGPT ads standard):
+    # downloads open nothing extra. One Native slot/page near tool/result.
+    return f"""<div class="ad-slot" data-slot="page-bottom" data-size="300x250"></div>
 </main>
 {sisters()}
 <footer class="site-foot">
@@ -186,10 +186,10 @@ def foot():
   <p class="small"><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/#all-our-websites">All our websites</a></p>
   </div>
 </footer>
-<script src="/assets/js/ads.js?v=ads16d" defer></script>
+<script src="/assets/js/ads.js?v=ads20d" defer></script>
 <script src="/assets/js/contrast.js" defer></script>
-<script src="/assets/js/app.js" defer></script>
-<script src="/assets/js/tools.js" defer></script>
+<script src="/assets/js/app.js?v=20d" defer></script>
+<script src="/assets/js/tools.js?v=20d" defer></script>
 </body>
 </html>
 """
@@ -356,7 +356,7 @@ def tool_cards():
     ]
     inner = "".join(
         f'<a class="step tool-card" href="{u}"><strong>{t}</strong>{d}</a>' for t, u, d in cards)
-    return ('<section><div class="ad-slot" data-slot="in-content"></div>'
+    return ('<section><div class="ad-slot" data-slot="in-content" data-size="300x250"></div>'
             f'<h2>Every contrast job, one free toolkit</h2><div class="steps">{inner}</div></section>')
 
 
@@ -412,8 +412,7 @@ PAGES["index.html"] = page(
   <h2>Pair checker</h2>
   {PAIR_TOOL}
 </section>
-<div class="ad-slot" data-slot="native"></div>
-<div class="ad-slot leader-slot" data-slot="page-top"></div>
+<div class="ad-slot" data-slot="native" data-size="native"></div>
 <section id="palette-matrix">
   <h2>Palette matrix — every pair at once</h2>
   <p>Most checkers test one pair at a time. Paste up to 8 colours and see all of them against all

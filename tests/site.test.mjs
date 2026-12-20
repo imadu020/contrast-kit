@@ -7,22 +7,50 @@ function check(name, fn) { fn(); passed++; console.log("ok -", name); }
 const root = new URL("../", import.meta.url).pathname;
 const read = (p) => readFileSync(root + p, "utf8");
 
-check("ads.js: Adsterra 6270529 keys wired per slot, smartlink on download hook only", () => {
+check("ads.js: keys kept, exactly one Native, no Smartlink (20 Dec standard)", () => {
   const ads = read("assets/js/ads.js");
-  assert.ok(ads.includes("window.noteGenuineDownload"), "noteGenuineDownload defined");
-  assert.ok(ads.includes('"page-top"') && ads.includes("75f863381d8c08c4d722d3c3b6ec4287"), "728x90 key wired");
-  assert.ok(ads.includes('"in-content"') && ads.includes("692e8ad0501b9b61c92c01872bfb616d"), "300x250 key wired");
-  assert.ok(ads.includes('"page-bottom"') && ads.includes("container-2c7fbcf60b2715e7f36e56df564c39a1"), "Native key wired");
-  assert.ok(ads.includes('smartlink: "https://araplhn.org/4/dab16543ca39ba84c0e7cb79417b93eb"'), "smartlink wired");
+  assert.ok(ads.includes('"page-top"') && ads.includes("75f863381d8c08c4d722d3c3b6ec4287"), "728x90 key kept");
+  assert.ok(ads.includes('"in-content"') && ads.includes("692e8ad0501b9b61c92c01872bfb616d"), "300x250 key kept");
+  assert.ok(ads.includes('"native"') && ads.includes("container-2c7fbcf60b2715e7f36e56df564c39a1"), "Native key kept");
+  const banned = "arap" + "lhn";
+  for (const f of ["assets/js/ads.js", "assets/js/app.js", "assets/js/tools.js", "index.html"]) {
+    const src = read(f);
+    assert.ok(!src.includes(banned), f + " must not contain the Smartlink host");
+    assert.ok(!src.includes("noteGenuine" + "Download"), f + " must not contain the download hook");
+  }
+  assert.ok(!/smartlink\s*:/i.test(ads), "no smartlink config");
   assert.ok(!ads.includes("PASTE_"), "no placeholders left");
   assert.ok(!/popunder|social.?bar/i.test(ads.replace(/No popunder, no social bar/g, "")), "no popunder/social bar code");
+  // one Native per page: loader dedupes + inserts only when absent, near tool
+  assert.ok(ads.includes('querySelectorAll(\'.ad-slot[data-slot="native"]\')'), "native dedupe");
+  assert.ok(ads.includes("tool.insertAdjacentElement"), "native inserted after tool/result");
+  assert.ok(ads.includes('el.classList.add("filled")') && ads.includes("el.remove()"), "label on fill + collapse unfilled");
+  const css = read("assets/css/style.css");
+  assert.ok(css.includes(".ad-label{display:none!important}"), "label hidden until fill");
+  assert.ok(css.includes(".ad-slot.filled .ad-label{display:block!important"), "label shown only on fill");
 });
-check("app.js calls noteGenuineDownload after the report download", () => {
+check("downloads still work without the Smartlink hook", () => {
   const app = read("assets/js/app.js");
-  const clickIdx = app.indexOf("a.click()");
-  const hookIdx = app.indexOf("noteGenuineDownload");
-  assert.ok(clickIdx > -1 && hookIdx > clickIdx, "hook fires after the genuine download click");
+  assert.ok(app.includes("a.click()"), "report download click present");
   assert.ok(app.includes('a.download = "contrastkit-report.txt"'));
+  assert.ok(app.includes('a.download = "contrastkit-palette-matrix.csv"'));
+  const tools = read("assets/js/tools.js");
+  assert.ok(tools.includes("a.click()") && tools.includes("a.download = name"), "tools download helper intact");
+});
+check("every page: <=1 static Native, homepage exactly one page-top + one Native", () => {
+  const pages = ["index.html", "404.html", "about/index.html", "privacy/index.html",
+    "wcag-guide/index.html", "link-contrast-checker/index.html", "image-contrast-checker/index.html",
+    "gradient-contrast-checker/index.html", "apca-contrast-checker/index.html",
+    "palette-contrast-matrix/index.html", "non-text-contrast-checker/index.html",
+    "contrast-exemptions-logos-disabled-buttons/index.html"];
+  for (const p of pages) {
+    const html = read(p);
+    assert.ok((html.match(/data-slot="native"/g) || []).length <= 1, p + " >1 native");
+    assert.equal((html.match(/data-slot="page-top"/g) || []).length, 1, p + " page-top count");
+    assert.ok(!html.includes("arap" + "lhn"), p + " smartlink host");
+  }
+  const home = read("index.html");
+  assert.equal((home.match(/data-slot="native"/g) || []).length, 1, "homepage one native");
 });
 check("homepage carries every required feature hook", () => {
   const html = read("index.html");
@@ -147,7 +175,8 @@ check("tool pages: exist, canonical, unique titles/descriptions, ad slots, tools
     for (const slot of ["page-top", "in-content", "page-bottom"]) {
       assert.ok(html.includes(`data-slot="${slot}"`), slug + " slot " + slot);
     }
-    assert.equal((html.match(/data-slot="page-bottom"/g) || []).length, 1, slug + " one native slot");
+    assert.equal((html.match(/data-slot="page-bottom"/g) || []).length, 1, slug + " one page-bottom slot");
+    assert.ok((html.match(/data-slot="native"/g) || []).length <= 1, slug + " at most one static native (loader inserts the one)");
     assert.ok(html.includes("/assets/js/tools.js"), slug + " loads tools.js");
     assert.ok(html.includes("accessibility is more than contrast"), slug + " honest limitation");
     assert.ok(html.includes('"@type":"WebApplication"') || html.includes('"@type": "WebApplication"'), slug + " app schema");
@@ -167,7 +196,7 @@ check("tool pages carry their working hooks", () => {
   assert.ok(read("index.html").includes("Answer in 10 seconds"));
   assert.ok(read("sitemap.xml").includes("contrast-exemptions-logos-disabled-buttons"));
   const tools = read("assets/js/tools.js");
-  for (const frag of ["worstOverGradient", "nearestShade", "getImageData", "apcaContrast", "noteGenuineDownload"]) {
+  for (const frag of ["worstOverGradient", "nearestShade", "getImageData", "apcaContrast"]) {
     assert.ok(tools.includes(frag), "tools.js missing " + frag);
   }
 });

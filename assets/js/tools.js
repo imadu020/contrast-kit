@@ -59,7 +59,6 @@
     a.click();
     a.remove();
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
-    if (window.noteGenuineDownload) window.noteGenuineDownload();
   }
   /* Nearest lightness shade of hex satisfying test(candidateHex) — same
      0.1-point both-directions search as the engine fixer, generalised. */

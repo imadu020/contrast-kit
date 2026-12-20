@@ -28,16 +28,11 @@ Pages deployed, live-verified, IndexNow accepted.
    - 728×90 banner invoke key → `page-top` slot
    - 300×250 banner invoke key → `in-content` slot
    - Native banner invoke key + container id → `page-bottom` slot
-   - Smartlink (direct link) URL → paste into the ONE constant
-     `ADS_CONFIG.smartlink` in `assets/js/ads.js`, and add the labelled
-     footer "Sponsored" link in build.py `foot()` with the same URL.
+   - Smartlink: REMOVED 20 Dec 2026 (ChatGPT ads standard) — do not re-add.
    Paste the invoke snippets into the matching commented placeholders in
    `assets/js/ads.js` `ADS_CONFIG.slots`, rebuild, push. NEVER invent keys.
-   The download pattern needs NO further code: the palette report .txt
-   export already calls `window.noteGenuineDownload()` (assets/js/ads.js),
-   which is inert while `ADS_CONFIG.smartlink` is empty and — once the real
-   URL is pasted into that one constant — opens the Smartlink once per
-   session in a new tab on a genuine export click, never blocking the download.
+   Downloads (report .txt, palette CSV, tools exports) run directly with
+   no extra tab/hook since the 20 Dec 2026 Smartlink removal.
 8. **WebMint hub card** — add ContrastKit to webmintpk.pages.dev (colour
    #2962FF) and bump the hub service worker version.
 9. **Sibling directories** — sibling sites add ContrastKit to their fleet

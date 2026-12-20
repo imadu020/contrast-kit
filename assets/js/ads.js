@@ -1,34 +1,19 @@
 /* ContrastKit — ad loader (fleet pattern).
    Adsterra website 6270529 (registered 11 Dec 2026, Approved) — the site's
    own invoke keys are pasted into ADS_CONFIG below exactly like sibling sites.
-   page-top = 728x90 banner · in-content = 300x250 · page-bottom = Native banner.
-   No popunder, no social bar — ever. Empty slots remove themselves. */
+   page-top = 728x90 banner · in-content/page-bottom = 300x250 · native =
+   exactly ONE Native slot per page, near the tool/result (static on the
+   homepage, inserted by place() elsewhere). Label shows only on fill
+   (CSS .ad-slot.filled .ad-label); unfilled slots collapse (removed).
+   No popunder, no social bar, no Smartlink — ever (Smartlink removed
+   20 Dec 2026 per ChatGPT ads standard; downloads open nothing extra). */
 window.ADS_CONFIG = {
   slots: {
     "page-top": "<script>atOptions={'key':'75f863381d8c08c4d722d3c3b6ec4287','format':'iframe','height':90,'width':728,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/75f863381d8c08c4d722d3c3b6ec4287/invoke.js\"></script>",
     "in-content": "<script>atOptions={'key':'692e8ad0501b9b61c92c01872bfb616d','format':'iframe','height':250,'width':300,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/692e8ad0501b9b61c92c01872bfb616d/invoke.js\"></script>",
     "native": "<script async fetchpriority=\"high\" data-cfasync=\"false\" src=\"https://bauval.org/21/2c7fbcf60b2715e7f36e56df564c39a1/invoke.js\"></script><div id=\"container-2c7fbcf60b2715e7f36e56df564c39a1\"></div>",
     "page-bottom": "<script>atOptions={'key':'692e8ad0501b9b61c92c01872bfb616d','format':'iframe','height':250,'width':300,'params':{}};</script><script data-cfasync=\"false\" src=\"https://bauval.org/22/692e8ad0501b9b61c92c01872bfb616d/invoke.js\"></script>"
-  },
-  /* Smartlink (placement 32792865) — genuine-download hook ONLY (see
-     noteGenuineDownload below); deliberately NOT rendered as a footer link. */
-  smartlink: "https://araplhn.org/4/dab16543ca39ba84c0e7cb79417b93eb"
-};
-/* Genuine-download Smartlink hook (the ScholarPath pattern): when a visitor
-   clicks a REAL download on this site — the palette report .txt export — the
-   Smartlink opens ONCE per session in a new tab. The download itself is
-   never blocked, delayed, replaced or faked, and this function never
-   throws. Activated 11 Dec 2026 by the real Smartlink URL in
-   ADS_CONFIG.smartlink above (see ADS_WIRE_11DEC.md). */
-window.noteGenuineDownload = function () {
-  try {
-    var url = (window.ADS_CONFIG || {}).smartlink;
-    if (!url) return false;
-    if (window.sessionStorage.getItem("ck-smartlink-shown")) return false;
-    window.sessionStorage.setItem("ck-smartlink-shown", "1");
-    window.open(url, "_blank", "noopener");
-    return true;
-  } catch (e) { return false; }
+  }
 };
 
 /* Loader (16 Dec ads fix, batch7d): sequential, no atOptions clobber,
@@ -38,6 +23,9 @@ window.noteGenuineDownload = function () {
    into page-bottom), one is inserted after the tool/result block. */
 (function () {
   function place() {
+    /* Exactly one Native slot per page: drop any duplicates. */
+    var natives = document.querySelectorAll('.ad-slot[data-slot="native"]');
+    for (var i = 1; i < natives.length; i++) natives[i].remove();
     var main = document.querySelector("main");
     var leader = document.querySelector('.ad-slot[data-slot="page-top"]');
     var hero = main && main.querySelector(":scope > section");

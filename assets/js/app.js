@@ -553,7 +553,6 @@
     a.click();
     a.remove();
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
-    if (window.noteGenuineDownload) window.noteGenuineDownload();
   });
 
 
@@ -591,7 +590,6 @@
     a.click();
     a.remove();
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
-    if (window.noteGenuineDownload) window.noteGenuineDownload();
   });
   var cssBtn = $("[data-copy-css]");
   if (cssBtn) cssBtn.addEventListener("click", function () {
